@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendario de estudio</title>
+<style>:root{
+--bg:#faf9f5;--surface-2:#ffffff;--bg-neutral:#f1efe8;--border:rgba(0,0,0,.1);--border-strong:rgba(0,0,0,.22);
+--text-primary:#1f1e1d;--text-secondary:#5f5e5a;--text-muted:#888780;
+--text-danger:#a32d2d;--text-success:#3b6d11;--text-warning:#854f0b;
+--bg-accent:#e6f1fb;--text-accent:#185fa5;--border-accent:#378add;--fill-accent:#378add;
+--bg-success:#eaf3de;--bg-warning:#faeeda;--bg-danger:#fcebeb;--border-success:#97c459;
+--radius:8px;--p:var(--text-primary);--t:var(--text-secondary);
+--bg-tint-violet:#eeedfe;--text-tint-violet:#3c3489;
+--bg-tint-aqua:#e1f5ee;--text-tint-aqua:#085041;
+--bg-tint-magenta:#fbeaf0;--text-tint-magenta:#72243e;
+--bg-tint-orange:#faece7;--text-tint-orange:#712b13;
+--bg-tint-yellow:#faeeda;--text-tint-yellow:#633806;
+}
+@media (prefers-color-scheme:dark){:root{
+--bg:#1a1a19;--surface-2:#242423;--bg-neutral:#2c2c2a;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.25);
+--text-primary:#eeede8;--text-secondary:#b4b2a9;--text-muted:#888780;
+--text-danger:#f09595;--text-success:#97c459;--text-warning:#fac775;
+--bg-accent:#0c447c;--text-accent:#b5d4f4;--border-accent:#85b7eb;--fill-accent:#85b7eb;
+--bg-success:#27500a;--bg-warning:#633806;--bg-danger:#501313;--border-success:#639922;
+--bg-tint-violet:#3c3489;--text-tint-violet:#cecbf6;
+--bg-tint-aqua:#085041;--text-tint-aqua:#9fe1cb;
+--bg-tint-magenta:#72243e;--text-tint-magenta:#f4c0d1;
+--bg-tint-orange:#712b13;--text-tint-orange:#f5c4b3;
+--bg-tint-yellow:#633806;--text-tint-yellow:#fac775;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:24px;font-weight:500;margin:0 0 .25rem}
+h2{font-size:18px;font-weight:500;margin:1.5rem 0 .5rem}
+p.sub{color:var(--text-secondary);margin:0 0 1rem}
+a{color:var(--text-accent)}
+.back{display:inline-block;margin-bottom:1rem;font-size:14px;text-decoration:none}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 12px;cursor:pointer}
+button:hover{background:var(--bg-neutral)}
+svg text{font-family:inherit}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.t{font-size:14px;fill:var(--text-primary)}
+.box{fill:var(--bg);stroke:var(--border-strong)}
+.leader{stroke:var(--text-muted);stroke-width:.5;stroke-dasharray:3 3;fill:none}
+.c-purple{--f:#eeedfe;--s:#534ab7;--t1:#3c3489;--t2:#534ab7}
+.c-teal{--f:#e1f5ee;--s:#0f6e56;--t1:#085041;--t2:#0f6e56}
+.c-coral{--f:#faece7;--s:#993c1d;--t1:#712b13;--t2:#993c1d}
+.c-amber{--f:#faeeda;--s:#854f0b;--t1:#633806;--t2:#854f0b}
+@media (prefers-color-scheme:dark){
+.c-purple{--f:#3c3489;--s:#afa9ec;--t1:#eeedfe;--t2:#cecbf6}
+.c-teal{--f:#085041;--s:#5dcaa5;--t1:#e1f5ee;--t2:#9fe1cb}
+.c-coral{--f:#712b13;--s:#f0997b;--t1:#faece7;--t2:#f5c4b3}
+.c-amber{--f:#633806;--s:#ef9f27;--t1:#faeeda;--t2:#fac775}}
+g[class*="c-"]>rect,g[class*="c-"]>circle,g[class*="c-"]>ellipse,rect[class*="c-"],circle[class*="c-"],ellipse[class*="c-"]{fill:var(--f);stroke:var(--s)}
+g[class*="c-"]>.th{fill:var(--t1)} g[class*="c-"]>.ts{fill:var(--t2)}
+.card{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 1.25rem}
+.st{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:10px 14px}
+.st b{display:block;font-size:24px;font-weight:500}
+.st span{font-size:12px;color:var(--text-secondary)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.mo{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:10px 12px}
+.mo h3{font-size:14px;font-weight:500;margin:0 0 6px;display:flex;justify-content:space-between}
+.mo h3 small{font-weight:400;color:var(--text-secondary);font-size:12px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.wd{font-size:10px;color:var(--text-muted);text-align:center}
+.d{aspect-ratio:1;border-radius:5px;border:none;padding:0;font-size:10px;color:var(--text-secondary);background:var(--bg-neutral);cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:0}
+.d.l1{background:color-mix(in srgb,var(--text-success) 30%,var(--bg-neutral));color:var(--text-primary)}
+.d.l2{background:color-mix(in srgb,var(--text-success) 60%,var(--bg-neutral));color:#fff}
+.d.l3{background:var(--text-success);color:#fff}
+.d.today{outline:2px solid var(--text-accent);outline-offset:1px}
+.d.fut{opacity:.45;cursor:default}
+.d:disabled{cursor:default}
+.blank{aspect-ratio:1}
+.legend{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);margin:0 0 1rem;flex-wrap:wrap}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block;background:var(--bg-neutral)}
+.legend i.l1{background:color-mix(in srgb,var(--text-success) 30%,var(--bg-neutral))}
+.legend i.l2{background:color-mix(in srgb,var(--text-success) 60%,var(--bg-neutral))}
+.legend i.l3{background:var(--text-success)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.25rem}
+.note{font-size:12px;color:var(--text-muted);margin-top:.75rem}
+#tip{font-size:13px;color:var(--text-secondary);min-height:20px;margin:0 0 .75rem}
+</style>
+</head>
+<body><main>
+<a class="back" href="index.html">← Volver a la biblioteca</a>
+<h1>Calendario de estudio</h1>
+<p class="sub">Toca un día para marcar cuánto estudiaste: una vez es poco, dos es medio, tres es harto y la cuarta lo borra. Cuando marcas temas en el <a href="temario.html">temario</a>, ese día se pinta solo.</p>
+<div class="stats">
+<div class="st"><b id="s1">0</b><span>días estudiados</span></div>
+<div class="st"><b id="s2">0</b><span>racha actual</span></div>
+<div class="st"><b id="s3">0</b><span>mejor racha</span></div>
+<div class="st"><b id="s4">0</b><span>temas del EUNACOM marcados</span></div>
+</div>
+<div class="legend">Menos <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i> Más</div>
+<p id="tip" aria-live="polite"></p>
+<div class="months" id="m"></div>
+<div class="row"><button id="exp">Descargar respaldo</button><button id="imp">Cargar respaldo</button><input type="file" id="file" accept="application/json" hidden></div>
+<p class="note">Todo se guarda en este navegador. Si cambias de celular o computador, descarga el respaldo y cárgalo en el otro.</p>
+</main>
+<script>
+const S={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const K=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const NV=['sin estudio','poco','medio','harto'];
+const now=new Date();const TODAY=K(now);
+const START=new Date(2026,11,1),END=new Date(2027,11,31);
+let man=S.get('cal-manual',{}),auto=S.get('cal-auto',{});
+const autoLv=n=>n>=6?3:n>=3?2:n>=1?1:0;
+const lv=k=>Math.max(man[k]||0,autoLv(auto[k]||0));
+const M=document.getElementById('m');
+function build(){
+M.innerHTML='';
+for(let y=START.getFullYear(),mo=START.getMonth();new Date(y,mo,1)<=END;mo++){if(mo>11){mo=0;y++}
+const first=new Date(y,mo,1),days=new Date(y,mo+1,0).getDate(),off=(first.getDay()+6)%7;
+let h=['L','M','M','J','V','S','D'].map(w=>`<span class="wd">${w}</span>`).join('')+'<span class="blank"></span>'.repeat(off);
+for(let d=1;d<=days;d++){const k=K(new Date(y,mo,d)),fut=k>TODAY;
+h+=`<button class="d${fut?' fut':''}${k===TODAY?' today':''}" data-k="${k}" ${fut?'disabled':''} aria-label="${d} de ${MES[mo]}">${d}</button>`}
+const box=document.createElement('div');box.className='mo';box.dataset.ym=y+'-'+String(mo+1).padStart(2,'0');
+box.innerHTML=`<h3>${MES[mo]} ${y}<small></small></h3><div class="g">${h}</div>`;M.appendChild(box)}
+paint()}
+function paint(){
+M.querySelectorAll('.d').forEach(b=>{const l=lv(b.dataset.k);b.className=b.className.replace(/ ?l[123]/g,'')+(l?' l'+l:'');
+const n=auto[b.dataset.k]||0;b.title=`${b.dataset.k}: ${NV[l]}${n?` · ${n} temas marcados`:''}`});
+M.querySelectorAll('.mo').forEach(box=>{const c=[...box.querySelectorAll('.d')].filter(b=>lv(b.dataset.k)>0).length;box.querySelector('small').textContent=c?c+(c===1?' día':' días'):''});
+const keys=new Set([...Object.keys(man),...Object.keys(auto)].filter(k=>lv(k)>0&&k<=TODAY));
+document.getElementById('s1').textContent=keys.size;
+let cur=0,d=new Date(now);if(!keys.has(K(d)))d.setDate(d.getDate()-1);while(keys.has(K(d))){cur++;d.setDate(d.getDate()-1)}
+document.getElementById('s2').textContent=cur;
+const sorted=[...keys].sort();let best=0,run=0,prev=null;sorted.forEach(k=>{const t=new Date(k+'T12:00');if(prev&&(t-prev)/864e5<1.5)run++;else run=1;best=Math.max(best,run);prev=t});
+document.getElementById('s3').textContent=best;
+document.getElementById('s4').textContent=S.get('eunacom-done',[]).length;
+}
+M.addEventListener('click',e=>{const b=e.target.closest('.d');if(!b||b.disabled)return;const k=b.dataset.k;
+const next=(lv(k)+1)%4;man[k]=next;if(!next){delete man[k];if(auto[k]){auto[k]=0;S.set('cal-auto',auto)}}S.set('cal-manual',man);paint();
+document.getElementById('tip').textContent=`${k}: ${NV[lv(k)]}`});
+document.getElementById('exp').onclick=()=>{const data={v:1,fecha:TODAY,'cal-manual':man,'cal-auto':auto,'eunacom-done':S.get('eunacom-done',[])};
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='respaldo-estudio-'+TODAY+'.json';a.click()};
+document.getElementById('imp').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());
+['cal-manual','cal-auto','eunacom-done'].forEach(k=>{if(d[k])S.set(k,d[k])});man=S.get('cal-manual',{});auto=S.get('cal-auto',{});paint();document.getElementById('tip').textContent='Respaldo cargado.'}catch(err){document.getElementById('tip').textContent='Ese archivo no es un respaldo válido.'}};
+build();
+</script>
+</body></html>
