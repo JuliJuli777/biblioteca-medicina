@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi biblioteca de estudio</title>
+<style>:root{
+--bg:#faf9f5;--surface-2:#ffffff;--bg-neutral:#f1efe8;--border:rgba(0,0,0,.1);--border-strong:rgba(0,0,0,.22);
+--text-primary:#1f1e1d;--text-secondary:#5f5e5a;--text-muted:#888780;
+--text-danger:#a32d2d;--text-success:#3b6d11;--text-warning:#854f0b;
+--bg-accent:#e6f1fb;--text-accent:#185fa5;--border-accent:#378add;--fill-accent:#378add;
+--bg-success:#eaf3de;--bg-warning:#faeeda;--bg-danger:#fcebeb;--border-success:#97c459;
+--radius:8px;--p:var(--text-primary);--t:var(--text-secondary);
+--bg-tint-violet:#eeedfe;--text-tint-violet:#3c3489;
+--bg-tint-aqua:#e1f5ee;--text-tint-aqua:#085041;
+--bg-tint-magenta:#fbeaf0;--text-tint-magenta:#72243e;
+--bg-tint-orange:#faece7;--text-tint-orange:#712b13;
+--bg-tint-yellow:#faeeda;--text-tint-yellow:#633806;
+}
+@media (prefers-color-scheme:dark){:root{
+--bg:#1a1a19;--surface-2:#242423;--bg-neutral:#2c2c2a;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.25);
+--text-primary:#eeede8;--text-secondary:#b4b2a9;--text-muted:#888780;
+--text-danger:#f09595;--text-success:#97c459;--text-warning:#fac775;
+--bg-accent:#0c447c;--text-accent:#b5d4f4;--border-accent:#85b7eb;--fill-accent:#85b7eb;
+--bg-success:#27500a;--bg-warning:#633806;--bg-danger:#501313;--border-success:#639922;
+--bg-tint-violet:#3c3489;--text-tint-violet:#cecbf6;
+--bg-tint-aqua:#085041;--text-tint-aqua:#9fe1cb;
+--bg-tint-magenta:#72243e;--text-tint-magenta:#f4c0d1;
+--bg-tint-orange:#712b13;--text-tint-orange:#f5c4b3;
+--bg-tint-yellow:#633806;--text-tint-yellow:#fac775;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:24px;font-weight:500;margin:0 0 .25rem}
+h2{font-size:18px;font-weight:500;margin:1.5rem 0 .5rem}
+p.sub{color:var(--text-secondary);margin:0 0 1rem}
+a{color:var(--text-accent)}
+.back{display:inline-block;margin-bottom:1rem;font-size:14px;text-decoration:none}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 12px;cursor:pointer}
+button:hover{background:var(--bg-neutral)}
+svg text{font-family:inherit}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.t{font-size:14px;fill:var(--text-primary)}
+.box{fill:var(--bg);stroke:var(--border-strong)}
+.leader{stroke:var(--text-muted);stroke-width:.5;stroke-dasharray:3 3;fill:none}
+.c-purple{--f:#eeedfe;--s:#534ab7;--t1:#3c3489;--t2:#534ab7}
+.c-teal{--f:#e1f5ee;--s:#0f6e56;--t1:#085041;--t2:#0f6e56}
+.c-coral{--f:#faece7;--s:#993c1d;--t1:#712b13;--t2:#993c1d}
+.c-amber{--f:#faeeda;--s:#854f0b;--t1:#633806;--t2:#854f0b}
+@media (prefers-color-scheme:dark){
+.c-purple{--f:#3c3489;--s:#afa9ec;--t1:#eeedfe;--t2:#cecbf6}
+.c-teal{--f:#085041;--s:#5dcaa5;--t1:#e1f5ee;--t2:#9fe1cb}
+.c-coral{--f:#712b13;--s:#f0997b;--t1:#faece7;--t2:#f5c4b3}
+.c-amber{--f:#633806;--s:#ef9f27;--t1:#faeeda;--t2:#fac775}}
+g[class*="c-"]>rect,g[class*="c-"]>circle,g[class*="c-"]>ellipse,rect[class*="c-"],circle[class*="c-"],ellipse[class*="c-"]{fill:var(--f);stroke:var(--s)}
+g[class*="c-"]>.th{fill:var(--t1)} g[class*="c-"]>.ts{fill:var(--t2)}
+.card{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+a.item{display:block;text-decoration:none;color:var(--text-primary);background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem;transition:border-color .2s}
+a.item:hover{border-color:var(--border-accent)}
+a.item b{font-weight:500;font-size:15px;display:block}
+a.item span{font-size:13px;color:var(--text-secondary)}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:var(--radius);margin-bottom:6px}
+.empty{font-size:14px;color:var(--text-muted);border:.5px dashed var(--border-strong);border-radius:12px;padding:1rem 1.25rem}
+details{margin-top:2rem;font-size:14px;color:var(--text-secondary)}
+summary{cursor:pointer;color:var(--text-primary)}
+</style>
+</head>
+<body><main>
+<h1>Mi biblioteca de estudio</h1>
+<p class="sub">Medicina · material visual para repasar y practicar.</p>
+
+<h2>Infectología</h2>
+<div class="grid">
+<a class="item" href="antibioticos-rueda.html"><span class="tag" style="background:var(--bg-tint-violet);color:var(--text-tint-violet)">Práctica</span><b>Rueda de antibióticos</b><span>14 familias, filtros por bacteria, efectos adversos y modo quiz.</span></a>
+<a class="item" href="antibioticos-castillo.html"><span class="tag" style="background:var(--bg-tint-aqua);color:var(--text-tint-aqua)">Entender</span><b>La bacteria como castillo</b><span>Dónde ataca cada familia, ribosoma 30S y 50S, y las 4 familias de la fábrica.</span></a>
+</div>
+
+<h2>Gastroenterología</h2>
+<div class="empty">Aquí irán tus páginas de gastro, como el algoritmo de hemorragia digestiva pediátrica.</div>
+
+<h2>Próximos temas</h2>
+<div class="empty">Pediatría, ginecología, psiquiatría, medicina interna y salud pública (5º año).</div>
+
+<details><summary>Cómo agregar una página nueva</summary>
+<p>1. En GitHub, entra al repositorio y usa "Add file" → "Upload files" para subir el nuevo .html.<br>
+2. Edita este index.html y copia uno de los bloques <code>&lt;a class="item"&gt;</code>, cambiando el enlace y el texto.<br>
+3. Guarda con "Commit changes". En uno o dos minutos aparece en la página.</p>
+</details>
+<p style="font-size:12px;color:var(--text-muted);margin-top:1.5rem">Material de estudio personal. Confirma dosis e indicaciones con las guías clínicas vigentes.</p>
+</main></body></html>

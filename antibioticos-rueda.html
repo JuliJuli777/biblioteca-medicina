@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rueda de antibióticos</title>
+<style>:root{
+--bg:#faf9f5;--surface-2:#ffffff;--bg-neutral:#f1efe8;--border:rgba(0,0,0,.1);--border-strong:rgba(0,0,0,.22);
+--text-primary:#1f1e1d;--text-secondary:#5f5e5a;--text-muted:#888780;
+--text-danger:#a32d2d;--text-success:#3b6d11;--text-warning:#854f0b;
+--bg-accent:#e6f1fb;--text-accent:#185fa5;--border-accent:#378add;--fill-accent:#378add;
+--bg-success:#eaf3de;--bg-warning:#faeeda;--bg-danger:#fcebeb;--border-success:#97c459;
+--radius:8px;--p:var(--text-primary);--t:var(--text-secondary);
+--bg-tint-violet:#eeedfe;--text-tint-violet:#3c3489;
+--bg-tint-aqua:#e1f5ee;--text-tint-aqua:#085041;
+--bg-tint-magenta:#fbeaf0;--text-tint-magenta:#72243e;
+--bg-tint-orange:#faece7;--text-tint-orange:#712b13;
+--bg-tint-yellow:#faeeda;--text-tint-yellow:#633806;
+}
+@media (prefers-color-scheme:dark){:root{
+--bg:#1a1a19;--surface-2:#242423;--bg-neutral:#2c2c2a;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.25);
+--text-primary:#eeede8;--text-secondary:#b4b2a9;--text-muted:#888780;
+--text-danger:#f09595;--text-success:#97c459;--text-warning:#fac775;
+--bg-accent:#0c447c;--text-accent:#b5d4f4;--border-accent:#85b7eb;--fill-accent:#85b7eb;
+--bg-success:#27500a;--bg-warning:#633806;--bg-danger:#501313;--border-success:#639922;
+--bg-tint-violet:#3c3489;--text-tint-violet:#cecbf6;
+--bg-tint-aqua:#085041;--text-tint-aqua:#9fe1cb;
+--bg-tint-magenta:#72243e;--text-tint-magenta:#f4c0d1;
+--bg-tint-orange:#712b13;--text-tint-orange:#f5c4b3;
+--bg-tint-yellow:#633806;--text-tint-yellow:#fac775;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:24px;font-weight:500;margin:0 0 .25rem}
+h2{font-size:18px;font-weight:500;margin:1.5rem 0 .5rem}
+p.sub{color:var(--text-secondary);margin:0 0 1rem}
+a{color:var(--text-accent)}
+.back{display:inline-block;margin-bottom:1rem;font-size:14px;text-decoration:none}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 12px;cursor:pointer}
+button:hover{background:var(--bg-neutral)}
+svg text{font-family:inherit}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.t{font-size:14px;fill:var(--text-primary)}
+.box{fill:var(--bg);stroke:var(--border-strong)}
+.leader{stroke:var(--text-muted);stroke-width:.5;stroke-dasharray:3 3;fill:none}
+.c-purple{--f:#eeedfe;--s:#534ab7;--t1:#3c3489;--t2:#534ab7}
+.c-teal{--f:#e1f5ee;--s:#0f6e56;--t1:#085041;--t2:#0f6e56}
+.c-coral{--f:#faece7;--s:#993c1d;--t1:#712b13;--t2:#993c1d}
+.c-amber{--f:#faeeda;--s:#854f0b;--t1:#633806;--t2:#854f0b}
+@media (prefers-color-scheme:dark){
+.c-purple{--f:#3c3489;--s:#afa9ec;--t1:#eeedfe;--t2:#cecbf6}
+.c-teal{--f:#085041;--s:#5dcaa5;--t1:#e1f5ee;--t2:#9fe1cb}
+.c-coral{--f:#712b13;--s:#f0997b;--t1:#faece7;--t2:#f5c4b3}
+.c-amber{--f:#633806;--s:#ef9f27;--t1:#faeeda;--t2:#fac775}}
+g[class*="c-"]>rect,g[class*="c-"]>circle,g[class*="c-"]>ellipse,rect[class*="c-"],circle[class*="c-"],ellipse[class*="c-"]{fill:var(--f);stroke:var(--s)}
+g[class*="c-"]>.th{fill:var(--t1)} g[class*="c-"]>.ts{fill:var(--t2)}
+.card{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem}
+
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.fb.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:.5rem}
+.cd{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;cursor:pointer;transition:opacity .2s}
+.cd.dim{opacity:.25}
+.cd.hit{border:2px solid var(--fill-accent)}
+.nm{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px;margin:0}
+.n{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.ph{color:var(--text-secondary);margin:2px 0}
+.ae{color:var(--text-danger);margin:4px 0 0}
+.mask{color:var(--text-muted);letter-spacing:2px}
+.qz{background:var(--bg-neutral);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:14px}
+.op{margin:4px 6px 0 0}
+.wd{cursor:pointer;transition:opacity .2s}
+.note{font-size:12px;color:var(--text-muted);margin:0 0 8px}
+</style>
+</head>
+<body><main>
+<a class="back" href="index.html">← Volver a la biblioteca</a>
+<h1>Rueda de antibióticos</h1>
+<p class="sub">14 familias agrupadas por dónde atacan a la bacteria. Toca una porción o tarjeta para destacarla.</p>
+<div class="row"><span style="font-size:13px;color:var(--text-secondary)">¿Quién cubre…?</span>
+<button class="fb" data-f="samr">SAMR</button><button class="fb" data-f="pseudo">Pseudomonas</button><button class="fb" data-f="anae">Anaerobios</button><button class="fb" data-f="atip">Atípicos</button><button class="fb" data-f="gpos">Solo gram +</button></div>
+<p class="note">En algunas familias la cobertura depende de un fármaco puntual. Por ejemplo, la pip-tazo cubre Pseudomonas y la amoxicilina no.</p>
+<div class="row"><button id="qbtn" class="fb">Modo quiz</button><button id="nq" class="fb">Pregunta al azar</button><span id="score" style="font-size:13px;color:var(--text-secondary)"></span></div>
+<div id="qz" class="qz" style="display:none"></div>
+<svg id="wheel" width="100%" viewBox="0 0 680 500" role="img" aria-label="Rueda de 14 familias de antibióticos"></svg>
+<div id="cards" class="cg"></div>
+<p class="note" style="margin-top:1rem">Material de estudio. Confirma dosis e indicaciones con las guías clínicas vigentes.</p>
+</main>
+<script>
+const H={pared:["violet","Pared"],s30:["aqua","30S"],s50:["magenta","50S"],adn:["orange","ADN/ARN"],fol:["yellow","Fólico"]};
+const F=[
+["pared","Penicilinas","Rompen la pared: la bacteria revienta","Amoxicilina","faringitis, otitis","Alergia: rash, urticaria, anafilaxia","anae pseudo"],
+["pared","Cefalosporinas","Primas de la penicilina; más generación, más gram negativos","Ceftriaxona","neumonía, meningitis","Alergia (cruzada baja con penicilina)","pseudo"],
+["pared","Carbapenémicos","Atacan la pared con el espectro más amplio; se reservan","Meropenem","sepsis grave, bacterias BLEE","Convulsiones (sobre todo imipenem)","anae pseudo"],
+["pared","Monobactámicos","Atacan la pared solo de gram negativos","Aztreonam","Pseudomonas en alérgicos, gram negativos","Bien tolerado; casi sin alergia cruzada","pseudo"],
+["pared","Glicopéptidos","Atacan la pared, pero solo de gram positivos","Vancomicina","SAMR, C. difficile por vía oral","Riñón y reacción a la infusión rápida","samr gpos"],
+["s30","Aminoglucósidos","Hacen leer mal la receta; matan","Amikacina","pielonefritis, sepsis por gram negativos","Riñón y oído","pseudo"],
+["s30","Tetraciclinas","Bloquean la entrada de aminoácidos","Doxiciclina","Chlamydia, acné","Dientes (menores de 8 años), sol, esófago","samr atip"],
+["s50","Macrólidos","Frenan el armado de la proteína","Azitromicina","neumonía atípica, coqueluche","QT largo y molestias digestivas","atip"],
+["s50","Lincosamidas","Frenan el armado; gram positivos y anaerobios","Clindamicina","piel, infecciones dentales","Diarrea por C. difficile","samr anae"],
+["s50","Oxazolidinonas","Frenan el armado en gram positivos resistentes","Linezolid","SAMR, enterococo resistente","Bajan plaquetas; síndrome serotoninérgico","samr gpos"],
+["adn","Quinolonas","Traban la enzima que enrolla el ADN","Ciprofloxacino","ITU, Pseudomonas","Rotura del tendón de Aquiles y QT largo","pseudo atip"],
+["adn","Nitroimidazoles","Dañan el ADN, pero solo sin oxígeno","Metronidazol","anaerobios abdominales, tricomoniasis","Efecto antabus con alcohol, sabor metálico","anae"],
+["adn","Rifamicinas","Bloquean la copia del ADN a ARN","Rifampicina","tuberculosis, profilaxis de meningococo","Orina y lágrimas naranjas, hígado, interacciones",""],
+["fol","Sulfas + trimetoprim","Dejan a la bacteria sin ácido fólico","Cotrimoxazol","ITU, Pneumocystis","Hiperkalemia y rash grave","samr"]];
+const N=F.length,step=360/N,ns="http://www.w3.org/2000/svg",S=document.getElementById('wheel'),cx=340,cy=250;
+const P=(r,a)=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
+function arc(r0,r1,a0,a1){const[x0,y0]=P(r1,a0),[x1,y1]=P(r1,a1),[x2,y2]=P(r0,a1),[x3,y3]=P(r0,a0);const l=a1-a0>180?1:0;return`M${x0} ${y0}A${r1} ${r1} 0 ${l} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${l} 0 ${x3} ${y3}Z`}
+function el(t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);S.appendChild(e);return e}
+function tx(x,y,s,cls,fill,an){const t=el('text',{x,y,class:cls,'text-anchor':an||'middle','dominant-baseline':'central'});if(fill)t.style.fill=fill;t.textContent=s;t.style.pointerEvents='none';return t}
+const G={};F.forEach((f,i)=>{(G[f[0]]=G[f[0]]||[]).push(i)});
+for(const g in G){const ix=G[g],a0=ix[0]*step,a1=(ix[ix.length-1]+1)*step,h=H[g][0];
+el('path',{d:arc(58,98,a0,a1),fill:`var(--bg-tint-${h})`,stroke:'var(--bg)','stroke-width':2});
+const[x,y]=P(78,(a0+a1)/2);tx(x,y,H[g][1],'ts',`var(--text-tint-${h})`).style.fontSize='11px'}
+const labels=[],wedges=[];
+F.forEach((f,i)=>{const h=H[f[0]][0],a0=i*step,m=a0+step/2;
+const w=el('path',{d:arc(102,190,a0,a0+step),fill:`var(--bg-tint-${h})`,stroke:'var(--bg)','stroke-width':2,class:'wd'});w.onclick=()=>sel(i);wedges.push(w);
+const[x,y]=P(146,m);tx(x,y,String(i+1),'th',`var(--text-tint-${h})`);
+const[lx,ly]=P(204,m);labels.push(tx(lx,ly,f[1],'ts',null,lx>350?'start':lx<330?'end':'middle'))});
+tx(cx,cy-8,'Antibióticos','th');tx(cx,cy+10,N+' familias','ts');
+const C=document.getElementById('cards'),cards=[];
+F.forEach((f,i)=>{const h=H[f[0]][0],d=document.createElement('div');d.className='cd';
+d.innerHTML=`<p class="nm"><span class="n" style="background:var(--bg-tint-${h});color:var(--text-tint-${h})">${i+1}</span><span class="fam"></span></p><p class="ph">${f[2]}</p><p style="margin:0"><b style="font-weight:500">★ <span class="drg"></span></b> (${f[4]})</p><p class="ae">Ojo: ${f[5]}</p>`;
+d.onclick=()=>{if(quiz&&!rev.has(i)){rev.add(i);paint();return}sel(i)};C.appendChild(d);cards.push(d)});
+let quiz=false,rev=new Set(),cur=null,filt=null;
+function paint(){F.forEach((f,i)=>{const hide=quiz&&!rev.has(i);const c=cards[i];
+c.querySelector('.fam').innerHTML=hide?'<span class="mask">???</span>':f[1];
+c.querySelector('.drg').innerHTML=hide?'<span class="mask">???</span>':f[3];
+labels[i].textContent=hide?'???':f[1]})}
+function apply(){F.forEach((f,i)=>{const okF=!filt||f[6].split(' ').includes(filt),okS=cur===null||cur===i,on=okF&&okS;
+cards[i].classList.toggle('dim',!on);cards[i].classList.toggle('hit',!!((filt&&okF)||cur===i));wedges[i].style.opacity=on?1:.25})}
+function sel(i){cur=cur===i?null:i;apply()}
+document.querySelectorAll('.fb[data-f]').forEach(b=>b.onclick=()=>{filt=filt===b.dataset.f?null:b.dataset.f;cur=null;
+document.querySelectorAll('.fb[data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f===filt));apply()});
+document.getElementById('qbtn').onclick=e=>{quiz=!quiz;rev.clear();e.currentTarget.classList.toggle('on',quiz);paint()};
+let ok=0,tot=0;const Q=document.getElementById('qz');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function ask(){const i=Math.floor(Math.random()*N),f=F[i],t=Math.floor(Math.random()*3);
+const q=t===0?`¿A qué familia pertenece la ${f[3].toLowerCase()}?`:t===1?`¿Qué familia tiene este efecto adverso: ${f[5].toLowerCase()}?`:`¿Qué familia hace esto: ${f[2].toLowerCase()}?`;
+const opts=shuffle([i,...shuffle([...Array(N).keys()].filter(x=>x!==i)).slice(0,3)]);
+Q.style.display='block';Q.innerHTML=`<p style="margin:0 0 6px;font-weight:500">${q}</p><div id="ops"></div><p id="fb" style="margin:8px 0 0;font-size:13px"></p>`;
+let done=false;const O=Q.querySelector('#ops');opts.forEach(o=>{const b=document.createElement('button');b.className='op';b.textContent=F[o][1];
+b.onclick=()=>{if(done)return;done=true;tot++;const fb=Q.querySelector('#fb');
+if(o===i){ok++;fb.style.color='var(--text-success)';fb.textContent=`Correcto. ${f[1]}: ${f[2].toLowerCase()}. Estrella: ${f[3]}.`}
+else{fb.style.color='var(--text-danger)';fb.textContent=`No, era ${f[1]}. ${f[2]}. Estrella: ${f[3]}.`}
+document.getElementById('score').textContent=`Puntaje: ${ok}/${tot}`};O.appendChild(b)})}
+document.getElementById('nq').onclick=ask;
+paint();
+</script>
+</body></html>
