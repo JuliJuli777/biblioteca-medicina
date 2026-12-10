@@ -93,7 +93,8 @@ nav.route a{font-size:12px;text-decoration:none;padding:4px 10px;border-radius:9
 nav.route a.act{border-color:var(--pc);font-weight:600;box-shadow:0 0 0 2px var(--pb)}
 section{background:var(--surface-2);border:.5px solid var(--border);border-left:4px solid var(--pc);border-radius:12px;padding:14px 18px;margin:14px 0;scroll-margin-top:60px;position:relative}
 section h2{font-size:1.07em;font-weight:600;margin:0 0 8px;display:flex;align-items:center;gap:8px}
-section h2 .tag{margin-left:auto;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--pc);background:var(--pb);padding:2px 7px;border-radius:5px;white-space:nowrap}
+section h2 .hr{margin-left:auto;display:flex;gap:6px;align-items:center}
+section h2 .tag{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--pc);background:var(--pb);padding:2px 7px;border-radius:5px;white-space:nowrap}
 .n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--pb);color:var(--pc);font-size:12px;font-weight:700;flex:none}
 section p{margin:6px 0}
 section ul,section ol{margin:6px 0;padding-left:22px}
@@ -124,9 +125,30 @@ figcaption small{display:block;color:var(--text-muted);font-size:11px;margin-top
 #lb.on{display:block}
 #lb img{display:block;width:2200px;max-width:none;margin:40px auto;background:#fff}
 #lb .x{position:fixed;top:10px;right:14px;color:#fff;font-size:13px;background:rgba(255,255,255,.15);padding:6px 10px;border-radius:8px}
+/* edición */
+.edb{font:inherit;font-size:12px;font-weight:500;border:.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-secondary);border-radius:7px;padding:3px 9px;cursor:pointer;white-space:nowrap}
+.edb:hover{color:var(--pc);border-color:var(--pc)}
+.ed .edb{display:none}
+.ed .body{outline:2px dashed var(--pc);outline-offset:6px;border-radius:4px;min-height:48px;caret-color:var(--pc)}
+.ed .body:focus{outline-style:solid}
+.edbar{display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:10px;border-top:.5px solid var(--border)}
+.ed .edbar{display:flex}
+.edbar button{font:inherit;font-size:13px;border:.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);border-radius:8px;padding:5px 11px;cursor:pointer}
+.edbar .ok2{background:var(--pc);color:var(--surface-2);border-color:var(--pc);font-weight:600}
+.edbar .sp{flex:1}
+.edbar .st{font-size:12px;color:var(--text-muted)}
+.edbar .og{color:var(--text-danger)}
+.mine-b{font-size:11px;font-weight:600;color:var(--text-success);background:var(--bg-success);padding:2px 7px;border-radius:5px;white-space:nowrap}
+.mnote{display:none;font-size:12px;color:var(--text-muted);margin-top:8px}
+.mine .mnote,.vorig .mnote{display:block}
+.ed .mnote{display:none!important}
+.vorig .body{opacity:.75}
+.bk{margin-top:10px}
+.bk button{font:inherit;font-size:13px;border:.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-primary);border-radius:8px;padding:5px 11px;cursor:pointer;margin:6px 6px 0 0}
+.bk .msg{color:var(--text-success);font-weight:600}
 /* modo repaso */
-.rv .body{filter:blur(7px);max-height:110px;overflow:hidden;user-select:none;pointer-events:none;opacity:.55}
-.rv .cover{display:flex}
+.rv:not(.ed) .body{filter:blur(7px);max-height:110px;overflow:hidden;user-select:none;pointer-events:none;opacity:.55}
+.rv:not(.ed) .cover{display:flex}
 .cover{display:none;position:absolute;left:0;right:0;bottom:12px;justify-content:center}
 .cover button{font:inherit;font-size:13px;background:var(--surface-2);color:var(--pc);border:1px solid var(--pc);border-radius:999px;padding:6px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .rvbar{display:none;font-size:13px;background:var(--bg-accent);color:var(--text-accent);border-radius:var(--radius);padding:9px 12px;margin-top:10px}
@@ -219,23 +241,101 @@ const app=document.getElementById('app');
 const codes=F.items.map(x=>x.code);
 let FS=S.get('fichas-fs',15);const applyFS=()=>app.style.setProperty('--fs',FS+'px');applyFS();
 let RV=S.get('fichas-repaso',false);
+/* notas propias */
+const NK='fichas-notas',N=()=>S.get(NK,{});
+const NOEDIT=new Set(['img','src']);
+let CUR='',ORIG={};
+function clean(html){
+ const d=new DOMParser().parseFromString('<div>'+html+'</div>','text/html'),root=d.body.firstChild;
+ const ok=new Set(['P','UL','OL','LI','STRONG','B','EM','I','U','BR','DIV','TABLE','TBODY','THEAD','TR','TD','TH','SPAN']);
+ (function w(n){[...n.children].forEach(c=>{w(c);
+  if(!ok.has(c.tagName)){c.replaceWith(...c.childNodes);return}
+  if(c.tagName==='B'&&!c.closest('table')){const st=d.createElement('strong');st.append(...c.childNodes);c.replaceWith(st);return}
+  [...c.attributes].forEach(a=>{if(!(a.name==='class'&&/^(tw|cl)$/.test(a.value))&&a.name!=='data-l')c.removeAttribute(a.name)})})})(root);
+ return root.innerHTML.trim();
+}
+const fdate=t=>t?t.split('-').reverse().join('-'):'';
+let persisted=false;
+function saveSec(sec){
+ const key=sec.dataset.k,body=sec.querySelector('.body'),html=clean(body.innerHTML),n=N();
+ n[CUR]=n[CUR]||{};
+ if(html===clean(ORIG[key]))delete n[CUR][key];else n[CUR][key]={h:html,t:today()};
+ if(!Object.keys(n[CUR]).length)delete n[CUR];
+ S.set(NK,n);
+ if(!persisted){persisted=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+ const st=sec.querySelector('.edbar .st');if(st)st.textContent='Guardado ✓';
+ markSec(sec);
+}
+function markSec(sec){
+ const key=sec.dataset.k,m=(N()[CUR]||{})[key],vo=sec.classList.contains('vorig');
+ sec.classList.toggle('mine',!!m&&!vo);
+ const b=sec.querySelector('.mine-b');if(b)b.style.display=m?'':'none';
+ const mn=sec.querySelector('.mnote');
+ mn.innerHTML=vo?'Estás viendo el texto original · <a href="#" data-a="vm">volver a mi versión</a>':m?`✏️ Esta sección está escrita con tus palabras${m.t?' (guardada el '+fdate(m.t)+')':''} · <a href="#" data-a="vo">ver el original</a>`:'';
+}
+function startEdit(sec){
+ if(sec.classList.contains('vorig'))showMine(sec);
+ app.querySelectorAll('section.ed').forEach(endEdit);
+ const body=sec.querySelector('.body');sec.classList.remove('rv');sec.classList.add('ed');
+ body.dataset.before=body.innerHTML;body.contentEditable='true';body.spellcheck=true;
+ sec.querySelector('.edbar .st').textContent='Se guarda solo mientras escribes';
+ body.focus();const r=document.createRange();r.selectNodeContents(body);r.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(r);
+}
+function endEdit(sec){const body=sec.querySelector('.body');saveSec(sec);body.contentEditable='false';sec.classList.remove('ed');delete body.dataset.before}
+function showOrig(sec){sec.classList.add('vorig');sec.querySelector('.body').innerHTML=ORIG[sec.dataset.k];markSec(sec)}
+function showMine(sec){const m=(N()[CUR]||{})[sec.dataset.k];sec.classList.remove('vorig');if(m)sec.querySelector('.body').innerHTML=m.h;markSec(sec)}
+let svT=0;
+app.addEventListener('input',e=>{const sec=e.target.closest&&e.target.closest('section.ed');if(!sec)return;sec.querySelector('.edbar .st').textContent='Guardando…';clearTimeout(svT);svT=setTimeout(()=>saveSec(sec),600)});
+app.addEventListener('paste',e=>{if(!e.target.closest||!e.target.closest('section.ed .body'))return;e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))});
+app.addEventListener('mousedown',e=>{if(e.target.closest('.edbar .fmt'))e.preventDefault()});
+app.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');if(!t)return;const sec=t.closest('section');if(!sec)return;e.preventDefault();
+ const a=t.dataset.a,body=sec.querySelector('.body');
+ if(a==='ed')startEdit(sec);
+ else if(a==='ok')endEdit(sec);
+ else if(a==='undo'){body.innerHTML=body.dataset.before;endEdit(sec)}
+ else if(a==='orig'){if(confirm('¿Borrar tu versión de esta sección y volver al texto original?')){body.innerHTML=ORIG[sec.dataset.k];endEdit(sec)}}
+ else if(a==='b'){body.focus();document.execCommand('bold')}
+ else if(a==='ul'){body.focus();document.execCommand('insertUnorderedList')}
+ else if(a==='vo')showOrig(sec);
+ else if(a==='vm')showMine(sec);
+});
+function flushEdits(){clearTimeout(svT);app.querySelectorAll('section.ed').forEach(endEdit)}
+addEventListener('pagehide',flushEdits);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)app.querySelectorAll('section.ed').forEach(saveSec)});
 function index(){
- const done=new Set(S.get('eunacom-done',[]));const nd=F.items.filter(x=>done.has(x.code)).length;
+ const done=new Set(S.get('eunacom-done',[]));const nd=F.items.filter(x=>done.has(x.code)).length;const NN=N();const nn=Object.values(NN).reduce((a,o)=>a+Object.keys(o).length,0);
  let h=`<div class="top"><a href="temario.html#a1">← Temario · Medicina Interna</a><span>·</span><a href="index.html">Inicio</a></div>
  <h1>Cardiología</h1><div class="sub">${F.items.length} fichas · Temario EUNACOM 2026 · <b>${nd}</b> estudiadas</div>
  <div class="pbar"><i style="width:${Math.round(nd/F.items.length*100)}%"></i></div>
  <input class="srch" id="q" type="search" placeholder="Buscar patología… (ej. angina, flutter, Chagas)" autocomplete="off">
- <div class="how">Cada ficha avanza como una historia en 4 etapas, con su color: <span class="ch ph-u" style="background:var(--pb);color:var(--pc)">Entender</span> <span class="ch ph-d" style="background:var(--pb);color:var(--pc)">Diagnosticar</span> <span class="ch ph-t" style="background:var(--pb);color:var(--pc)">Tratar</span> <span class="ch ph-e" style="background:var(--pb);color:var(--pc)">Para el examen</span>. Usa el <b>modo repaso</b> para tapar el contenido e intentar recordarlo antes de leer.</div><div class="idx">`;
+ <div class="how">Cada ficha avanza como una historia en 4 etapas, con su color: <span class="ch ph-u" style="background:var(--pb);color:var(--pc)">Entender</span> <span class="ch ph-d" style="background:var(--pb);color:var(--pc)">Diagnosticar</span> <span class="ch ph-t" style="background:var(--pb);color:var(--pc)">Tratar</span> <span class="ch ph-e" style="background:var(--pb);color:var(--pc)">Para el examen</span>. Usa el <b>modo repaso</b> para tapar el contenido e intentar recordarlo antes de leer, y el botón <b>✏️ Editar</b> de cada sección para reescribirla con tus palabras.</div>
+ <div class="how bk">✏️ <b>Tus notas</b>: ${nn?`tienes <b>${nn}</b> ${nn===1?'sección escrita':'secciones escritas'} con tus palabras.`:'aún no editas ninguna sección.'} Se guardan en este navegador. Para no perderlas o pasarlas a otro dispositivo (celular ↔ computador), descarga un respaldo de vez en cuando.<br><button id="exp">⬇ Descargar respaldo</button><button id="imp">⬆ Cargar respaldo</button><input type="file" id="impf" accept=".json,application/json" hidden> <span class="msg" id="bkm"></span></div><div class="idx">`;
  let n=0;
  for(const s of ['1','2']){const it=F.items.filter(x=>x.sec===s);h+=`<h2 data-s="${s}"><span>${SEC[s]}</span><small>${it.filter(x=>done.has(x.code)).length}/${it.length}</small></h2><ul>`;
-  it.forEach(x=>{n++;h+=`<li data-n="${esc(x.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))}"><a href="#${x.code}"><span class="ok ${done.has(x.code)?'y':''}">${done.has(x.code)?'✓':''}</span><span class="num">${n}</span><span class="nm">${esc(x.name)}</span>${x.imgs.length?'<span class="ch sN">ECG</span>':''}</a></li>`});h+='</ul>'}
+  it.forEach(x=>{n++;h+=`<li data-n="${esc(x.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))}"><a href="#${x.code}"><span class="ok ${done.has(x.code)?'y':''}">${done.has(x.code)?'✓':''}</span><span class="num">${n}</span><span class="nm">${esc(x.name)}</span>${NN[x.code]?'<span class="ch" style="background:var(--bg-success);color:var(--text-success)" title="Tiene secciones con tus palabras">✏️</span>':''}${x.imgs.length?'<span class="ch sN">ECG</span>':''}</a></li>`});h+='</ul>'}
  app.innerHTML=h+'</div><p class="disc">Material de estudio. No reemplaza las guías originales ni el juicio clínico.</p>';document.title='Cardiología · Fichas EUNACOM';window.scrollTo(0,0);
+ document.getElementById('exp').onclick=()=>{const data={};try{for(const k of Object.keys(localStorage))data[k]=localStorage.getItem(k)}catch(e){}
+  const blob=new Blob([JSON.stringify({app:'biblioteca-medicina',v:1,fecha:new Date().toISOString(),data},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo-biblioteca-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  document.getElementById('bkm').textContent='Respaldo descargado ✓'};
+ document.getElementById('imp').onclick=()=>document.getElementById('impf').click();
+ document.getElementById('impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=document.getElementById('bkm');
+  try{const j=JSON.parse(await f.text());if(j.app!=='biblioteca-medicina'||!j.data)throw 0;
+   for(const [k,v] of Object.entries(j.data)){
+    if(k===NK){const cur=N(),inc=JSON.parse(v);for(const c in inc){cur[c]=cur[c]||{};for(const s in inc[c]){const a=cur[c][s],b=inc[c][s];if(!a||(b.t||'')>=(a.t||''))cur[c][s]=b}}S.set(NK,cur)}
+    else if(k==='eunacom-done'){S.set(k,[...new Set([...S.get(k,[]),...JSON.parse(v)])])}
+    else if(localStorage.getItem(k)===null){try{localStorage.setItem(k,v)}catch(e){}}
+   }
+   index();document.getElementById('bkm').textContent='Respaldo cargado ✓'}
+  catch(err){m.style.color='var(--text-danger)';m.textContent='Ese archivo no es un respaldo de la biblioteca'}};
  const q=document.getElementById('q');q.oninput=()=>{const v=q.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
   app.querySelectorAll('.idx li').forEach(li=>li.style.display=!v||li.dataset.n.includes(v)?'':'none');
   app.querySelectorAll('.idx ul').forEach(ul=>{const vis=[...ul.children].some(li=>li.style.display!=='none');ul.style.display=vis?'':'none';ul.previousElementSibling.style.display=vis?'':'none'})};
 }
 function ficha(code){
  const x=F.items.find(y=>y.code===code);if(!x)return index();
+ CUR=code;ORIG={};const NT=N()[code]||{};
  const done=new Set(S.get('eunacom-done',[]));const ok=done.has(code);
  const k=codes.indexOf(code),pv=F.items[k-1],nx=F.items[k+1];
  const secs=ORDER.filter(([key])=>key==='src'?x.refs.length:key==='img'?x.imgs.length:key==='ch'?true:x[key]);
@@ -253,8 +353,9 @@ function ficha(code){
   else if(key==='ch')body=x.ch.length?`<div class="tw"><table class="cl"><tr><th>Tema</th><th>En Chile (MINSAL/GES y práctica)</th><th>Guías internacionales más recientes</th></tr>${x.ch.map(r=>`<tr><td><b>${inl(r[0])}</b></td><td data-l="En Chile">${inl(r[1])}</td><td data-l="Guías actuales">${inl(r[2])}</td></tr>`).join('')}</table></div><div class="note">Para el EUNACOM: si la pregunta menciona MINSAL o GES, responde según la guía chilena. Usa la evidencia actualizada para entender y para la práctica clínica.</div>`:`<p>Para este tema no hay diferencias relevantes entre lo que se hace en Chile y las guías internacionales vigentes.</p>`;
   else if(key==='src')body='<ul class="src">'+x.refs.map(r=>`<li>${r[1]?`<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a>`:esc(r[0])}</li>`).join('')+'</ul>';
   else body=md(x[key]);
-  const ph=PH[key];
-  h+=`<section id="s-${key}" class="ph-${ph} ${key==='p'?'perla':''} ${RV&&key!=='src'?'rv':''}"><h2><span class="n">${i+1}</span>${t}${key!=='p'&&ph!=='n'?`<span class="tag">${PHN[ph]}</span>`:''}</h2><div class="body">${body}</div>${key!=='src'?'<div class="cover"><button>Ver ' + t.toLowerCase() + '</button></div>':''}</section>`;
+  const ph=PH[key],edit=!NOEDIT.has(key),mine=edit&&NT[key];
+  if(edit){ORIG[key]=body;if(mine)body=clean(mine.h)}
+  h+=`<section id="s-${key}" data-k="${key}" class="ph-${ph} ${key==='p'?'perla':''} ${RV&&key!=='src'?'rv':''} ${mine?'mine':''}"><h2><span class="n">${i+1}</span>${t}${edit?`<span class="mine-b" ${mine?'':'style="display:none"'}>✏️ Mi versión</span>`:''}<span class="hr">${key!=='p'&&ph!=='n'?`<span class="tag">${PHN[ph]}</span>`:''}${edit?'<button class="edb" data-a="ed" title="Reescribir esta sección con tus palabras">✏️ Editar</button>':''}</span></h2><div class="body">${body}</div>${edit?`<div class="mnote">${mine?`✏️ Esta sección está escrita con tus palabras${mine.t?' (guardada el '+fdate(mine.t)+')':''} · <a href="#" data-a="vo">ver el original</a>`:''}</div><div class="edbar"><button class="ok2" data-a="ok">✓ Listo</button><button class="fmt" data-a="b" title="Negrita (destacar)"><b>N</b> Destacar</button><button class="fmt" data-a="ul">• Lista</button><button data-a="undo">Deshacer cambios</button><span class="sp"></span><span class="st"></span><button class="og" data-a="orig">Volver al original</button></div>`:''}${key!=='src'?'<div class="cover"><button>Ver ' + t.toLowerCase() + '</button></div>':''}</section>`;
  });
  h+=`<div class="pn">${pv?`<a href="#${pv.code}"><small>← Anterior</small>${esc(pv.name)}</a>`:''}${nx?`<a class="r" href="#${nx.code}"><small>Siguiente →</small>${esc(nx.name)}</a>`:''}</div><p class="disc"><span class="hk">Atajos: <kbd>←</kbd> <kbd>→</kbd> cambiar de ficha · <kbd>R</kbd> modo repaso. </span>Material de estudio basado en las guías citadas. No reemplaza las guías originales ni el juicio clínico.</p>`;
  app.innerHTML=h;app.classList.toggle('repaso',RV);document.title=x.name+' · Cardiología';
@@ -287,13 +388,13 @@ function spy(){
 let tk=0;addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;spy()})}},{passive:true});
 addEventListener('keydown',e=>{
  if(e.key==='Escape'){lb.classList.remove('on');return}
- if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)||document.activeElement.isContentEditable||e.metaKey||e.ctrlKey||e.altKey)return;
  const c=decodeURIComponent(location.hash.slice(1)).split('/')[0],i=codes.indexOf(c);if(i<0)return;
  if(e.key==='ArrowRight'&&codes[i+1])location.hash=codes[i+1];
  else if(e.key==='ArrowLeft'&&codes[i-1])location.hash=codes[i-1];
  else if(e.key==='r'||e.key==='R')toggleRV();
 });
-function route(){lastAct='';const h=decodeURIComponent(location.hash.slice(1)).split('/');if(h[0]&&codes.includes(h[0])){ficha(h[0]);if(h[1]){const el=document.getElementById('s-'+h[1]);if(el)el.scrollIntoView();}else window.scrollTo(0,0)}else index();spy()}
+function route(){flushEdits();lastAct='';const h=decodeURIComponent(location.hash.slice(1)).split('/');if(h[0]&&codes.includes(h[0])){ficha(h[0]);if(h[1]){const el=document.getElementById('s-'+h[1]);if(el)el.scrollIntoView();}else window.scrollTo(0,0)}else index();spy()}
 window.addEventListener('hashchange',route);route();
 </script>
 </body>
