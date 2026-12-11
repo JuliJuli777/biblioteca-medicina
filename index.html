@@ -91,39 +91,75 @@ a.card:hover{border-color:var(--border-accent);transform:translateY(-1px)}
 .tools .ic{font-size:26px;width:40px;text-align:center}
 .tip{font-size:13px;color:var(--text-secondary);background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:10px 14px;margin-top:1.5rem}
 foot{display:block;font-size:12px;color:var(--text-muted);margin-top:1.5rem}
+.hero .hora{font-size:34px;font-weight:600;letter-spacing:-.5px;line-height:1.1;margin:.2rem 0 0;font-variant-numeric:tabular-nums}
+.q{margin:.25rem 0 .6rem;font-size:18px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:1.25rem}
+.opt{font:inherit;text-align:left;cursor:pointer;color:var(--text-primary);background:var(--surface-2);border:.5px solid var(--border);border-radius:14px;padding:14px 14px;display:flex;flex-direction:column;gap:3px;transition:border-color .2s,transform .2s}
+.opt:hover{border-color:var(--border-accent);transform:translateY(-1px)}
+.opt .ic{font-size:26px}.opt b{font-size:15px;font-weight:600}.opt small{font-size:12px;color:var(--text-secondary);line-height:1.35}
+.opt.on{background:var(--bg-accent);border-color:var(--border-accent)}
+.sec{display:none}.sec.on{display:block}
+.todo{font-size:13px;color:var(--text-secondary);background:var(--surface-2);border:.5px dashed var(--border);border-radius:12px;padding:12px 14px;margin:.5rem 0 1rem;line-height:1.5}
+.ver{background:none;border:none;font:inherit;font-size:13px;color:var(--text-accent);cursor:pointer;padding:0;margin:0 0 1rem}
 </style>
 <script src="ajustes.js"></script>
 <script src="sync.js"></script>
 </head>
 <body><main>
 <div class="hero">
- <div><h1 id="hola">Mi biblioteca de estudio</h1><div class="fecha" id="fecha"></div></div>
+ <div><h1 id="hola">Mi biblioteca de estudio</h1><div class="hora" id="hora"></div><div class="fecha" id="fecha"></div></div>
  <div class="ring" id="ring"></div>
 </div>
 
-<section id="seguir" hidden>
+<div class="q">¿Qué quieres hacer hoy?</div>
+<div class="opts" id="opts">
+<button class="opt" data-s="estudiar"><span class="ic">📖</span><b>Estudiar</b><small>Fichas por especialidad y seguir donde quedaste</small></button>
+<button class="opt" data-s="repasar"><span class="ic">🧠</span><b>Repasar</b><small>Hoja en blanco: recordar antes de mirar</small></button>
+<button class="opt" data-s="espaciado"><span class="ic">🔁</span><b>Repaso espaciado</b><small>Volver a lo que ya estudiaste a tiempo</small></button>
+<button class="opt" data-s="practicar"><span class="ic">✍️</span><b>Practicar</b><small>Quiz y herramientas prácticas</small></button>
+<button class="opt" data-s="plan"><span class="ic">📅</span><b>Planificar</b><small>Temario, calendario y mis apuntes</small></button>
+</div>
+<button class="ver" id="vertodo">Ver todo junto</button>
+
+<section class="sec" id="s-estudiar">
+<div id="seguir" hidden>
 <h2>Continuar donde quedaste</h2>
 <div class="cont" id="cont"></div>
+</div>
+<div id="areas"></div>
 </section>
 
-<h2>Herramientas</h2>
+<section class="sec" id="s-repasar">
+<h2>Repasar con hoja en blanco</h2>
+<div class="todo">Método: antes de abrir la ficha, escribe de memoria todo lo que recuerdas del tema. Después abre la ficha, compara y corrige. Al abrir desde aquí, la ficha parte en <b>modo repaso</b> (respuestas ocultas hasta que las muestres).</div>
+<div class="cont" id="rep"></div>
+</section>
+
+<section class="sec" id="s-espaciado">
+<h2>Repaso espaciado</h2>
+<div class="todo">🚧 Esta sección aún se está construyendo: la idea es que cada tema que marques como estudiado vuelva a aparecer a los 1, 3, 7, 14 y 30 días, y que se agende solo en tu calendario. Por ahora puedes planificar tus repasos a mano en el calendario.</div>
+<div class="grid tools"><a class="card" href="calendario.html"><span class="ic">📅</span><div><b>Calendario de estudio</b><div class="d">Agenda tus repasos día a día.</div></div></a></div>
+</section>
+
+<section class="sec" id="s-practicar">
+<h2>Practicar</h2>
+<div class="grid">
+<a class="card" href="antibioticos-rueda.html"><span class="tag" style="background:var(--bg-tint-violet);color:var(--text-tint-violet)">Quiz</span><b>Rueda de antibióticos</b><span class="d">14 familias, filtros por bacteria, efectos adversos y modo quiz.</span></a>
+<a class="card" href="antibioticos-castillo.html"><span class="tag" style="background:var(--bg-tint-aqua);color:var(--text-tint-aqua)">Entender</span><b>La bacteria como castillo</b><span class="d">Dónde ataca cada familia, ribosoma 30S y 50S.</span></a>
+</div>
+</section>
+
+<section class="sec" id="s-plan">
+<h2>Planificar</h2>
 <div class="grid tools">
 <a class="card" href="temario.html"><span class="ic">🗂️</span><div><b>Temario EUNACOM</b><div class="d">7 áreas y 995 temas con el nivel exigido. Marca lo que estudias.</div></div></a>
 <a class="card" href="calendario.html"><span class="ic">📅</span><div><b>Calendario de estudio</b><div class="d">Día a día hasta diciembre 2027, con rachas y respaldo.</div></div></a>
 </div>
-
-<div id="areas"></div>
-
-<h2>Infectología práctica</h2>
-<div class="grid">
-<a class="card" href="antibioticos-rueda.html"><span class="tag" style="background:var(--bg-tint-violet);color:var(--text-tint-violet)">Práctica</span><b>Rueda de antibióticos</b><span class="d">14 familias, filtros por bacteria, efectos adversos y modo quiz.</span></a>
-<a class="card" href="antibioticos-castillo.html"><span class="tag" style="background:var(--bg-tint-aqua);color:var(--text-tint-aqua)">Entender</span><b>La bacteria como castillo</b><span class="d">Dónde ataca cada familia, ribosoma 30S y 50S, y las 4 familias de la fábrica.</span></a>
-</div>
-
 <h2>Mis apuntes</h2>
 <div class="grid">
 <a class="card" href="https://drive.google.com/drive/folders/1VwwYZeM6Jb8zquduACqB2sJMQnw6OtwT" target="_blank" rel="noopener"><span class="tag" style="background:var(--bg-tint-yellow);color:var(--text-tint-yellow)">Drive</span><b>Carpeta de gastro ↗</b><span class="d">Tus documentos de estudio de gastroenterología.</span></a>
 </div>
+</section>
 
 <div class="tip">⚙️ Usa el botón de abajo a la izquierda para cambiar el tema, el fondo (incluso una foto tuya), el color, la letra y el tamaño del texto.</div>
 <foot>Material de estudio personal. Confirma dosis e indicaciones con las guías clínicas vigentes.</foot>
@@ -133,12 +169,24 @@ const DATA=[{"n": 1, "t": "Medicina Interna", "sp": [{"t": "Cardiología", "pg":
 const S={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TINT=['violet','aqua','magenta','orange','yellow','violet','aqua'];
+const TZ='America/Santiago';
 function saludo(){
- const a=(window.AJUSTES&&AJUSTES.get())||{};const h=new Date().getHours();
+ const a=(window.AJUSTES&&AJUSTES.get())||{};const d=new Date();
+ const h=+new Intl.DateTimeFormat('es-CL',{hour:'numeric',hourCycle:'h23',timeZone:TZ}).format(d);
  const s=h<6?'Buenas noches':h<12?'Buenos días':h<20?'Buenas tardes':'Buenas noches';
- document.getElementById('hola').textContent=a.nombre?`${s}, ${a.nombre}`:'Mi biblioteca de estudio';
- document.getElementById('fecha').textContent=new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
+ document.getElementById('hola').textContent=a.nombre?`${s}, ${a.nombre}`:s;
+ document.getElementById('hora').textContent=new Intl.DateTimeFormat('es-CL',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:TZ}).format(d);
+ document.getElementById('fecha').textContent=new Intl.DateTimeFormat('es-CL',{weekday:'long',day:'numeric',month:'long',timeZone:TZ}).format(d)+' · hora de Chile continental';
 }
+setInterval(saludo,20000);
+function pick(k,noscroll){
+ document.querySelectorAll('.opt').forEach(b=>b.classList.toggle('on',b.dataset.s===k));
+ document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',k==='todo'||x.id==='s-'+k));
+ try{sessionStorage.setItem('inicio-sec',k)}catch(e){}
+ if(!noscroll&&k!=='todo'&&k){const el=document.getElementById('s-'+k);if(el&&innerWidth<700)el.scrollIntoView({behavior:'smooth',block:'start'})}
+}
+document.getElementById('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.s)});
+document.getElementById('vertodo').addEventListener('click',()=>pick('todo'));
 function render(){
  const done=new Set(S.get('eunacom-done',[]));
  let tot=0,hech=0,html='';
@@ -166,8 +214,16 @@ function render(){
   document.getElementById('cont').innerHTML=h;
  }
 }
-saludo();render();
-document.addEventListener('ajustes',()=>{saludo();render()});
+function repList(){
+ const r=S.get('recientes',[]);const PG={};DATA.forEach(a=>a.sp.forEach(s=>{if(s.pg)PG[s.pg]=s.t}));
+ const pn=u=>PG[(u||'').split('.html')[0]]||'';
+ const el=document.getElementById('rep');
+ el.innerHTML=r.length?r.slice(0,8).map(x=>`<a class="main" data-rv href="${esc(x.u)}" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text-primary);background:var(--surface-2);border:.5px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:8px"><span style="font-size:22px">🧠</span><div><small style="display:block;color:var(--text-secondary);font-size:12px">${esc(pn(x.u))}</small><b>${esc(x.f)}</b></div><span style="margin-left:auto;color:var(--text-accent);font-weight:600">Repasar →</span></a>`).join(''):'<div class="todo">Aún no has abierto fichas. Entra a «Estudiar», abre una y vuelve aquí para repasarla.</div>';
+ el.querySelectorAll('[data-rv]').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('fichas-repaso','true')}catch(e){}}));
+}
+saludo();render();repList();
+{let k='';try{k=sessionStorage.getItem('inicio-sec')||''}catch(e){}pick(k||'estudiar',true)}
+document.addEventListener('ajustes',()=>{saludo();render();repList()});
 window.addEventListener('pageshow',e=>{if(e.persisted)render()});
 </script>
 </body></html>
