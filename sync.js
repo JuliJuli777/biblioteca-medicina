@@ -90,7 +90,7 @@ document.addEventListener('aj-panel',function(ev){
   p.insertBefore(g,p.querySelector('.pie'));statusEl=g.querySelector('#sy-st');
   g.querySelector('#sy-go').onclick=async function(e){e.stopPropagation();var v=g.querySelector('#sy-em').value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){statusEl.textContent='Escribe un correo válido.';return}
    statusEl.textContent='Enviando…';
-   try{var r=await fetch(SB_URL+'/auth/v1/otp',{method:'POST',headers:h(),body:JSON.stringify({email:v,create_user:true,options:{emailRedirectTo:location.origin+location.pathname.replace(/[^/]*$/,'')+'index.html'},gotrue_meta_security:{}})});
+   try{var r=await fetch(SB_URL+'/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname.replace(/[^/]*$/,'')+'index.html'),{method:'POST',headers:h(),body:JSON.stringify({email:v,create_user:true,options:{emailRedirectTo:location.origin+location.pathname.replace(/[^/]*$/,'')+'index.html'},gotrue_meta_security:{}})});
     statusEl.textContent=r.ok?'Listo: revisa tu correo (y spam) y abre el enlace en este mismo dispositivo.':'No se pudo enviar ('+r.status+'). Intenta de nuevo en un minuto.'}catch(err){statusEl.textContent='Sin conexión.'}};
  }
 });
