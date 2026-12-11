@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan de repaso espaciado</title>
+<style>:root{
+--bg:#faf9f5;--surface-2:#ffffff;--bg-neutral:#f1efe8;--border:rgba(0,0,0,.1);--border-strong:rgba(0,0,0,.22);
+--text-primary:#1f1e1d;--text-secondary:#5f5e5a;--text-muted:#888780;
+--text-danger:#a32d2d;--text-success:#3b6d11;--text-warning:#854f0b;
+--bg-accent:#e6f1fb;--text-accent:#185fa5;--border-accent:#378add;--fill-accent:#378add;
+--bg-success:#eaf3de;--bg-warning:#faeeda;--bg-danger:#fcebeb;--border-success:#97c459;
+--radius:8px;--p:var(--text-primary);--t:var(--text-secondary);
+--bg-tint-violet:#eeedfe;--text-tint-violet:#3c3489;
+--bg-tint-aqua:#e1f5ee;--text-tint-aqua:#085041;
+--bg-tint-magenta:#fbeaf0;--text-tint-magenta:#72243e;
+--bg-tint-orange:#faece7;--text-tint-orange:#712b13;
+--bg-tint-yellow:#faeeda;--text-tint-yellow:#633806;
+}
+@media (prefers-color-scheme:dark){:root{
+--bg:#1a1a19;--surface-2:#242423;--bg-neutral:#2c2c2a;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.25);
+--text-primary:#eeede8;--text-secondary:#b4b2a9;--text-muted:#888780;
+--text-danger:#f09595;--text-success:#97c459;--text-warning:#fac775;
+--bg-accent:#0c447c;--text-accent:#b5d4f4;--border-accent:#85b7eb;--fill-accent:#85b7eb;
+--bg-success:#27500a;--bg-warning:#633806;--bg-danger:#501313;--border-success:#639922;
+--bg-tint-violet:#3c3489;--text-tint-violet:#cecbf6;
+--bg-tint-aqua:#085041;--text-tint-aqua:#9fe1cb;
+--bg-tint-magenta:#72243e;--text-tint-magenta:#f4c0d1;
+--bg-tint-orange:#712b13;--text-tint-orange:#f5c4b3;
+--bg-tint-yellow:#633806;--text-tint-yellow:#fac775;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:24px;font-weight:500;margin:0 0 .25rem}
+h2{font-size:18px;font-weight:500;margin:1.5rem 0 .5rem}
+p.sub{color:var(--text-secondary);margin:0 0 1rem}
+a{color:var(--text-accent)}
+.back{display:inline-block;margin-bottom:1rem;font-size:14px;text-decoration:none}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 12px;cursor:pointer}
+button:hover{background:var(--bg-neutral)}
+svg text{font-family:inherit}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.t{font-size:14px;fill:var(--text-primary)}
+.box{fill:var(--bg);stroke:var(--border-strong)}
+.leader{stroke:var(--text-muted);stroke-width:.5;stroke-dasharray:3 3;fill:none}
+.c-purple{--f:#eeedfe;--s:#534ab7;--t1:#3c3489;--t2:#534ab7}
+.c-teal{--f:#e1f5ee;--s:#0f6e56;--t1:#085041;--t2:#0f6e56}
+.c-coral{--f:#faece7;--s:#993c1d;--t1:#712b13;--t2:#993c1d}
+.c-amber{--f:#faeeda;--s:#854f0b;--t1:#633806;--t2:#854f0b}
+@media (prefers-color-scheme:dark){
+.c-purple{--f:#3c3489;--s:#afa9ec;--t1:#eeedfe;--t2:#cecbf6}
+.c-teal{--f:#085041;--s:#5dcaa5;--t1:#e1f5ee;--t2:#9fe1cb}
+.c-coral{--f:#712b13;--s:#f0997b;--t1:#faece7;--t2:#f5c4b3}
+.c-amber{--f:#633806;--s:#ef9f27;--t1:#faeeda;--t2:#fac775}}
+g[class*="c-"]>rect,g[class*="c-"]>circle,g[class*="c-"]>ellipse,rect[class*="c-"],circle[class*="c-"],ellipse[class*="c-"]{fill:var(--f);stroke:var(--s)}
+g[class*="c-"]>.th{fill:var(--t1)} g[class*="c-"]>.ts{fill:var(--t2)}
+.card{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem}
+
+main{max-width:760px}
+.box{background:var(--surface-2);border:.5px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.box h3{margin:0 0 8px;font-size:15px;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.box input,.box select{font:inherit;font-size:14px;color:var(--text-primary);background:var(--surface-1,transparent);border:.5px solid var(--border);border-radius:10px;padding:8px 10px}
+#q{flex:1;min-width:200px}
+.btn{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#fff;background:var(--fill-accent);border:none;border-radius:10px;padding:8px 14px}
+.btn.s{background:var(--surface-2);color:var(--text-primary);border:.5px solid var(--border);font-weight:500}
+.sug{display:none;margin-top:6px;border:.5px solid var(--border);border-radius:10px;overflow:hidden}
+.sug button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--text-primary);background:var(--surface-2);border:none;border-bottom:.5px solid var(--border);padding:8px 12px;cursor:pointer}
+.sug button small{color:var(--text-muted)}
+.it{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.it .n{flex:1;min-width:160px}.it .n b{font-weight:600;font-size:14px}.it .n small{display:block;color:var(--text-secondary);font-size:12px}
+.it.late{border-color:#c0392b}
+.r3{display:flex;gap:6px}
+.r3 button{font:inherit;font-size:13px;cursor:pointer;border-radius:9px;padding:6px 10px;border:.5px solid var(--border);background:var(--surface-2);color:var(--text-primary)}
+.r3 .b{background:var(--bg-tint-aqua);color:var(--text-tint-aqua)}.r3 .d{background:var(--bg-tint-yellow);color:var(--text-tint-yellow)}.r3 .m{background:var(--bg-tint-orange);color:var(--text-tint-orange)}
+.dia{font-size:13px;font-weight:600;margin:14px 0 6px;color:var(--text-secondary)}.dia::first-letter{text-transform:uppercase}
+.mini{font-size:12px;color:var(--text-muted)}
+.x{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px}
+.empty{color:var(--text-secondary);font-size:14px;padding:6px 0}
+.how{font-size:13px;color:var(--text-secondary);line-height:1.55}
+</style>
+<script src="ajustes.js"></script>
+<script src="sync.js"></script>
+</head>
+<body><main>
+<a class="back" href="index.html">← Volver a la biblioteca</a>
+<h1>Plan de repaso espaciado</h1>
+<p class="how">Agrega los temas que estás estudiando. Cada vez que los estudies o repases, el plan decide cuándo te toca volver: 1, 3, 7, 14 y 30 días después, y se adapta a cómo te fue.</p>
+
+<div class="box">
+<h3>1 · Agregar un tema</h3>
+<div class="row"><input id="q" placeholder="Busca en el temario o escribe un tema libre…" autocomplete="off"><select id="cuando"><option value="0">Lo estudié hoy</option><option value="-1">Lo estudié ayer</option><option value="-2">Hace 2 días</option><option value="-3">Hace 3 días</option><option value="-7">Hace 1 semana</option><option value="1">Lo voy a estudiar mañana</option></select><button class="btn" id="add">Agregar</button></div>
+<div class="sug" id="sug"></div>
+<div class="mini" style="margin-top:6px">Tip: puedes agregar varios seguidos. Los temas del temario se buscan por nombre.</div>
+</div>
+
+<div class="box">
+<h3>2 · ¿Tienes una fecha de examen? (opcional)</h3>
+<div class="row"><input type="date" id="exam"><button class="btn s" id="noexam">Quitar</button></div>
+<div class="mini" id="examinfo" style="margin-top:6px">Si la pones, el último repaso de cada tema cae justo antes del examen.</div>
+</div>
+
+<h2 id="hoyt">Hoy toca</h2>
+<div id="hoy"></div>
+
+<h2>Próximos días</h2>
+<div id="prox"></div>
+
+<h2>Todos mis temas <span class="mini" id="cnt"></span></h2>
+<div id="todos"></div>
+
+<div class="box how" style="margin-top:1.5rem"><b>Cómo funciona.</b> Al repasar, marca cómo te fue: <b>Bien</b> pasa al siguiente intervalo; <b>Dudoso</b> repite el mismo intervalo; <b>Mal</b> vuelve a empezar y te lo pone para mañana. Si repasas tarde, el siguiente intervalo cuenta desde el día en que realmente lo repasaste. Los intervalos crecientes (1-3-7-14-30 días) vienen de la evidencia sobre práctica espaciada y recuperación activa. Aprovecha cada repaso para hacer primero la hoja en blanco.</div>
+<foot>Tu plan se guarda en este dispositivo y se sincroniza si entraste a tu cuenta (⚙️).</foot>
+</main>
+<script>
+let TEMAS=[];
+fetch('temario.html').then(r=>r.text()).then(t=>{const i=t.indexOf('const D=')+8,j=t.indexOf(';\nconst S=',i);const d=JSON.parse(t.slice(i,j));TEMAS=d.flatMap(a=>a.sp.flatMap(sp=>sp.it.map(x=>[x[1],x[2]])))}).catch(()=>{});
+const INT=[1,3,7,14,30];
+const S={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtC=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'});
+const hoy=()=>fmtC.format(new Date());
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const ymd=t=>new Date(t).toISOString().slice(0,10);
+const add=(s,n)=>ymd(D(s)+n*864e5);
+const diff=(a,b)=>Math.round((D(a)-D(b))/864e5);
+const nom=s=>new Intl.DateTimeFormat('es-CL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(D(s));
+let P=S.get('plan',{items:[],exam:''});
+if(!P.items)P={items:[],exam:''};
+const save=()=>S.set('plan',P);
+function nextDue(from,stage){ // stage = number of successful reviews so far
+ if(stage>=INT.length)return null;
+ let d=add(from,INT[stage]);
+ if(P.exam){const lim=add(P.exam,-1);if(d>lim)d=lim;if(from>=lim)return null;}
+ return d;
+}
+function agregar(code,name){
+ const off=+document.getElementById('cuando').value,t=hoy();
+ const from=add(t,off);
+ if(P.items.some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('Ese tema ya está en tu plan.');return}
+ const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),code:code||'',name,stage:0,last:from,due:off>0?from:nextDue(from,0),hist:[]};
+ P.items.push(it);save();render();
+}
+const q=document.getElementById('q'),sug=document.getElementById('sug');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+q.addEventListener('input',()=>{
+ const v=norm(q.value.trim());if(v.length<2){sug.style.display='none';return}
+ const r=TEMAS.filter(t=>norm(t[1]).includes(v)).slice(0,8);
+ sug.innerHTML=r.map((t,i)=>`<button data-i="${TEMAS.indexOf(t)}">${esc(t[1])} <small>· ${esc(t[0])}</small></button>`).join('');
+ sug.style.display=r.length?'block':'none';
+});
+sug.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=TEMAS[+b.dataset.i];agregar(t[0],t[1]);q.value='';sug.style.display='none'});
+document.getElementById('add').onclick=()=>{const v=q.value.trim();if(!v)return;const m=TEMAS.find(t=>norm(t[1])===norm(v));agregar(m?m[0]:'',m?m[1]:v);q.value='';sug.style.display='none'};
+q.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('add').click()});
+const ex=document.getElementById('exam');ex.value=P.exam||'';
+ex.onchange=()=>{P.exam=ex.value;P.items.forEach(it=>{if(it.due&&P.exam){const lim=add(P.exam,-1);if(it.due>lim)it.due=lim}else if(!it.due&&it.stage<INT.length)it.due=nextDue(it.last,it.stage)});save();render()};
+document.getElementById('noexam').onclick=()=>{ex.value='';ex.onchange()};
+function rev(id,res){
+ const it=P.items.find(x=>x.id===id);if(!it)return;const t=hoy();
+ it.hist.push([t,res]);
+ if(res==='m')it.stage=0;else if(res==='b')it.stage++;
+ it.last=t;it.due=it.stage>=INT.length?null:(res==='m'?add(t,1):nextDue(t,it.stage));
+ if(res==='m'&&P.exam&&add(t,1)>=P.exam)it.due=null;
+ save();render();
+}
+function quitar(id){if(confirm('¿Quitar este tema del plan?')){P.items=P.items.filter(x=>x.id!==id);save();render()}}
+function row(it,btns){
+ const c=it.code?` · ${esc(it.code)}`:'';
+ const late=it.due&&it.due<hoy();
+ return `<div class="it${late?' late':''}"><div class="n"><b>${esc(it.name)}</b><small>${it.stage===0&&!it.hist.length?'Primer repaso':'Repaso '+(it.stage+1)}${c}${late?' · atrasado '+diff(hoy(),it.due)+' d':''}</small></div>${btns}</div>`;
+}
+const R3=id=>`<div class="r3"><button class="b" onclick="rev('${id}','b')">Bien ✓</button><button class="d" onclick="rev('${id}','d')">Dudoso</button><button class="m" onclick="rev('${id}','m')">Mal ✗</button></div>`;
+function render(){
+ const t=hoy();
+ const act=P.items.filter(x=>x.due);
+ const due=act.filter(x=>x.due<=t).sort((a,b)=>a.due.localeCompare(b.due));
+ document.getElementById('hoyt').textContent='Hoy toca'+(due.length?' ('+due.length+')':'');
+ document.getElementById('hoy').innerHTML=due.length?due.map(it=>row(it,R3(it.id))).join(''):`<div class="empty">${P.items.length?'Nada por repasar hoy. 🎉':'Agrega tu primer tema arriba para armar el plan.'}</div>`;
+ const fut=act.filter(x=>x.due>t).sort((a,b)=>a.due.localeCompare(b.due));
+ const by={};fut.forEach(x=>(by[x.due]=by[x.due]||[]).push(x));
+ const ks=Object.keys(by).slice(0,10);
+ document.getElementById('prox').innerHTML=ks.length?ks.map(k=>`<div class="dia">${nom(k)} · en ${diff(k,t)} día${diff(k,t)>1?'s':''}</div>`+by[k].map(it=>row(it,'')).join('')).join(''):'<div class="empty">Sin repasos programados.</div>';
+ document.getElementById('cnt').textContent=P.items.length?'('+P.items.length+')':'';
+ document.getElementById('todos').innerHTML=P.items.map(it=>`<div class="it"><div class="n"><b>${esc(it.name)}</b><small>${it.due?'Próximo repaso: '+nom(it.due):(it.stage>=INT.length?'Completó los 5 repasos ✅':'Sin más repasos antes del examen')}</small></div><button class="x" title="Quitar" onclick="quitar('${it.id}')">✕</button></div>`).join('')||'<div class="empty">Aún no hay temas.</div>';
+ document.getElementById('examinfo').textContent=P.exam?`Examen: ${nom(P.exam)} · faltan ${diff(P.exam,t)} días. Los repasos se ajustan para terminar antes.`:'Si la pones, el último repaso de cada tema cae justo antes del examen.';
+}
+render();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){P=S.get('plan',P);render()}});
+</script>
+</body></html>
