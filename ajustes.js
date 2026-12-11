@@ -132,6 +132,7 @@ function construir(){
   var sb=p.querySelector('#aj-sub');if(sb)sb.onclick=function(e){e.stopPropagation();fi.click()};
   var r=p.querySelector('#aj-tam');r.oninput=function(){A.tam=+r.value;p.querySelector('#aj-tv').textContent=r.value+'%';aplicar(A)};r.onchange=function(){set(A)};
   var n=p.querySelector('#aj-nom');n.oninput=function(){A.nombre=n.value.trim();set(A);try{document.dispatchEvent(new CustomEvent('ajustes',{detail:A}))}catch(e){}};
+  try{document.dispatchEvent(new CustomEvent('aj-panel',{detail:p}))}catch(e){}
   p.querySelector('#aj-reset').onclick=function(e){e.stopPropagation();var nom=A.nombre;A=Object.assign({},DEF,{nombre:nom});set(A);aplicar(A);pintar()};
  }
  function foto(file){
