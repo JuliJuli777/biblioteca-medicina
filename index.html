@@ -58,57 +58,115 @@ g[class*="c-"]>rect,g[class*="c-"]>circle,g[class*="c-"]>ellipse,rect[class*="c-
 g[class*="c-"]>.th{fill:var(--t1)} g[class*="c-"]>.ts{fill:var(--t2)}
 .card{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-a.item{display:block;text-decoration:none;color:var(--text-primary);background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem;transition:border-color .2s}
-a.item:hover{border-color:var(--border-accent)}
-a.item b{font-weight:500;font-size:15px;display:block}
-a.item span{font-size:13px;color:var(--text-secondary)}
-.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:var(--radius);margin-bottom:6px}
-.empty{font-size:14px;color:var(--text-muted);border:.5px dashed var(--border-strong);border-radius:12px;padding:1rem 1.25rem}
-details{margin-top:2rem;font-size:14px;color:var(--text-secondary)}
-summary{cursor:pointer;color:var(--text-primary)}
+main{max-width:860px}
+.hero{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:.5rem 0 1.25rem}
+.hero h1{font-size:26px;font-weight:600;margin:0}
+.hero .fecha{color:var(--text-secondary);font-size:14px;margin-top:2px}.hero .fecha::first-letter{text-transform:uppercase}
+.ring{display:flex;align-items:center;gap:12px;background:var(--surface-2);border:.5px solid var(--border);border-radius:14px;padding:10px 16px}
+.ring svg{width:56px;height:56px;transform:rotate(-90deg)}
+.ring b{font-size:18px;font-weight:600;display:block;line-height:1.2}.ring span{font-size:12px;color:var(--text-secondary)}
+h2{display:flex;align-items:center;gap:8px}
+h2 .cnt{font-size:12px;font-weight:400;color:var(--text-muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text-primary);background:var(--surface-2);border:.5px solid var(--border);border-radius:14px;padding:14px 16px;transition:border-color .2s,transform .2s}
+a.card:hover{border-color:var(--border-accent);transform:translateY(-1px)}
+.card b{font-weight:600;font-size:15px}
+.card .d{font-size:13px;color:var(--text-secondary);line-height:1.45}
+.card .bar{height:5px;border-radius:5px;background:var(--bg-neutral);overflow:hidden;margin-top:6px}
+.card .bar i{display:block;height:100%;background:var(--fill-accent);border-radius:5px}
+.card .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted)}
+.card.off{background:transparent;border-style:dashed;opacity:.75}
+.tag{display:inline-block;font-size:11px;font-weight:500;padding:2px 9px;border-radius:999px;align-self:flex-start;margin-bottom:2px}
+.cont{display:grid;grid-template-columns:1fr;gap:8px}
+.cont a.main{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text-primary);background:var(--bg-accent);border:.5px solid var(--border-accent);border-radius:14px;padding:14px 16px}
+.cont a.main .ic{font-size:24px}
+.cont a.main small{display:block;color:var(--text-secondary);font-size:12px}
+.cont a.main b{font-size:16px;font-weight:600}
+.cont a.main .go{margin-left:auto;color:var(--text-accent);font-weight:600;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{font-size:13px;text-decoration:none;color:var(--text-primary);background:var(--surface-2);border:.5px solid var(--border);border-radius:999px;padding:5px 12px}
+.chips a:hover{border-color:var(--border-accent)}
+.chips a small{color:var(--text-muted)}
+.tools .card{flex-direction:row;align-items:center;gap:14px}
+.tools .ic{font-size:26px;width:40px;text-align:center}
+.tip{font-size:13px;color:var(--text-secondary);background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:10px 14px;margin-top:1.5rem}
+foot{display:block;font-size:12px;color:var(--text-muted);margin-top:1.5rem}
 </style>
+<script src="ajustes.js"></script>
 </head>
 <body><main>
-<h1>Mi biblioteca de estudio</h1>
-<p class="sub">Medicina · material visual para repasar y practicar.</p>
-
-<h2>EUNACOM</h2>
-<div class="grid">
-<a class="item" href="temario.html"><span class="tag" style="background:var(--bg-tint-orange);color:var(--text-tint-orange)">Temario 2026</span><b>Temario por áreas</b><span>7 áreas, 21 especialidades y 995 temas con el nivel exigido, progreso y tus carpetas de Drive.</span></a>
-<a class="item" href="calendario.html"><span class="tag" style="background:var(--bg-tint-aqua);color:var(--text-tint-aqua)">Seguimiento</span><b>Calendario de estudio</b><span>Día a día hasta diciembre 2027, con rachas y respaldo.</span></a>
-<a class="item" href="cardiologia.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Cardiología</b><span>33 patologías: de la definición al tratamiento, con cuadro Chile vs. guías y ECG reales.</span></a>
-<a class="item" href="diabetes.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Diabetes y nutrición</b><span>26 temas: DM1, DM2, diabetes y embarazo, pie diabético, cetoacidosis, estado hiperosmolar, hipoglicemia, obesidad y carencias.</span></a>
-<a class="item" href="endocrinologia.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Endocrinología</b><span>28 temas: tiroides, suprarrenal, hipófisis, calcio y hueso, gónadas, y urgencias como tormenta tiroidea y crisis suprarrenal.</span></a><a class="item" href="infecciosas.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Enfermedades infecciosas</b><span>39 temas: sepsis, meningitis, endocarditis, VIH, tuberculosis, hanta y zoonosis de Chile como hidatidosis y triquinosis.</span></a>
-<a class="item" href="respiratorias.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Enfermedades respiratorias</b><span>52 temas: asma, EPOC, neumonía, TBC y urgencias respiratorias</span></a>
-<a class="item" href="gastroenterologia.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Gastroenterología</b><span>42 temas: cirrosis, hepatitis, úlcera, pancreatitis y hemorragia digestiva</span></a>
-<a class="item" href="geriatria.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Geriatría</b><span>22 temas: caídas, demencia, delirium, fragilidad y fractura de cadera</span></a>
-<a class="item" href="hematologia.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Hémato-oncología</b><span>28 temas: anemias, leucemias, linfomas, mieloma y urgencias oncológicas</span></a>
-<a class="item" href="nefrologia.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Nefrología</b><span>38 temas: ERC, trastornos del sodio y potasio, glomerulopatías, HTA e IRA</span></a>
-<a class="item" href="neurologia.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Neurología</b><span>50 temas: ACV, epilepsia, cefaleas, demencias, neuropatías y urgencias neurológicas</span></a>
-<a class="item" href="reumatologia.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Reumatología</b><span>27 temas: artritis reumatoídea, lupus, gota, espondiloartritis, vasculitis y dolor musculoesquelético</span></a>
-<a class="item" href="pediatria.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Pediatría</b><span>171 temas: neonatología, infecciones, crecimiento y desarrollo, especialidades pediátricas y urgencias</span></a>
-<a class="item" href="ginecologia.html"><span class="tag" style="background:var(--bg-tint-magenta);color:var(--text-tint-magenta)">Fichas</span><b>Obstetricia y ginecología</b><span>53 temas: embarazo patológico, ginecología, oncología ginecológica y urgencias obstétricas</span></a>
+<div class="hero">
+ <div><h1 id="hola">Mi biblioteca de estudio</h1><div class="fecha" id="fecha"></div></div>
+ <div class="ring" id="ring"></div>
 </div>
 
-<h2>Infectología</h2>
-<div class="grid">
-<a class="item" href="antibioticos-rueda.html"><span class="tag" style="background:var(--bg-tint-violet);color:var(--text-tint-violet)">Práctica</span><b>Rueda de antibióticos</b><span>14 familias, filtros por bacteria, efectos adversos y modo quiz.</span></a>
-<a class="item" href="antibioticos-castillo.html"><span class="tag" style="background:var(--bg-tint-aqua);color:var(--text-tint-aqua)">Entender</span><b>La bacteria como castillo</b><span>Dónde ataca cada familia, ribosoma 30S y 50S, y las 4 familias de la fábrica.</span></a>
+<section id="seguir" hidden>
+<h2>Continuar donde quedaste</h2>
+<div class="cont" id="cont"></div>
+</section>
+
+<h2>Herramientas</h2>
+<div class="grid tools">
+<a class="card" href="temario.html"><span class="ic">🗂️</span><div><b>Temario EUNACOM</b><div class="d">7 áreas y 995 temas con el nivel exigido. Marca lo que estudias.</div></div></a>
+<a class="card" href="calendario.html"><span class="ic">📅</span><div><b>Calendario de estudio</b><div class="d">Día a día hasta diciembre 2027, con rachas y respaldo.</div></div></a>
 </div>
 
-<h2>Gastroenterología</h2>
+<div id="areas"></div>
+
+<h2>Infectología práctica</h2>
 <div class="grid">
-<a class="item" href="https://drive.google.com/drive/folders/1VwwYZeM6Jb8zquduACqB2sJMQnw6OtwT" target="_blank" rel="noopener"><span class="tag" style="background:var(--bg-tint-yellow);color:var(--text-tint-yellow)">Mis apuntes</span><b>Carpeta de gastro en Drive ↗</b><span>Tus documentos de estudio de gastroenterología.</span></a>
+<a class="card" href="antibioticos-rueda.html"><span class="tag" style="background:var(--bg-tint-violet);color:var(--text-tint-violet)">Práctica</span><b>Rueda de antibióticos</b><span class="d">14 familias, filtros por bacteria, efectos adversos y modo quiz.</span></a>
+<a class="card" href="antibioticos-castillo.html"><span class="tag" style="background:var(--bg-tint-aqua);color:var(--text-tint-aqua)">Entender</span><b>La bacteria como castillo</b><span class="d">Dónde ataca cada familia, ribosoma 30S y 50S, y las 4 familias de la fábrica.</span></a>
 </div>
 
-<h2>Próximos temas</h2>
-<div class="empty">Páginas visuales de pediatría, ginecología, psiquiatría y salud pública (5º año).</div>
+<h2>Mis apuntes</h2>
+<div class="grid">
+<a class="card" href="https://drive.google.com/drive/folders/1VwwYZeM6Jb8zquduACqB2sJMQnw6OtwT" target="_blank" rel="noopener"><span class="tag" style="background:var(--bg-tint-yellow);color:var(--text-tint-yellow)">Drive</span><b>Carpeta de gastro ↗</b><span class="d">Tus documentos de estudio de gastroenterología.</span></a>
+</div>
 
-<details><summary>Cómo agregar una página nueva</summary>
-<p>1. En GitHub, entra al repositorio y usa "Add file" → "Upload files" para subir el nuevo .html.<br>
-2. Edita este index.html y copia uno de los bloques <code>&lt;a class="item"&gt;</code>, cambiando el enlace y el texto.<br>
-3. Guarda con "Commit changes". En uno o dos minutos aparece en la página.</p>
-</details>
-<p style="font-size:12px;color:var(--text-muted);margin-top:1.5rem">Material de estudio personal. Confirma dosis e indicaciones con las guías clínicas vigentes.</p>
-</main></body></html>
+<div class="tip">⚙️ Usa el botón de abajo a la izquierda para cambiar el tema, el fondo (incluso una foto tuya), el color, la letra y el tamaño del texto.</div>
+<foot>Material de estudio personal. Confirma dosis e indicaciones con las guías clínicas vigentes.</foot>
+</main>
+<script>
+const DATA=[{"n": 1, "t": "Medicina Interna", "sp": [{"t": "Cardiología", "pg": "cardiologia", "n": 33, "pre": "1.01.", "d": "angina, IAM, arritmias, valvulopatías, insuficiencia cardíaca y ECG reales"}, {"t": "Diabetes y nutrición", "pg": "diabetes", "n": 26, "pre": "1.02.", "d": "DM1, DM2, diabetes y embarazo, pie diabético, cetoacidosis, hipoglicemia y obesidad"}, {"t": "Endocrinología", "pg": "endocrinologia", "n": 28, "pre": "1.03.", "d": "tiroides, suprarrenal, hipófisis, calcio y hueso, y crisis endocrinas"}, {"t": "Enfermedades infecciosas", "pg": "infecciosas", "n": 39, "pre": "1.04.", "d": "sepsis, meningitis, endocarditis, VIH, TBC, hanta, hidatidosis y triquinosis"}, {"t": "Enfermedades respiratorias", "pg": "respiratorias", "n": 52, "pre": "1.05.", "d": "asma, EPOC, neumonía, TBC, derrame pleural y urgencias respiratorias"}, {"t": "Gastroenterología", "pg": "gastroenterologia", "n": 42, "pre": "1.06.", "d": "cirrosis, hepatitis, úlcera, pancreatitis y hemorragia digestiva"}, {"t": "Geriatría", "pg": "geriatria", "n": 22, "pre": "1.07.", "d": "caídas, demencia, delirium, fragilidad y fractura de cadera"}, {"t": "Hémato-oncología", "pg": "hematologia", "n": 28, "pre": "1.08.", "d": "anemias, leucemias, linfomas, mieloma y urgencias oncológicas"}, {"t": "Nefrología", "pg": "nefrologia", "n": 38, "pre": "1.09.", "d": "ERC, sodio y potasio, glomerulopatías, HTA e insuficiencia renal aguda"}, {"t": "Neurología", "pg": "neurologia", "n": 50, "pre": "1.10.", "d": "ACV, epilepsia, cefaleas, demencias, neuropatías y urgencias"}, {"t": "Reumatología", "pg": "reumatologia", "n": 27, "pre": "1.11.", "d": "artritis reumatoídea, lupus, gota, espondiloartritis y vasculitis"}]}, {"n": 2, "t": "Pediatría", "sp": [{"t": "Pediatría general", "pg": "pediatria", "n": 171, "pre": "2.01.", "d": "neonatología, infecciones, crecimiento y desarrollo, especialidades y urgencias"}]}, {"n": 3, "t": "Obstetricia y ginecología", "sp": [{"t": "Obstetricia y ginecología", "pg": "ginecologia", "n": 53, "pre": "3.01.", "d": "embarazo patológico, ginecología, oncología ginecológica y urgencias obstétricas"}]}, {"n": 4, "t": "Cirugía", "sp": [{"t": "Cirugía general y anestesia", "pg": null, "n": 90, "pre": "4.01.", "d": ""}, {"t": "Traumatología", "pg": null, "n": 24, "pre": "4.02.", "d": ""}, {"t": "Urología", "pg": null, "n": 37, "pre": "4.03.", "d": ""}]}, {"n": 5, "t": "Psiquiatría", "sp": [{"t": "Psiquiatría general", "pg": null, "n": 39, "pre": "5.01.", "d": ""}]}, {"n": 6, "t": "Especialidades", "sp": [{"t": "Dermatología", "pg": null, "n": 49, "pre": "6.01.", "d": ""}, {"t": "Oftalmología", "pg": null, "n": 41, "pre": "6.02.", "d": ""}, {"t": "Otorrinolaringología", "pg": null, "n": 51, "pre": "6.03.", "d": ""}]}, {"n": 7, "t": "Salud Pública", "sp": [{"t": "Salud pública", "pg": null, "n": 55, "pre": "7.01.", "d": ""}]}];
+const S={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TINT=['violet','aqua','magenta','orange','yellow','violet','aqua'];
+function saludo(){
+ const a=(window.AJUSTES&&AJUSTES.get())||{};const h=new Date().getHours();
+ const s=h<6?'Buenas noches':h<12?'Buenos días':h<20?'Buenas tardes':'Buenas noches';
+ document.getElementById('hola').textContent=a.nombre?`${s}, ${a.nombre}`:'Mi biblioteca de estudio';
+ document.getElementById('fecha').textContent=new Date().toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
+}
+function render(){
+ const done=new Set(S.get('eunacom-done',[]));
+ let tot=0,hech=0,html='';
+ DATA.forEach((a,i)=>{
+  const tint=TINT[i%TINT.length];let at=0,ah=0,cards='';
+  a.sp.forEach(s=>{
+   const n=[...done].filter(c=>c.startsWith(s.pre)).length;at+=s.n;ah+=n;
+   const pct=Math.round(100*n/s.n);
+   if(s.pg){cards+=`<a class="card" href="${s.pg}.html"><span class="tag" style="background:var(--bg-tint-${tint});color:var(--text-tint-${tint})">${s.n} fichas</span><b>${esc(s.t)}</b><span class="d">${esc(s.d)}</span><div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>${n} de ${s.n} estudiadas</span><span>${pct}%</span></div></a>`}
+   else{cards+=`<div class="card off"><span class="tag" style="background:var(--bg-neutral);color:var(--text-muted)">En preparación</span><b>${esc(s.t)}</b><span class="d">${s.n} temas · las fichas vienen pronto. Ya puedes marcar avance en el <a href="temario.html#a${a.n}">temario</a>.</span></div>`}
+  });
+  tot+=at;hech+=ah;
+  html+=`<h2>${esc(a.t)} <span class="cnt">${ah}/${at}</span></h2><div class="grid">${cards}</div>`;
+ });
+ document.getElementById('areas').innerHTML=html;
+ const p=tot?hech/tot:0,R=24,C=2*Math.PI*R;
+ document.getElementById('ring').innerHTML=`<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="${R}" fill="none" stroke="var(--bg-neutral)" stroke-width="6"/><circle cx="28" cy="28" r="${R}" fill="none" stroke="var(--fill-accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C*p} ${C}"/></svg><div><b>${p>0&&p<.01?'<1':Math.round(p*100)}%</b><span>${hech} de ${tot} temas</span></div>`;
+ const PG={};DATA.forEach(a=>a.sp.forEach(s=>{if(s.pg)PG[s.pg]=s.t}));const pn=u=>PG[(u||'').split('.html')[0]]||'';
+ const r=S.get('recientes',[]);
+ if(r.length){
+  document.getElementById('seguir').hidden=false;
+  const f=r[0];
+  let h=`<a class="main" href="${esc(f.u)}"><span class="ic">📖</span><div><small>${esc(pn(f.u))}</small><b>${esc(f.f)}</b></div><span class="go">Seguir →</span></a>`;
+  if(r.length>1)h+='<div class="chips">'+r.slice(1,6).map(x=>`<a href="${esc(x.u)}">${esc(x.f)} <small>· ${esc(pn(x.u))}</small></a>`).join('')+'</div>';
+  document.getElementById('cont').innerHTML=h;
+ }
+}
+saludo();render();
+document.addEventListener('ajustes',()=>{saludo();render()});
+window.addEventListener('pageshow',e=>{if(e.persisted)render()});
+</script>
+</body></html>
