@@ -217,9 +217,10 @@ function render(){
 }
 function espResumen(){
  const P=S.get('plan',{items:[]});const t=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date());
- const it=(P.items||[]).filter(x=>x.due);const due=it.filter(x=>x.due<=t);
+ const its=(P.items||[]).filter(x=>x.due);const due=its.filter(x=>x.due<=t);
+ const nE=due.filter(x=>(x.lista||(x.code?'eunacom':'carrera'))==='eunacom').length,nC=due.length-nE;
  const el=document.getElementById('esp');
- el.innerHTML=!(P.items||[]).length?'<div class="todo">Aún no tienes temas en el plan. Entra a «Mi plan de repaso», agrega lo que estás estudiando y desde ahí te digo cuándo repasar cada tema.</div>':due.length?`<a class="main" href="plan.html" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text-primary);background:var(--bg-accent);border:.5px solid var(--border-accent);border-radius:14px;padding:14px 16px;margin-bottom:12px"><span style="font-size:24px">🔁</span><div><b>Hoy te toca repasar ${due.length} tema${due.length>1?'s':''}</b><small style="display:block;color:var(--text-secondary);font-size:12px">${due.slice(0,3).map(x=>esc(x.name)).join(' · ')}${due.length>3?'…':''}</small></div><span style="margin-left:auto;color:var(--text-accent);font-weight:600">Ir →</span></a>`:'<div class="todo">Hoy no te toca repasar nada. 🎉</div>';
+ el.innerHTML=!(P.items||[]).length?'<div class="todo">Aún no tienes temas en el plan. Hay dos listas: una para el EUNACOM y otra para lo que estudias durante el año en la universidad. Entra a «Mi plan de repaso» y agrega tus primeros temas.</div>':due.length?`<a class="main" href="plan.html" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text-primary);background:var(--bg-accent);border:.5px solid var(--border-accent);border-radius:14px;padding:14px 16px;margin-bottom:12px"><span style="font-size:24px">🔁</span><div><b>Hoy te toca repasar ${due.length} tema${due.length>1?'s':''}</b><small style="display:block;color:var(--text-secondary);font-size:12px">${nE?nE+' de EUNACOM':''}${nE&&nC?' · ':''}${nC?nC+' de tu año en la universidad':''}</small></div><span style="margin-left:auto;color:var(--text-accent);font-weight:600">Ir →</span></a>`:'<div class="todo">Hoy no te toca repasar nada. 🎉</div>';
  const n=document.querySelector('[data-s=espaciado] small');if(n&&due.length)n.textContent=due.length+' por repasar hoy';
 }
 function repList(){

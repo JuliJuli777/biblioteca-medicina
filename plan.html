@@ -79,6 +79,7 @@ main{max-width:760px}
 .mini{font-size:12px;color:var(--text-muted)}
 .x{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px}
 .empty{color:var(--text-secondary);font-size:14px;padding:6px 0}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.tabs button{font:inherit;font-size:14px;cursor:pointer;color:var(--text-primary);background:var(--surface-2);border:.5px solid var(--border);border-radius:999px;padding:8px 16px}.tabs button.on{background:var(--bg-accent);border-color:var(--border-accent);font-weight:600}.bd{display:inline-block;min-width:18px;text-align:center;font-size:12px;border-radius:999px;background:var(--fill-accent);color:#fff;padding:0 6px;margin-left:4px}.bd:empty{display:none}
 .how{font-size:13px;color:var(--text-secondary);line-height:1.55}
 </style>
 <script src="ajustes.js"></script>
@@ -87,7 +88,8 @@ main{max-width:760px}
 <body><main>
 <a class="back" href="index.html">← Volver a la biblioteca</a>
 <h1>Plan de repaso espaciado</h1>
-<p class="how">Agrega los temas que estás estudiando. Cada vez que los estudies o repases, el plan decide cuándo te toca volver: 1, 3, 7, 14 y 30 días después, y se adapta a cómo te fue.</p>
+<div class="tabs" id="tabs"><button data-t="eunacom">🎓 Continuar con EUNACOM <span class="bd" id="bd-eunacom"></span></button><button data-t="carrera">📚 Estudiar para la universidad <span class="bd" id="bd-carrera"></span></button></div>
+<p class="how" id="lead">Agrega los temas que estás estudiando. Cada vez que los estudies o repases, el plan decide cuándo te toca volver: 1, 3, 7, 14 y 30 días después, y se adapta a cómo te fue.</p>
 
 <div class="box">
 <h3>1 · Agregar un tema</h3>
@@ -97,7 +99,7 @@ main{max-width:760px}
 </div>
 
 <div class="box">
-<h3>2 · ¿Tienes una fecha de examen? (opcional)</h3>
+<h3>2 · ¿Tienes fecha de examen para esta lista? (opcional)</h3>
 <div class="row"><input type="date" id="exam"><button class="btn s" id="noexam">Quitar</button></div>
 <div class="mini" id="examinfo" style="margin-top:6px">Si la pones, el último repaso de cada tema cae justo antes del examen.</div>
 </div>
@@ -127,20 +129,25 @@ const ymd=t=>new Date(t).toISOString().slice(0,10);
 const add=(s,n)=>ymd(D(s)+n*864e5);
 const diff=(a,b)=>Math.round((D(a)-D(b))/864e5);
 const nom=s=>new Intl.DateTimeFormat('es-CL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(D(s));
-let P=S.get('plan',{items:[],exam:''});
-if(!P.items)P={items:[],exam:''};
+let P=S.get('plan',{items:[]});
+if(!P.items)P={items:[]};
+if(!P.exams)P.exams={};
+if(P.exam){P.exams.eunacom=P.exam;delete P.exam}
+P.items.forEach(x=>{if(!x.lista)x.lista=x.code?'eunacom':'carrera'});
+if(!P.tab)P.tab='eunacom';
+const exOf=l=>P.exams[l]||'';
 const save=()=>S.set('plan',P);
-function nextDue(from,stage){ // stage = number of successful reviews so far
+function nextDue(from,stage,lista){const EX=exOf(lista); // stage = number of successful reviews so far
  if(stage>=INT.length)return null;
  let d=add(from,INT[stage]);
- if(P.exam){const lim=add(P.exam,-1);if(d>lim)d=lim;if(from>=lim)return null;}
+ if(EX){const lim=add(EX,-1);if(d>lim)d=lim;if(from>=lim)return null;}
  return d;
 }
 function agregar(code,name){
  const off=+document.getElementById('cuando').value,t=hoy();
  const from=add(t,off);
- if(P.items.some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('Ese tema ya está en tu plan.');return}
- const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),code:code||'',name,stage:0,last:from,due:off>0?from:nextDue(from,0),hist:[]};
+ if(P.items.some(x=>x.lista===P.tab&&x.name.toLowerCase()===name.toLowerCase())){alert('Ese tema ya está en esta lista.');return}
+ const it={lista:P.tab,id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),code:code||'',name,stage:0,last:from,due:off>0?from:nextDue(from,0,P.tab),hist:[]};
  P.items.push(it);save();render();
 }
 const q=document.getElementById('q'),sug=document.getElementById('sug');
@@ -154,15 +161,16 @@ q.addEventListener('input',()=>{
 sug.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=TEMAS[+b.dataset.i];agregar(t[0],t[1]);q.value='';sug.style.display='none'});
 document.getElementById('add').onclick=()=>{const v=q.value.trim();if(!v)return;const m=TEMAS.find(t=>norm(t[1])===norm(v));agregar(m?m[0]:'',m?m[1]:v);q.value='';sug.style.display='none'};
 q.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('add').click()});
-const ex=document.getElementById('exam');ex.value=P.exam||'';
-ex.onchange=()=>{P.exam=ex.value;P.items.forEach(it=>{if(it.due&&P.exam){const lim=add(P.exam,-1);if(it.due>lim)it.due=lim}else if(!it.due&&it.stage<INT.length)it.due=nextDue(it.last,it.stage)});save();render()};
+const ex=document.getElementById('exam');
+ex.onchange=()=>{P.exams[P.tab]=ex.value;const EX=ex.value;P.items.filter(it=>it.lista===P.tab).forEach(it=>{if(it.due&&EX){const lim=add(EX,-1);if(it.due>lim)it.due=lim}else if(!it.due&&it.stage<INT.length)it.due=nextDue(it.last,it.stage,it.lista)});save();render()};
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.tab=b.dataset.t;save();render()});
 document.getElementById('noexam').onclick=()=>{ex.value='';ex.onchange()};
 function rev(id,res){
  const it=P.items.find(x=>x.id===id);if(!it)return;const t=hoy();
  it.hist.push([t,res]);
  if(res==='m')it.stage=0;else if(res==='b')it.stage++;
- it.last=t;it.due=it.stage>=INT.length?null:(res==='m'?add(t,1):nextDue(t,it.stage));
- if(res==='m'&&P.exam&&add(t,1)>=P.exam)it.due=null;
+ it.last=t;const EX=exOf(it.lista);it.due=it.stage>=INT.length?null:(res==='m'?add(t,1):nextDue(t,it.stage,it.lista));
+ if(res==='m'&&EX&&add(t,1)>=EX)it.due=null;
  save();render();
 }
 function quitar(id){if(confirm('¿Quitar este tema del plan?')){P.items=P.items.filter(x=>x.id!==id);save();render()}}
@@ -174,17 +182,24 @@ function row(it,btns){
 const R3=id=>`<div class="r3"><button class="b" onclick="rev('${id}','b')">Bien ✓</button><button class="d" onclick="rev('${id}','d')">Dudoso</button><button class="m" onclick="rev('${id}','m')">Mal ✗</button></div>`;
 function render(){
  const t=hoy();
- const act=P.items.filter(x=>x.due);
+ const all=P.items;
+ ['eunacom','carrera'].forEach(l=>{const n=all.filter(x=>x.lista===l&&x.due&&x.due<=t).length;document.getElementById('bd-'+l).textContent=n||''});
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===P.tab));
+ const mine=all.filter(x=>x.lista===P.tab);
+ document.getElementById('lead').textContent=P.tab==='eunacom'?'Temas para preparar el EUNACOM. Agrégalos desde el temario y el plan te dice cuándo volver a cada uno.':'Lo que vas estudiando durante el año en la universidad (5º año). Escribe el tema o la clase, y el plan te dice cuándo repasarlo.';
+ document.getElementById('q').placeholder=P.tab==='eunacom'?'Busca en el temario EUNACOM…':'Escribe el tema o la clase (también puedes buscar en el temario)…';
+ ex.value=exOf(P.tab);
+ const act=mine.filter(x=>x.due);
  const due=act.filter(x=>x.due<=t).sort((a,b)=>a.due.localeCompare(b.due));
  document.getElementById('hoyt').textContent='Hoy toca'+(due.length?' ('+due.length+')':'');
- document.getElementById('hoy').innerHTML=due.length?due.map(it=>row(it,R3(it.id))).join(''):`<div class="empty">${P.items.length?'Nada por repasar hoy. 🎉':'Agrega tu primer tema arriba para armar el plan.'}</div>`;
+ document.getElementById('hoy').innerHTML=due.length?due.map(it=>row(it,R3(it.id))).join(''):`<div class="empty">${mine.length?'Nada por repasar hoy. 🎉':'Agrega tu primer tema arriba para armar el plan.'}</div>`;
  const fut=act.filter(x=>x.due>t).sort((a,b)=>a.due.localeCompare(b.due));
  const by={};fut.forEach(x=>(by[x.due]=by[x.due]||[]).push(x));
  const ks=Object.keys(by).slice(0,10);
  document.getElementById('prox').innerHTML=ks.length?ks.map(k=>`<div class="dia">${nom(k)} · en ${diff(k,t)} día${diff(k,t)>1?'s':''}</div>`+by[k].map(it=>row(it,'')).join('')).join(''):'<div class="empty">Sin repasos programados.</div>';
- document.getElementById('cnt').textContent=P.items.length?'('+P.items.length+')':'';
- document.getElementById('todos').innerHTML=P.items.map(it=>`<div class="it"><div class="n"><b>${esc(it.name)}</b><small>${it.due?'Próximo repaso: '+nom(it.due):(it.stage>=INT.length?'Completó los 5 repasos ✅':'Sin más repasos antes del examen')}</small></div><button class="x" title="Quitar" onclick="quitar('${it.id}')">✕</button></div>`).join('')||'<div class="empty">Aún no hay temas.</div>';
- document.getElementById('examinfo').textContent=P.exam?`Examen: ${nom(P.exam)} · faltan ${diff(P.exam,t)} días. Los repasos se ajustan para terminar antes.`:'Si la pones, el último repaso de cada tema cae justo antes del examen.';
+ document.getElementById('cnt').textContent=mine.length?'('+mine.length+')':'';
+ document.getElementById('todos').innerHTML=mine.map(it=>`<div class="it"><div class="n"><b>${esc(it.name)}</b><small>${it.due?'Próximo repaso: '+nom(it.due):(it.stage>=INT.length?'Completó los 5 repasos ✅':'Sin más repasos antes del examen')}</small></div><button class="x" title="Quitar" onclick="quitar('${it.id}')">✕</button></div>`).join('')||'<div class="empty">Aún no hay temas.</div>';
+ const EXM=exOf(P.tab);document.getElementById('examinfo').textContent=EXM?`Examen: ${nom(EXM)} · faltan ${diff(EXM,t)} días. Los repasos se ajustan para terminar antes.`:'Si la pones, el último repaso de cada tema cae justo antes del examen.';
 }
 render();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){P=S.get('plan',P);render()}});
