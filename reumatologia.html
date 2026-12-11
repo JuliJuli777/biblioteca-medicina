@@ -202,7 +202,7 @@ const F={"items": [{"code": "1.11.1.001", "sec": "1", "name": "Artritis psoriát
 const S={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*\w])\*(?![\s*])([^*\n]+?)\*(?![*\w])/g,'$1<em>$2</em>');
 const DX={E:['dE','Dx específico'],S:['dS','Dx de sospecha']},TT={C:['tC','Tto completo'],I:['tI','Tto inicial']},SG={C:['sC','Seguimiento completo'],D:['sD','Seguimiento: derivar'],N:['sN','Sin seguimiento']};
 const chip=(m,k)=>m[k]?`<span class="ch ${m[k][0]}">${m[k][1]}</span>`:'';
 const SEC={'1':'Situaciones clínicas','2':'Urgencias'};
