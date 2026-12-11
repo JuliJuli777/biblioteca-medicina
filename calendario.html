@@ -172,6 +172,7 @@ document.getElementById('s3').textContent=best;
 document.getElementById('s4').textContent=S.get('eunacom-done',[]).length;
 if(typeof chart==='function')chart();
 }
+function chk(){if(K(new Date())!==TODAY)location.reload()}document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,60000);
 M.addEventListener('click',e=>{const b=e.target.closest('.d');if(!b||b.disabled)return;const k=b.dataset.k;
 const next=(lv(k)+1)%4;man[k]=next;if(!next){delete man[k];if(auto[k]){auto[k]=0;S.set('cal-auto',auto)}}S.set('cal-manual',man);paint();
 document.getElementById('tip').textContent=`${k}: ${NV[lv(k)]}`});
