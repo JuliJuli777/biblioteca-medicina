@@ -1,9 +1,9 @@
 /* Cuenta y sincronización (Supabase). Sin configurar, no hace nada. */
 (function(){
-var SB_URL='https://xxwdbhxzmovbuazxybbw.supabase.co';          // ← Project URL de Supabase
-var SB_KEY='sb_publishable_5iDYL7lH--iwvzbFTkfXTg_rUA3z2zo';          // ← clave anon / publishable
+var SB_URL='';          // ← Project URL de Supabase
+var SB_KEY='';          // ← clave anon / publishable
 if(!SB_URL||!SB_KEY)return;
-var KEYS=['eunacom-done','cal-manual','cal-auto','fichas-notas','fichas-fs','fichas-repaso','ajustes','recientes','plan'];
+var KEYS=['eunacom-done','cal-manual','cal-auto','fichas-notas','fichas-fs','fichas-repaso','ajustes','recientes','plan','pruebas'];
 var TS='sync-ts',SES='sb-session',RAW=Storage.prototype;
 function J(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 var ts=J(TS,{});

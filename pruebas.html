@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pruebas de práctica</title>
+<style>:root{
+--bg:#faf9f5;--surface-2:#ffffff;--bg-neutral:#f1efe8;--border:rgba(0,0,0,.1);--border-strong:rgba(0,0,0,.22);
+--text-primary:#1f1e1d;--text-secondary:#5f5e5a;--text-muted:#888780;
+--text-danger:#a32d2d;--text-success:#3b6d11;--text-warning:#854f0b;
+--bg-accent:#e6f1fb;--text-accent:#185fa5;--border-accent:#378add;--fill-accent:#378add;
+--bg-success:#eaf3de;--bg-warning:#faeeda;--bg-danger:#fcebeb;--border-success:#97c459;
+--radius:8px;--p:var(--text-primary);--t:var(--text-secondary);
+--bg-tint-violet:#eeedfe;--text-tint-violet:#3c3489;
+--bg-tint-aqua:#e1f5ee;--text-tint-aqua:#085041;
+--bg-tint-magenta:#fbeaf0;--text-tint-magenta:#72243e;
+--bg-tint-orange:#faece7;--text-tint-orange:#712b13;
+--bg-tint-yellow:#faeeda;--text-tint-yellow:#633806;
+}
+@media (prefers-color-scheme:dark){:root{
+--bg:#1a1a19;--surface-2:#242423;--bg-neutral:#2c2c2a;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.25);
+--text-primary:#eeede8;--text-secondary:#b4b2a9;--text-muted:#888780;
+--text-danger:#f09595;--text-success:#97c459;--text-warning:#fac775;
+--bg-accent:#0c447c;--text-accent:#b5d4f4;--border-accent:#85b7eb;--fill-accent:#85b7eb;
+--bg-success:#27500a;--bg-warning:#633806;--bg-danger:#501313;--border-success:#639922;
+--bg-tint-violet:#3c3489;--text-tint-violet:#cecbf6;
+--bg-tint-aqua:#085041;--text-tint-aqua:#9fe1cb;
+--bg-tint-magenta:#72243e;--text-tint-magenta:#f4c0d1;
+--bg-tint-orange:#712b13;--text-tint-orange:#f5c4b3;
+--bg-tint-yellow:#633806;--text-tint-yellow:#fac775;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:24px;font-weight:500;margin:0 0 .25rem}
+h2{font-size:18px;font-weight:500;margin:1.5rem 0 .5rem}
+p.sub{color:var(--text-secondary);margin:0 0 1rem}
+a{color:var(--text-accent)}
+.back{display:inline-block;margin-bottom:1rem;font-size:14px;text-decoration:none}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 12px;cursor:pointer}
+button:hover{background:var(--bg-neutral)}
+svg text{font-family:inherit}
+.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+.ts{font-size:12px;fill:var(--text-secondary)}
+.t{font-size:14px;fill:var(--text-primary)}
+.box{fill:var(--bg);stroke:var(--border-strong)}
+.leader{stroke:var(--text-muted);stroke-width:.5;stroke-dasharray:3 3;fill:none}
+.c-purple{--f:#eeedfe;--s:#534ab7;--t1:#3c3489;--t2:#534ab7}
+.c-teal{--f:#e1f5ee;--s:#0f6e56;--t1:#085041;--t2:#0f6e56}
+.c-coral{--f:#faece7;--s:#993c1d;--t1:#712b13;--t2:#993c1d}
+.c-amber{--f:#faeeda;--s:#854f0b;--t1:#633806;--t2:#854f0b}
+@media (prefers-color-scheme:dark){
+.c-purple{--f:#3c3489;--s:#afa9ec;--t1:#eeedfe;--t2:#cecbf6}
+.c-teal{--f:#085041;--s:#5dcaa5;--t1:#e1f5ee;--t2:#9fe1cb}
+.c-coral{--f:#712b13;--s:#f0997b;--t1:#faece7;--t2:#f5c4b3}
+.c-amber{--f:#633806;--s:#ef9f27;--t1:#faeeda;--t2:#fac775}}
+g[class*="c-"]>rect,g[class*="c-"]>circle,g[class*="c-"]>ellipse,rect[class*="c-"],circle[class*="c-"],ellipse[class*="c-"]{fill:var(--f);stroke:var(--s)}
+g[class*="c-"]>.th{fill:var(--t1)} g[class*="c-"]>.ts{fill:var(--t2)}
+.card{background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem}
+
+main{max-width:760px}
+.box{background:var(--surface-2);border:.5px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.btn{font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#fff;background:var(--fill-accent);border:none;border-radius:10px;padding:9px 16px}
+.btn.s{background:var(--surface-2);color:var(--text-primary);border:.5px solid var(--border);font-weight:500}
+.btn[disabled]{opacity:.4;cursor:default}
+.lst{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--surface-2);border:.5px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.lst .n{flex:1;min-width:160px}.lst .n b{font-size:14px;font-weight:600}.lst .n small{display:block;color:var(--text-secondary);font-size:12px}
+.esp{font-size:13px;font-weight:600;margin:16px 0 6px;color:var(--text-secondary)}
+.bar{height:6px;background:var(--surface-2);border:.5px solid var(--border);border-radius:99px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--fill-accent)}
+.q{font-size:15px;line-height:1.55;margin:0 0 12px}
+.o{display:block;width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.45;color:var(--text-primary);background:var(--surface-2);border:.5px solid var(--border);border-radius:11px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.o b{display:inline-block;width:20px;color:var(--text-muted)}
+.o.ok{background:var(--bg-tint-aqua);border-color:var(--text-tint-aqua)}
+.o.no{background:var(--bg-tint-orange);border-color:var(--text-tint-orange)}
+.o.off{cursor:default}
+.fb{font-size:14px;margin:10px 0;line-height:1.5}
+.mini{font-size:12px;color:var(--text-muted)}
+.sc{font-size:34px;font-weight:700;margin:4px 0}
+.fl{font-size:14px;margin:6px 0;line-height:1.5}.fl b{font-weight:600}
+</style>
+<script src="ajustes.js"></script>
+<script src="sync.js"></script>
+</head>
+<body><main>
+<a class="back" href="index.html" id="back">← Volver a la biblioteca</a>
+<h1>Pruebas de práctica</h1>
+<div id="app"></div>
+<p class="mini">Pruebas de EUNACOM ya rendidas, con su pauta oficial. Tus fallos se guardan en el «Banco de errores» y se sincronizan si entraste a tu cuenta (⚙️).</p>
+</main>
+<script>
+const T=[{"id": "cardio1", "esp": "Cardiología", "t": "Cardiología · Prueba 1", "fuente": "Dr. Guevara (drguevara.cl)", "qs": [{"q": "En un adolescente de 17 años la presencia de un soplo sistólico de eyección asociado a desdoblamiento fijo del segundo ruido permite sospechar el diagnóstico de:", "o": ["comunicación interauricular", "ductus arterioso persistente", "comunicación interventricular", "válvula aórtica bicúspide", "coartación aórtica"], "r": 0}, {"q": "En Chile, las principales causas de insuficiencia cardíaca son:", "o": ["Cardiopatía hipertensiva y valvulopatías", "Cardiopatía coronaria y miocardiopatía dilatada", "Cardiopatía coronaria y cardiopatía hipertensiva", "Cardiopatía hipertensiva y miocardiopatía dilatada", "Cardiopatía coronaria y valvulopatías"], "r": 2}, {"q": "Paciente de 30 años, sin antecedentes cardiovasculares de importancia. Consulta por disnea de esfuerzos, ortopnea y DPN de instauración progresivas, desde hace 2 meses. La RxTx muestra cardiomegalia y signos de congestión pulmonar. Usted solicita ecocardiografía que muestra dilatación de todas las cavidades, con FE: 50%. Las medidas farmacológicas más importantes para este paciente son:", "o": ["Aspirina, estatinas y betabloqueantes", "Diuréticos, IECAs y aspirina", "Betabloqueantes, diuréticos e IECAs", "Espironolactona, IECAs y aspirina", "Amiodarona, betabloqueantes y diuréticos"], "r": 2}, {"q": "Mujer 53 años, con disnea de esfuerzos progresiva, de 2 años de evolución, actualmente CFIII. Refiere expectoración rosada en algunas ocasiones. Al examen, PA:120/70, FC:102x’, RI2T, soplo diastólico III/VI. Crépitos bibasales. El ECG, sólo demuestra ACxFA. El diagnóstico más probable es:", "o": ["Cardiopatía hipertensiva.", "TEP crónico", "Miocardiopatía dilatada", "Estenosis mitral", "Insuficiencia aórtica"], "r": 3}, {"q": "Paciente hipertenso, de 67 años, con dolor torácico intenso, de inicio súbito. Al examen físico FC: 110x’, regular, PA:230/128, asimetría en los pulsos radiales y a la auscultación cardíaca destaca un soplo diastólico. La conducta inicial más adecuada a seguir, además de tomar un ECG es:", "o": ["Realizar coronariografía urgente", "Administrar oxígeno, morfina, nitroglicerina y aspirina inmediatamente", "Realizar ecocardiograma transesofágico urgente", "Realizar pericardiocentésis", "Solicitar radiografía de tórax"], "r": 2}, {"q": "Mujer de 45 años, hipertensa, consulta por palpitaciones de 3 días de evolución. Ingresa en buenas condiciones, PA: 160/100, FC:102x’. El ECG muestra fibrilación auricular. La conducta inicial más adecuada es:", "o": ["Realizar cardioversión farmacológica con amiodarona", "Realizar cardioversión eléctrica", "Iniciar anticoagulación inmediata con heparina", "Iniciar betabloqueo a permanencia, como control de frecuencia", "Indicar digoxina a permanencia"], "r": 2}, {"q": "Paciente de 59 años, HTA, DM2, fumador, refiere dolor en pantorrilla derecha al caminar 2 cuadras, que le impide seguir caminando y que cede con el reposo. La conducta más adecuada ante este cuadro clínico es:", "o": ["Ejercicios diarios y control médico de sus factores de riesgo cardiovascular", "Solicitar angiografía femoral para ubicar sitio de obstrucción e intentar angioplastía", "Iniciar anticoagulación oral con cumarínicos", "Derivar a cirujano vascular para cirugía de reperfusión de EEII", "Solicitar ecografía-doppler de EEII"], "r": 0}, {"q": "Mujer 30 años con palpitaciones muy intensas de inicio y término brusco, de minutos de duración en varias oportunidades en los últimos años. Ingresa a urgencias por cuadro de palpitaciones intensas que esta vez no ha cedido. Al examen: FC:180x’, PA:110/70. El ECG muestra taquicardia regular a QRS angosto. La primera medida a seguir es:", "o": ["Administrar adenosina endovenosa", "Administrar amiodarona endovenosa", "Realizar cardioversión eléctrica", "Realizar maniobras vagales", "Administrar propafenona o flecainida oral"], "r": 3}, {"q": "La cardiopatía congénita más frecuente es:", "o": ["Comunicación interauricular", "Comunicación interventricular", "Ductus arterioso persistente", "Drenaje venoso anómalo", "Tetralogía de Fallot"], "r": 1}, {"q": "Paciente de 79 años, consulta por cefalea, tinitus y mareos. Al examen: PA:210/130, FC:99x’. RR2T, aumento de la intensidad de R2, auscultación pulmonar normal, sin signos focales en el examen neurológico. El fármaco de elección, para el manejo de esta situación, es:", "o": ["Nifedipino sublingual", "Captopril oral", "Nitroglicerina sublingual", "Nitroprusiato endovenoso", "Enalapril oral"], "r": 1}, {"q": "Mujer, 60 años, con estenosis mitral severa, inicia bruscamente disnea y palpitaciones. Al examen FC:140x’, PA:85/35, MP(+), con crépitos intensos y difusos, RI2T con soplo diastólico IV/VI, mayor en ápex. La conducta inicial más adecuada es:", "o": ["Administrar amiodarona endovenosa en bolo", "Entregar oxígeno a FiO2 elevadas y soporte ventilatorio con Bipap", "Reponer fluidos con suero fisiológico", "Cardioversión eléctrica inmediata", "Administrar furosemida endovenosa, asociada a drogas vasoactivas"], "r": 3}, {"q": "Paciente 58 años, DM2, HTA, cursa con dolor retroesternal de 45 minutos de duración, intenso. El ECG muestra supradesnivel del ST en DI, V5 y V6. La medida más importante, de entre las que se enumeran, es:", "o": ["Anticoagulación", "Terapia de reperfusión inmediata", "Manejo estricto de glicemia y presión arterial, con fármacos endovenosos", "Solicitar enzimas cardíacas de manera urgente", "Solicitar ecocardiografía de urgencia"], "r": 1}, {"q": "Paciente diabético de 66 años, evoluciona con herida en maleolo externo, de 3 cms de diámetro, sin tendencia a la curación, dolorosa, con bordes irregulares y escaso eritema circundante. Presenta además disminución de la sensibilidad de ambos pies. El diagnóstico más probable es:", "o": ["Úlcera por presión", "Úlcera venosa", "Úlcera arterial", "Úlcera neurogénica", "Úlcera secundaria a infección polimicrobiana"], "r": 2}, {"q": "Paciente de 15 años, cursando con herida penetrante torácica por arma blanca, evoluciona con hipotensión marcada e ingurgitación yugular. Al examen MP(+) simétrico. La conducta inmediata a seguir es:", "o": ["Realizar ecocardiograma", "Reposición de fluidos por vía periférica", "Realizar pericardiocentésis", "Realizar radiografía de tórax", "Solicitar electrocardiograma"], "r": 2}, {"q": "Paciente de 60 años, fumador, HTA. Consulta porque hace 4 meses inicia dolor torácico opresivo, que aparece cuando el paciente camina 150 metros, o cuando sube 6 peldaños de la escalera. Cede con el reposo, durando cerca de 5 minutos. El ECG sólo muestra alteraciones inespecíficas de la repolarización. La mejor conducta a seguir, junto con controlar los factores de riesgo cardiovascular e iniciar aspirina, es:", "o": ["Indicar nitroglicerina sublingual en los episodios de dolor", "Solicitar angiografía coronaria a la brevedad", "Solicitar Test de esfuerzo a la brevedad", "Solicitar un nuevo ECG", "Evaluar respuesta a cambios de estilo de vida y aspirina, en 1 mes"], "r": 2}, {"q": "Paciente DM2, IRC, en hemodiálisis, portador de ICC, de origen coronario, usando enalapril, espironolactona, atenolol, aspirina y estatinas. Evoluciona con obnubilación, asociada a bradicardia de 40x’ e hipotensión. El ECG muestra complejos QRS anchos y ondas T picudas en todas las derivaciones. En sus exámenes destaca Na+:147, K+:8,0, Cl-:111. La primera medida a seguir es:", "o": ["Cardioversión eléctrica urgente", "Administrar gluconato de calcio endovenoso", "Iniciar insulinoterapia endovenosa, asociada a betaagonistas inhalados", "Indicar marcapasos externo", "Realizar diálisis de urgencia"], "r": 1}, {"q": "Ante la sospecha clínica de TVP de extremidades inferiores, la medida diagnóstica de elección es:", "o": ["Flebografía de EEII", "AngioTAC de EEII", "Ecografía doppler de EEII", "Pletismografía de volumen", "Angiografía de EEII"], "r": 2}, {"q": "Paciente hipertenso, de 70 años. Ha sufrido 3 síncopes, relacionados al esfuerzo. En el último tiempo se agrega angina de pecho al caminar 1 cuadra. Al examen: soplo sistólico eyectivo III/VI. El diagnóstico más probable es:", "o": ["Cardiopatía coronaria", "Cardiopatía hipertensiva", "Miocardiopatía hipertrófica no obstructiva", "Miocardiopatía dilatada con insuficiencia mitral secundaria", "Estenosis aórtica"], "r": 4}, {"q": "Paciente cursando con IAM con infradesnivel del segmento ST en DII, DIII y aVF. Evoluciona con hipotensión e ingurgitación yugular. Al examen FC:92x’, PA:82/48, RR2T sin soplos, sin signología pulmonar. La conducta más adecuada es:", "o": ["Realizar pericardiocentesis", "Indicar trombolisis de urgencia", "Administrar cristaloides y dopamina por vía endovenosa", "Solicitar ecocardiograma", "Solicitar derivaciones precordiales derechas"], "r": 4}, {"q": "Paciente de 55 años, hipertenso y diabético, sufre infarto miocárdico no transmural, hace 15 días. Se recupera bien, con buena capacidad funcional y fracción de eyección normal, en la ecocardiografía. Se realiza un perfil lipídico que muestra LDL:120, HDL:45, TG:250. La conducta más adecuada para el manejo de sus lípidos es:", "o": ["Indicar dieta y ejercicios", "Iniciar atorvastatina", "Iniciar gemfibrozilo", "Iniciar una asociación entre un fibrato y una estatina", "Su perfil lipídico es normal, por lo que no es necesario indicar ninguna medida terapéutica"], "r": 1}]}];
+const K='pruebas';
+function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&s.res)return s}catch(e){}return{res:{},err:{}}}
+let S=load();
+function save(){localStorage.setItem(K,JSON.stringify(S))}
+const $=id=>document.getElementById(id);
+const L='abcde';
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let run=null; // {title,items:[{t,i}],pos,ok,fails:[],tid}
+function nErr(){return Object.keys(S.err).length}
+function home(){
+  run=null;$('back').href='index.html';$('back').textContent='← Volver a la biblioteca';
+  S=load();
+  let h='';
+  const ne=nErr();
+  h+='<div class="lst"><div class="n"><b>🧯 Banco de errores</b><small>'+(ne?ne+' pregunta'+(ne>1?'s':'')+' que fallaste y aún no corriges':'Aquí aparecerán las preguntas que falles')+'</small></div><button class="btn" id="be" '+(ne?'':'disabled')+'>Practicar errores</button></div>';
+  const esps=[...new Set(T.map(t=>t.esp))];
+  esps.forEach(e=>{
+    h+='<div class="esp">'+e+'</div>';
+    T.filter(t=>t.esp===e).forEach(t=>{
+      const r=S.res[t.id];
+      h+='<div class="lst"><div class="n"><b>'+t.t+'</b><small>'+t.qs.length+' preguntas · '+t.fuente+(r?' · última '+r.last+'/'+t.qs.length+', mejor '+r.best+'/'+t.qs.length:'')+'</small></div><button class="btn" data-id="'+t.id+'">'+(r?'Repetir':'Empezar')+'</button></div>';
+    });
+  });
+  $('app').innerHTML=h;
+  document.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>start(b.dataset.id));
+  const be=$('be');if(be&&!be.disabled)be.onclick=startErr;
+}
+function start(id){
+  const t=T.find(x=>x.id===id);
+  run={tid:id,title:t.t,items:shuffle(t.qs.map((q,i)=>({t:id,i}))),pos:0,ok:0,fails:[],err:false};
+  show();
+}
+function startErr(){
+  const items=Object.keys(S.err).map(k=>{const [t,i]=k.split(':');return{t,i:+i}}).filter(x=>T.find(y=>y.id===x.t));
+  run={tid:null,title:'Banco de errores',items:shuffle(items),pos:0,ok:0,fails:[],err:true};
+  show();
+}
+function show(){
+  $('back').href='#';$('back').textContent='← Salir de la prueba';$('back').onclick=e=>{e.preventDefault();home()};
+  const it=run.items[run.pos];
+  if(!it)return fin();
+  const t=T.find(x=>x.id===it.t),q=t.qs[it.i];
+  const n=run.items.length;
+  let h='<div class="mini">'+run.title+' · pregunta '+(run.pos+1)+' de '+n+'</div><div class="bar"><i style="width:'+(run.pos/n*100)+'%"></i></div>';
+  h+='<p class="q">'+esc(q.q)+'</p>';
+  q.o.forEach((o,k)=>{h+='<button class="o" data-k="'+k+'"><b>'+L[k]+')</b> '+esc(o)+'</button>'});
+  h+='<div id="fb"></div>';
+  $('app').innerHTML=h;
+  document.querySelectorAll('.o').forEach(b=>b.onclick=()=>answer(+b.dataset.k,it,q));
+}
+function answer(k,it,q){
+  const bs=document.querySelectorAll('.o');
+  if(bs[0].classList.contains('off'))return;
+  bs.forEach((b,j)=>{b.classList.add('off');if(j===q.r)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+  const key=it.t+':'+it.i;
+  let msg;
+  if(k===q.r){run.ok++;msg='✅ Correcto.';if(S.err[key]){delete S.err[key]}}
+  else{run.fails.push(it);S.err[key]=(S.err[key]||0)+1;msg='❌ La correcta era <b>'+L[q.r]+')</b> '+esc(q.o[q.r])+'.'}
+  save();
+  $('fb').innerHTML='<div class="fb">'+msg+'</div><button class="btn" id="nx">'+(run.pos+1<run.items.length?'Siguiente':'Ver resultado')+'</button>';
+  $('nx').onclick=()=>{run.pos++;show()};
+}
+function fin(){
+  const n=run.items.length;
+  if(run.tid){const r=S.res[run.tid]||{best:0};S.res[run.tid]={best:Math.max(r.best,run.ok),last:run.ok,date:new Date().toISOString().slice(0,10)};save()}
+  let h='<div class="box"><div class="mini">'+run.title+'</div><div class="sc">'+run.ok+' / '+n+'</div><div class="mini">'+Math.round(run.ok/n*100)+'% de aciertos</div></div>';
+  if(run.fails.length){
+    h+='<div class="esp">Lo que fallaste ('+run.fails.length+')</div>';
+    run.fails.forEach(f=>{const q=T.find(x=>x.id===f.t).qs[f.i];h+='<div class="box"><div class="fl">'+esc(q.q)+'</div><div class="fl"><b>Correcta:</b> '+L[q.r]+') '+esc(q.o[q.r])+'</div></div>'});
+    h+='<p><button class="btn" id="rf">Repasar solo lo que fallé</button> ';
+  }else h+='<p>';
+  h+='<button class="btn s" id="hm">Volver a las pruebas</button></p>';
+  $('app').innerHTML=h;
+  $('hm').onclick=home;
+  const rf=$('rf');if(rf)rf.onclick=()=>{run={tid:null,title:'Repaso de fallos',items:shuffle(run.fails),pos:0,ok:0,fails:[],err:false};show()};
+}
+addEventListener('aj-panel',()=>{});
+home();
+</script>
+</body>
+</html>
