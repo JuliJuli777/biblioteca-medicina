@@ -84,6 +84,7 @@ main{max-width:760px}
 </style>
 <script src="ajustes.js"></script>
 <script src="sync.js"></script>
+<script src="gcal.js"></script>
 </head>
 <body><main>
 <a class="back" href="index.html">← Volver a la biblioteca</a>
@@ -103,6 +104,8 @@ main{max-width:760px}
 <div class="row"><input type="date" id="exam"><button class="btn s" id="noexam">Quitar</button></div>
 <div class="mini" id="examinfo" style="margin-top:6px">Si la pones, el último repaso de cada tema cae justo antes del examen.</div>
 </div>
+
+<div class="box" id="gcal" style="display:none"></div>
 
 <h2 id="hoyt">Hoy toca</h2>
 <div id="hoy"></div>
@@ -136,7 +139,7 @@ if(P.exam){P.exams.eunacom=P.exam;delete P.exam}
 P.items.forEach(x=>{if(!x.lista)x.lista=x.code?'eunacom':'carrera'});
 if(!P.tab)P.tab='eunacom';
 const exOf=l=>P.exams[l]||'';
-const save=()=>S.set('plan',P);
+const save=()=>{S.set('plan',P);document.dispatchEvent(new Event('plan-guardado'))};
 function nextDue(from,stage,lista){const EX=exOf(lista); // stage = number of successful reviews so far
  if(stage>=INT.length)return null;
  let d=add(from,INT[stage]);

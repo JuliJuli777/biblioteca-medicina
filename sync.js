@@ -3,7 +3,7 @@
 var SB_URL='https://xxwdbhxzmovbuazxybbw.supabase.co';
 var SB_KEY='sb_publishable_5iDYL7lH--iwvzbFTkfXTg_rUA3z2zo'; // clave pública: los datos los protege RLS
 if(!SB_URL||!SB_KEY)return;
-var KEYS=['eunacom-done','cal-manual','cal-auto','fichas-notas','fichas-fs','fichas-repaso','ajustes','recientes','plan','pruebas'];
+var KEYS=['eunacom-done','cal-manual','cal-auto','fichas-notas','fichas-fs','fichas-repaso','ajustes','recientes','plan','pruebas','gcal-id'];
 var TS='sync-ts',SES='sb-session',RAW=Storage.prototype;
 function J(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 var ts=J(TS,{});
