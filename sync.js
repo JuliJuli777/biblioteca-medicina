@@ -1,7 +1,7 @@
 /* Cuenta y sincronización (Supabase). Sin configurar, no hace nada. */
 (function(){
-var SB_URL='';          // ← Project URL de Supabase
-var SB_KEY='';          // ← clave anon / publishable
+var SB_URL='https://xxwdbhxzmovbuazxybbw.supabase.co';
+var SB_KEY='sb_publishable_5iDYL7lH--iwvzbFTkfXTg_rUA3z2zo'; // clave pública: los datos los protege RLS
 if(!SB_URL||!SB_KEY)return;
 var KEYS=['eunacom-done','cal-manual','cal-auto','fichas-notas','fichas-fs','fichas-repaso','ajustes','recientes','plan','pruebas'];
 var TS='sync-ts',SES='sb-session',RAW=Storage.prototype;
@@ -20,7 +20,7 @@ async function token(){
  var s=ses();if(!s)return null;
  if(Date.now()<s.exp)return s.access_token;
  try{var r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:h(),body:JSON.stringify({refresh_token:s.refresh_token})});
-  if(!r.ok)throw 0;var n=await r.json();saveSes(n);return n.access_token}catch(e){localStorage.removeItem(SES);return null}
+  if(!r.ok){if(r.status===400||r.status===401)localStorage.removeItem(SES);return null}var n=await r.json();saveSes(n);return n.access_token}catch(e){return null} /* sin internet no se cierra la sesión */
 }
 function email(){var s=ses();return s&&s.user&&s.user.email}
 
@@ -63,7 +63,7 @@ async function push(){
  if(!r.ok)throw new Error('push '+r.status);
 }
 var timer=null;
-function prog(){if(!ses())return;clearTimeout(timer);status('Guardando…');timer=setTimeout(async function(){try{await push();status('Sincronizado ✓')}catch(e){status('Sin conexión; se reintentará')}},2500)}
+function prog(){if(!ses())return;clearTimeout(timer);status('Guardando…');timer=setTimeout(async function(){try{await pull();await push();status('Sincronizado ✓')}catch(e){status('Sin conexión; se reintentará')}},2500)}
 var statusEl=null;function status(m){window.__syncMsg=m;if(statusEl)statusEl.textContent=m}
 
 async function arrancar(){
