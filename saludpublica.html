@@ -207,7 +207,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*\w])\*(?![\s*])([^*\n]+?)\*(?![*\w])/g,'$1<em>$2</em>');
 const DX={E:['dE','Dx específico'],S:['dS','Dx de sospecha']},TT={C:['tC','Tto completo'],I:['tI','Tto inicial']},SG={C:['sC','Seguimiento completo'],D:['sD','Seguimiento: derivar'],N:['sN','Sin seguimiento']};
 const chip=(m,k)=>m[k]?`<span class="ch ${m[k][0]}">${m[k][1]}</span>`:'';
-const SEC={'1':'Situaciones clínicas','2':'Urgencias'};
+const SEC={'1':'Situaciones clínicas','2':'Urgencias','3':'Conocimientos generales'};
 /* mini markdown: paragraphs, nested lists (- / 1.), tables, **bold** */
 function md(src){
  const L=src.split('\n');let out='',i=0;
@@ -310,11 +310,11 @@ function index(){
  let h=`<div class="top"><a href="temario.html#a7">← Temario · Salud Pública</a><span>·</span><a href="index.html">Inicio</a></div>
  <h1>Salud pública</h1><div class="sub">${F.items.length} fichas · Temario EUNACOM 2026 · <b>${nd}</b> estudiadas</div>
  <div class="pbar"><i style="width:${Math.round(nd/F.items.length*100)}%"></i></div>
- <input class="srch" id="q" type="search" placeholder="Buscar patología… (ej. )" autocomplete="off">
+ <input class="srch" id="q" type="search" placeholder="Buscar patología… (ej. epidemiología, bioestadística, sistema de salud)" autocomplete="off">
  <div class="how">Cada ficha avanza como una historia en 4 etapas, con su color: <span class="ch ph-u" style="background:var(--pb);color:var(--pc)">Entender</span> <span class="ch ph-d" style="background:var(--pb);color:var(--pc)">Diagnosticar</span> <span class="ch ph-t" style="background:var(--pb);color:var(--pc)">Tratar</span> <span class="ch ph-e" style="background:var(--pb);color:var(--pc)">Para el examen</span>. Usa el <b>modo repaso</b> para tapar el contenido e intentar recordarlo antes de leer, y el botón <b>✏️ Editar</b> de cada sección para reescribirla con tus palabras.</div>
  <div class="how bk">✏️ <b>Tus notas</b>: ${nn?`tienes <b>${nn}</b> ${nn===1?'sección escrita':'secciones escritas'} con tus palabras.`:'aún no editas ninguna sección.'} Se guardan en este navegador. Para no perderlas o pasarlas a otro dispositivo (celular ↔ computador), descarga un respaldo de vez en cuando.<br><button id="exp">⬇ Descargar respaldo</button><button id="imp">⬆ Cargar respaldo</button><input type="file" id="impf" accept=".json,application/json" hidden> <span class="msg" id="bkm"></span></div><div class="idx">`;
  let n=0;
- for(const s of ['1','2']){const it=F.items.filter(x=>x.sec===s);h+=`<h2 data-s="${s}"><span>${SEC[s]}</span><small>${it.filter(x=>done.has(x.code)).length}/${it.length}</small></h2><ul>`;
+ for(const s of ['1','2','3']){const it=F.items.filter(x=>x.sec===s);if(!it.length)continue;h+=`<h2 data-s="${s}"><span>${SEC[s]}</span><small>${it.filter(x=>done.has(x.code)).length}/${it.length}</small></h2><ul>`;
   it.forEach(x=>{n++;h+=`<li data-n="${esc(x.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))}"><a href="#${x.code}"><span class="ok ${done.has(x.code)?'y':''}">${done.has(x.code)?'✓':''}</span><span class="num">${n}</span><span class="nm">${esc(x.name)}</span>${NN[x.code]?'<span class="ch" style="background:var(--bg-success);color:var(--text-success)" title="Tiene secciones con tus palabras">✏️</span>':''}${x.imgs.length?'<span class="ch sN">ECG</span>':''}</a></li>`});h+='</ul>'}
  app.innerHTML=h+'</div><p class="disc">Material de estudio. No reemplaza las guías originales ni el juicio clínico.</p>';document.title='Salud pública · Fichas EUNACOM';window.scrollTo(0,0);
  document.getElementById('exp').onclick=()=>{const data={};try{for(const k of Object.keys(localStorage))data[k]=localStorage.getItem(k)}catch(e){}
