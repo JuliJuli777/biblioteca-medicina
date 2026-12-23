@@ -44,7 +44,7 @@ function oscuroActivo(a){return a.tema==='oscuro'||(a.tema==='auto'&&window.matc
 
 
 /* Un color del arcoíris para cada especialidad: se usa en el inicio y dentro de cada página. */
-var HUES={};
+var HUES={'cardiologia':172,'diabetes':172,'endocrinologia':172,'infecciosas':172,'respiratorias':172,'gastroenterologia':172,'geriatria':172,'hematologia':172,'nefrologia':172,'neurologia':172,'reumatologia':172,'medicina-interna':172,'pediatria':335,'ginecologia':290,'cirugia':28,'traumatologia':28,'urologia':28,'psiquiatria':250,'dermatologia':45,'oftalmologia':45,'otorrinolaringologia':45,'saludpublica':130};
 function paginaActual(){var m=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');return m}
 window.AJ_HUE=function(pg){return HUES[pg]};
 function aplicar(a){

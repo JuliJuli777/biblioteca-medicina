@@ -156,7 +156,8 @@ h2{font-size:20px;margin-top:1.5rem}
 .opt:hover{transform:none}
 .opt.on{box-shadow:none;transform:none}
 .cont a.main{background:var(--bg-accent)}
-details.area{border-left-width:.5px}
+details.area[open] summary{background:hsla(var(--ah,0),70%,50%,.13);border-radius:14px 14px 0 0}
+details.area summary{border-left:0}
 .card .bar i,.row .bar i{background:var(--fill-accent)}
 .ring{background:var(--surface-2)}
 </style>
@@ -248,7 +249,7 @@ function render(){
    else rows+=`<a class="row off" href="temario.html#a${a.n}"><div class="t">${esc(s.t)}<span>en preparación</span></div><div class="d">${s.n} temas</div></a>`;
   });
   tot+=at;hech+=ah;
-  html+=`<details class="area" ${DATA.length===1?'open':''}><summary>${esc(a.t)}<span class="cnt">${ah}/${at}</span></summary><div class="rows">${rows}</div></details>`;
+  {const hh={1:172,2:335,3:290,4:28,5:250,6:45,7:130}[a.n];html+=`<details class="area" style="${hh!==undefined?`border-left:6px solid hsl(${hh},68%,50%);--ah:${hh}`:''}" ${DATA.length===1?'open':''}><summary>${esc(a.t)}<span class="cnt">${ah}/${at}</span></summary><div class="rows">${rows}</div></details>`;}
  });
  document.getElementById('areas').innerHTML=html;
  const p=tot?hech/tot:0,R=24,C=2*Math.PI*R;
