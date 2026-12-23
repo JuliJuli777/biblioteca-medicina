@@ -211,6 +211,10 @@ kbd{font:11px ui-monospace,monospace;border:.5px solid var(--border-strong);bord
 #tj .tq{font-size:1.15em;font-weight:600;margin:12px 0}
 #tj .ta{white-space:pre-wrap;margin:10px 0;padding:10px 12px;background:var(--bg-neutral);border-radius:8px;font-size:.95em}
 #tj .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#tj .tq.cl{font-weight:400;font-size:1em}#tj .tq .ttl{font-weight:600;font-size:.82em;color:var(--text-secondary);margin-bottom:6px}
+#tj .ta.h{white-space:normal}#tj .ta.h ul{margin:4px 0;padding-left:20px}.cz{display:inline-block;min-width:34px;padding:0 6px;border-radius:5px;background:var(--bg-accent);color:var(--text-accent);font-weight:700;text-align:center}
+.cza{background:var(--bg-success);color:var(--text-success);padding:0 3px;border-radius:4px}
+.autob{border:.5px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--bg)}.autob small{color:var(--text-secondary)}
 </style>
 <script src="ajustes.js"></script>
 <script src="sync.js"></script>
@@ -330,7 +334,7 @@ function index(){
  <div class="pbar"><i style="width:${Math.round(nd/F.items.length*100)}%"></i></div>
  <input class="srch" id="q" type="search" placeholder="Buscar patología… (ej. lupus, gota, artritis)" autocomplete="off">
  <div class="how">Cada ficha avanza como una historia en 4 etapas, con su color: <span class="ch ph-u" style="background:var(--pb);color:var(--pc)">Entender</span> <span class="ch ph-d" style="background:var(--pb);color:var(--pc)">Diagnosticar</span> <span class="ch ph-t" style="background:var(--pb);color:var(--pc)">Tratar</span> <span class="ch ph-e" style="background:var(--pb);color:var(--pc)">Para el examen</span>. Usa el <b>modo repaso</b> para tapar el contenido e intentar recordarlo antes de leer, y el botón <b>✏️ Editar</b> de cada sección para reescribirla con tus palabras.</div>
- <div class="how bk">✏️ <b>Tus notas</b>: ${nn?`tienes <b>${nn}</b> ${nn===1?'sección escrita':'secciones escritas'} con tus palabras.`:'aún no editas ninguna sección.'} Se guardan en este navegador. Para no perderlas o pasarlas a otro dispositivo (celular ↔ computador), descarga un respaldo de vez en cuando.<br><button id="exp">⬇ Descargar respaldo</button><button id="imp">⬆ Cargar respaldo</button><input type="file" id="impf" accept=".json,application/json" hidden> <span class="msg" id="bkm"></span></div><div class="how bk">🃏 <b>Tarjetas de práctica</b>: ${TJ_due(null).length?`tienes <b>${TJ_due(null).length}</b> para repasar hoy en esta área.`:(TJ_all()?'no tienes tarjetas pendientes hoy.':'aún no tienes tarjetas. Entra a una ficha y crea las tuyas, o genéralas desde su contenido.')}<br><button class="mb pri" id="tjgo">Practicar ahora</button></div><div class="idx">`;
+ <div class="how bk">✏️ <b>Tus notas</b>: ${nn?`tienes <b>${nn}</b> ${nn===1?'sección escrita':'secciones escritas'} con tus palabras.`:'aún no editas ninguna sección.'} Se guardan en este navegador. Para no perderlas o pasarlas a otro dispositivo (celular ↔ computador), descarga un respaldo de vez en cuando.<br><button id="exp">⬇ Descargar respaldo</button><button id="imp">⬆ Cargar respaldo</button><input type="file" id="impf" accept=".json,application/json" hidden> <span class="msg" id="bkm"></span></div><div class="how bk">🃏 <b>Tarjetas de práctica</b>: ${TJ_due(null).length?`hay <b>${TJ_due(null).length}</b> por practicar en esta área (se hacen de a 30). También están al final de cada ficha.`:'no tienes tarjetas pendientes hoy.'}<br><button class="mb pri" id="tjgo">Practicar ahora</button></div><div class="idx">`;
  let n=0;
  for(const s of ['1','2']){const it=F.items.filter(x=>x.sec===s);h+=`<h2 data-s="${s}"><span>${SEC[s]}</span><small>${it.filter(x=>done.has(x.code)).length}/${it.length}</small></h2><ul>`;
   it.forEach(x=>{n++;h+=`<li data-n="${esc(x.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))}"><a href="#${x.code}"><span class="ok ${done.has(x.code)?'y':''}">${done.has(x.code)?'✓':''}</span><span class="num">${n}</span><span class="nm">${esc(x.name)}</span>${NN[x.code]?'<span class="ch" style="background:var(--bg-success);color:var(--text-success)" title="Tiene secciones con tus palabras">✏️</span>':''}${x.imgs.length?'<span class="ch sN">ECG</span>':''}</a></li>`});h+='</ul>'}
@@ -339,7 +343,7 @@ function index(){
   const blob=new Blob([JSON.stringify({app:'biblioteca-medicina',v:1,fecha:new Date().toISOString(),data},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='respaldo-biblioteca-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   document.getElementById('bkm').textContent='Respaldo descargado ✓'};
- document.getElementById('tjgo').onclick=()=>TJ_run(TJ_due(null));
+ document.getElementById('tjgo').onclick=()=>TJ_run(TJ_due(null).slice(0,30));
  document.getElementById('imp').onclick=()=>document.getElementById('impf').click();
  document.getElementById('impf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=document.getElementById('bkm');
   try{const j=JSON.parse(await f.text());if(j.app!=='biblioteca-medicina'||!j.data)throw 0;
@@ -425,7 +429,33 @@ const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Str
 const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return dstr(d)};
 const TKall=()=>S.get(TK,{});
 function TJ_all(){return Object.values(TKall()).reduce((a,l)=>a+l.length,0)}
-function TJ_due(code){const t=today(),o=TKall(),r=[];for(const c in o){if(code&&c!==code)continue;if(!codes.includes(c))continue;o[c].forEach(z=>{if(!z.due||z.due<=t)r.push({c,z})})}return r}
+function TJ_due(code){const t=today(),o=TKall(),r=[];for(const c in o){if(code&&c!==code)continue;if(!codes.includes(c))continue;o[c].forEach(z=>{if(!z.due||z.due<=t)r.push({c,z})})}return r.concat(autoDue(code))}
+const AUK='fichas-auto',AUC={};
+const TOPB=src=>{const bl=[];let cur=null;for(const ln of String(src).split('\n')){if(/^[-*]\s+/.test(ln)){cur=[ln.replace(/^[-*]\s+/,'')];bl.push(cur)}else if(cur&&ln.trim())cur.push(ln);else if(ln.trim())return null}return bl};
+const ALAB={e:['¿a quién le da?','epidemiología'],f:['¿por qué pasa?','fisiopatología'],c:['¿cómo se presenta?','presentación'],x:['¿cómo se confirma el diagnóstico?','diagnóstico'],t:['¿cómo se trata?','tratamiento'],k:['complicaciones y pronóstico','complicaciones'],s:['seguimiento y derivación','seguimiento']};
+function autoCards(x){
+ if(AUC[x.code])return AUC[x.code];
+ const out=[],nm=x.name;
+ const add=(id,q,a,o)=>out.push(Object.assign({id:'a|'+x.code+'|'+id,q,a,h:1,au:1},o||{}));
+ const clz=(kind,src,title)=>{let n=0;const sm=String(src).replace(/\*\*(.+?)\*\*/g,(m,t)=>{n++;return '**§'+Math.min(n,8)+'§'+t+'**'});if(!n)return 0;
+  const html=md(sm),re=/<strong>§(\d)§([\s\S]*?)<\/strong>/g;
+  [...new Set([...html.matchAll(/§(\d)§/g)].map(m=>+m[1]))].forEach(k=>{
+   const fr=html.replace(re,(m,i,t)=>+i===k?'<span class="cz">[…]</span>':'<strong>'+t+'</strong>');
+   const bk=html.replace(re,(m,i,t)=>+i===k?'<strong class="cza">'+t+'</strong>':'<strong>'+t+'</strong>');
+   add(kind+'#'+k,'<div class="ttl">'+esc(title)+'</div>'+fr,bk,{cl:1})});return 1};
+ if(x.d&&!clz('d',x.d,'¿Qué es '+nm+'?'))add('d',esc('¿Qué es '+nm+'?'),md(x.d));
+ for(const k of 'efcxtks'){const v=x[k];if(!v||!String(v).trim())continue;const [q,sh]=ALAB[k],front=nm+': '+q;
+  if('cxtk'.includes(k)&&String(v).length>650){const bl=TOPB(v);
+   if(bl&&bl.length>=3){const ld=bl.map(b=>b[0].match(/^\*\*(.+?)\*\*\s*:?\s*([\s\S]*)$/));
+    if(ld.every((m,i)=>m&&([m[2]].concat(bl[i].slice(1)).join(' ').replace(/\*/g,'').trim().length>=50))){
+     add(k+'L',esc(front+' (lista)'),'<ul>'+ld.map(m=>'<li>'+inl(m[1].replace(/:$/,''))+'</li>').join('')+'</ul>');
+     ld.forEach((m,i)=>add(k+i,esc(nm+' — '+sh+': '+m[1].replace(/:$/,'').replace(/\*/g,'')),md([m[2].replace(/^[:\s]+/,'')].concat(bl[i].slice(1)).filter(r=>r.trim()).join('\n'))));continue}}}
+  add(k,esc(front),md(v))}
+ if(x.p){if(!clz('p',x.p,'Perla EUNACOM · '+nm))add('p',esc('Perla EUNACOM: '+nm),md(x.p))}
+ return AUC[x.code]=out}
+function autoDue(code){const t=today(),A=S.get(AUK,{}),seen=[],nw=[];
+ for(const x of F.items){if(code&&x.code!==code)continue;for(const z of autoCards(x)){const st=A[z.id];if(!st||!st.due)nw.push({c:x.code,z});else if(st.due<=t)seen.push({c:x.code,z,d:st.due})}}
+ seen.sort((a,b)=>a.d<b.d?-1:1);return seen.concat(nw)}
 const PLAIN=t=>String(t||'').replace(/\*\*/g,'').replace(/^\s*[-*]\s+/gm,'• ').replace(/\n{3,}/g,'\n\n').trim();
 const GEN=[['d','Qué es'],['c','Cómo se presenta'],['x','Cómo se confirma'],['t','Cómo se trata'],['k','Complicaciones y pronóstico'],['p','Perla EUNACOM']];
 function mineInit(code,x){
@@ -433,22 +463,22 @@ function mineInit(code,x){
  const A=S.get(AK,{});
  const draw=()=>{
   const list=(TKall()[code]||[]),due=TJ_due(code).length;
-  box.innerHTML=`<h3 style="margin-top:0">Mis apuntes</h3>
+  const au=autoCards(x),ad=autoDue(code),seenN=ad.filter(r=>S.get(AUK,{})[r.z.id]).length;
+  box.innerHTML=`<div class="autob"><b>Tarjetas del tema</b> <small>(${au.length} tarjetas · ${ad.length?ad.length+' por practicar ('+(ad.length-seenN)+' nuevas)':'nada pendiente hoy'})</small><div style="margin-top:8px"><button class="mb pri" id="tauto" ${au.length?'':'disabled'}>Practicar tarjetas del tema</button> <small>Sesiones de hasta 30. Intenta responder de memoria antes de ver la respuesta.</small></div></div>
+  <h3>Mis apuntes</h3>
   <textarea id="ap" placeholder="Escribe aquí lo que vayas aprendiendo de este tema: clases, casos, datos nuevos, dudas para preguntar…">${esc((A[code]||{}).x||'')}</textarea>
   <div style="font-size:12px;color:var(--text-muted);margin-top:3px" id="aps">Se guarda solo, en este navegador.</div>
   <h3>Mis tarjetas <span style="font-weight:400;color:var(--text-secondary)">(${list.length}${due?` · ${due} para hoy`:''})</span></h3>
   <div class="tjr"><input type="text" id="tq" placeholder="Pregunta (ej. ¿Cuál es el tratamiento de primera línea…?)"><textarea id="ta" style="min-height:60px" placeholder="Respuesta"></textarea>
-  <div><button class="mb pri" id="tadd">+ Agregar tarjeta</button> <button class="mb" id="tgen" title="Crea una tarjeta por cada sección clave de esta ficha">Generar desde la ficha</button> <button class="mb" id="tgo" ${list.length?'':'disabled'}>Practicar ${due?`(${due} hoy)`:'todas'}</button></div></div>
+  <div><button class="mb pri" id="tadd">+ Agregar tarjeta</button> <button class="mb" id="tgo" ${list.length?'':'disabled'}>Practicar ${due?`(${due} hoy)`:'todas'}</button></div></div>
   <ul class="tjl">${list.map(z=>`<li><div><b>${esc(z.q)}</b><small>${z.auto?'De la ficha · ':'Mía · '}${z.due?(z.due<=today()?'toca hoy':'próximo repaso '+z.due):'nueva'}</small></div><button class="x" data-id="${z.id}" title="Borrar tarjeta">✕</button></li>`).join('')}</ul>`;
   const ap=document.getElementById('ap');let t;
   ap.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{const a=S.get(AK,{});a[code]={x:ap.value,t:Date.now()};if(!ap.value.trim())delete a[code];S.set(AK,a);document.getElementById('aps').textContent='Guardado ✓'},500)};
   const save=l=>{const o=TKall();if(l.length)o[code]=l;else delete o[code];S.set(TK,o)};
   document.getElementById('tadd').onclick=()=>{const q=document.getElementById('tq').value.trim(),a=document.getElementById('ta').value.trim();if(!q||!a){document.getElementById('aps').textContent='Escribe la pregunta y la respuesta.';return}
    const l=TKall()[code]||[];l.push({id:'m'+Date.now(),q,a,stage:0,due:today(),hist:[]});save(l);draw()};
-  document.getElementById('tgen').onclick=()=>{const l=TKall()[code]||[],have=new Set(l.map(z=>z.k).filter(Boolean));let n=0;
-   GEN.forEach(([k,lab])=>{if(x[k]&&!have.has(k)){l.push({id:'a'+k+Date.now()+n,k,auto:1,q:x.name+' — '+lab,a:PLAIN(x[k]),stage:0,due:today(),hist:[]});n++}});
-   save(l);draw();document.getElementById('aps').textContent=n?n+' tarjetas creadas desde la ficha.':'Ya tienes todas las tarjetas de esta ficha.'};
   box.querySelectorAll('.tjl .x').forEach(b=>b.onclick=()=>{if(!confirm('¿Borrar esta tarjeta?'))return;save((TKall()[code]||[]).filter(z=>z.id!==b.dataset.id));draw()});
+  const ta0=document.getElementById('tauto');if(ta0)ta0.onclick=()=>TJ_run(ad.slice(0,30),draw);
   const go=document.getElementById('tgo');if(go)go.onclick=()=>{const d=TJ_due(code);TJ_run(d.length?d:(TKall()[code]||[]).map(z=>({c:code,z})),draw)};
  };
  draw();
@@ -458,19 +488,19 @@ function TJ_run(q,after){
  if(!q.length){ov.innerHTML='<div class="bx"><p>No hay tarjetas para repasar ahora.</p><button class="mb" id="tjx">Cerrar</button></div>';ov.classList.add('on');document.getElementById('tjx').onclick=()=>ov.classList.remove('on');return}
  q=q.slice();let i=0,tot=q.length,shown=false;
  const close=()=>{ov.classList.remove('on');document.removeEventListener('keydown',key);if(after)after();else if(!location.hash.slice(1))index()};
- const grade=g=>{const {c,z}=q[i],o=TKall(),real=(o[c]||[]).find(w=>w.id===z.id);
+ const grade=g=>{const {c,z}=q[i],o=TKall(),A2=S.get(AUK,{});let real=z.au?(A2[z.id]=A2[z.id]||{stage:0,hist:[]}):(o[c]||[]).find(w=>w.id===z.id);
   if(real){real.hist=(real.hist||[]).concat([[today(),g]]).slice(-20);
    if(g==='b'){real.stage=Math.min((real.stage||0)+1,TINT.length-1);real.due=plus(TINT[real.stage])}
    else if(g==='d'){real.due=plus(1)}
    else{real.stage=0;real.due=plus(1)}
-   S.set(TK,o)}
+   if(z.au)S.set(AUK,A2);else S.set(TK,o)}
   if(g==='m')q.push(q[i]);i++;shown=false;draw()};
  const key=e=>{if(!ov.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!shown){shown=true;draw()}}else if(shown&&'123'.includes(e.key))grade('bdm'['123'.indexOf(e.key)])};
  function draw(){
   if(i>=q.length){ov.innerHTML=`<div class="bx"><h3>Listo 🎉</h3><p>Repasaste ${tot} ${tot===1?'tarjeta':'tarjetas'}. Las que marcaste «Bien» vuelven más adelante; «Dudoso» y «Mal» mañana.</p><button class="mb pri" id="tjx">Cerrar</button></div>`;document.getElementById('tjx').onclick=close;return}
   const {c,z}=q[i],nm=(F.items.find(y=>y.code===c)||{}).name||'';
   ov.innerHTML=`<div class="bx"><div class="pg"><span>${esc(nm)}</span><span>${i+1} de ${q.length} · <a href="#" id="tjx">cerrar</a></span></div>
-  <div class="tq">${esc(z.q)}</div>${shown?`<div class="ta">${esc(z.a)}</div><div class="bt"><button class="mb" data-g="b">1 · Bien</button><button class="mb" data-g="d">2 · Dudoso</button><button class="mb" data-g="m">3 · Mal</button></div>`:`<div class="bt"><button class="mb pri" id="tjs">Ver respuesta (espacio)</button></div><p style="font-size:12px;color:var(--text-muted)">Primero intenta responder de memoria.</p>`}</div>`;
+  <div class="tq ${z.cl?'cl':''}">${z.h?z.q:esc(z.q)}</div>${shown?`<div class="ta ${z.h?'h':''}">${z.h?z.a:esc(z.a)}</div><div class="bt"><button class="mb" data-g="b">1 · Bien</button><button class="mb" data-g="d">2 · Dudoso</button><button class="mb" data-g="m">3 · Mal</button></div>`:`<div class="bt"><button class="mb pri" id="tjs">Ver respuesta (espacio)</button></div><p style="font-size:12px;color:var(--text-muted)">Primero intenta responder de memoria.</p>`}</div>`;
   document.getElementById('tjx').onclick=e=>{e.preventDefault();close()};
   const s=document.getElementById('tjs');if(s)s.onclick=()=>{shown=true;draw()};
   ov.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(b.dataset.g))};

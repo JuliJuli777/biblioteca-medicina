@@ -3,7 +3,7 @@
 var SB_URL='';          // ← Project URL de Supabase
 var SB_KEY='';          // ← clave anon / publishable
 if(!SB_URL||!SB_KEY)return;
-var KEYS=['eunacom-done','cal-manual','cal-auto','fichas-notas','fichas-apuntes','fichas-tarjetas','fichas-fs','fichas-repaso','ajustes','recientes','plan','pruebas'];
+var KEYS=['eunacom-done','cal-manual','cal-auto','fichas-notas','fichas-apuntes','fichas-tarjetas','fichas-auto','fichas-fs','fichas-repaso','ajustes','recientes','plan','pruebas'];
 var TS='sync-ts',SES='sb-session',RAW=Storage.prototype;
 function J(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 var ts=J(TS,{});
