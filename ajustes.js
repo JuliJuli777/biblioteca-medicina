@@ -65,7 +65,7 @@ function aplicar(a){
  if(a.fondo!=='foto'&&f[3]){css+='html[data-tema]{--bg:'+bgv+'}';}
  else if(bgv){
   css+='html{background:'+bgv+' !important;background-attachment:fixed !important;min-height:100%}body{background:transparent !important}';
-  css+='body>main{background:color-mix(in srgb,var(--bg) '+(a.fondo==='foto'?'90%':'80%')+',transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:18px;margin-top:16px!important;margin-bottom:24px!important;box-shadow:0 1px 3px rgba(0,0,0,.06)}';
+  css+='body>main{background:color-mix(in srgb,var(--bg) '+(a.fondo==='foto'?'94%':'90%')+',transparent);border-radius:18px;margin-top:16px!important;margin-bottom:24px!important;box-shadow:0 1px 3px rgba(0,0,0,.06)}';
  }
  var L=LETRAS[a.letra]||LETRAS.sistema;
  if(L[2]&&!document.getElementById('aj-font-'+a.letra)){var l=document.createElement('link');l.rel='stylesheet';l.id='aj-font-'+a.letra;l.href='https://fonts.googleapis.com/css2?family='+L[2]+'&display=swap';document.head.appendChild(l)}

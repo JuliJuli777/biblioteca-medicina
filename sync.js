@@ -3,7 +3,7 @@
 var SB_URL='https://xxwdbhxzmovbuazxybbw.supabase.co';
 var SB_KEY='sb_publishable_5iDYL7lH--iwvzbFTkfXTg_rUA3z2zo'; // clave pública: los datos los protege RLS
 if(!SB_URL||!SB_KEY)return;
-var KEYS=['eunacom-done','cal-manual','cal-auto','fichas-notas','fichas-apuntes','fichas-tarjetas','fichas-auto','fichas-layout','fichas-bloques','fichas-fs','fichas-repaso','ajustes','recientes','plan','pruebas','gcal-id'];
+var KEYS=['eunacom-done','cal-manual','cal-auto','fichas-notas','fichas-apuntes','fichas-tarjetas','fichas-auto','fichas-layout','fichas-bloques','ajustes','plan','pruebas','gcal-id'];
 var TS='sync-ts',SES='sb-session',RAW=Storage.prototype;
 function J(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 var ts=J(TS,{});
@@ -69,7 +69,7 @@ var statusEl=null;function status(m){window.__syncMsg=m;if(statusEl)statusEl.tex
 async function arrancar(){
  if(!ses())return;
  try{status('Sincronizando…');var ch=await pull();await push();status('Sincronizado ✓');
-  if(ch&&!sessionStorage.getItem('sync-reload')){sessionStorage.setItem('sync-reload','1');location.reload()}else sessionStorage.removeItem('sync-reload')}
+  if(ch&&!document.querySelector('#tj.on,section.ed,textarea:focus')&&!sessionStorage.getItem('sync-reload')){sessionStorage.setItem('sync-reload','1');location.reload()}else sessionStorage.removeItem('sync-reload')}
  catch(e){status('Sin conexión')}
  if(!email()){try{var t=await token();var u=await (await fetch(SB_URL+'/auth/v1/user',{headers:h(t)})).json();var s=ses();s.user={email:u.email};_set.call(localStorage,SES,JSON.stringify(s))}catch(e){}}
 }

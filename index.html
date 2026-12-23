@@ -313,7 +313,7 @@ function mcal(){
 }
 try{mcal()}catch(e){}
 {let k='';try{k=sessionStorage.getItem('inicio-sec')||''}catch(e){}pick(['estudiar','repasar','practicar','plan'].includes(k)?k:'estudiar',true)}
-document.addEventListener('ajustes',()=>{saludo();render();repList();espResumen()});
+document.addEventListener('ajustes',saludo);
 window.addEventListener('pageshow',e=>{if(e.persisted)render()});
 </script>
 </body></html>
