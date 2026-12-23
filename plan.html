@@ -114,7 +114,7 @@ main{max-width:1000px}
 <div class="box"><div class="row" style="justify-content:space-between;align-items:center"><button class="btn s" id="mp">←</button><b id="mt"></b><button class="btn s" id="mn">→</button></div>
 <div id="cal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px"></div>
 <div class="mini" id="gc" style="margin-top:10px"></div>
-<div class="mini" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(125,170,230,.55);vertical-align:-2px"></i> Lunes a viernes</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(240,170,150,.6);vertical-align:-2px"></i> Sábado y domingo (descanso)</span><span>● = repasos ese día</span></div>
+<div class="mini" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--surface-2);border:1px solid var(--border);vertical-align:-2px"></i> Lunes a viernes</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--bg-neutral);border:1px solid var(--border);vertical-align:-2px"></i> Sábado y domingo (descanso, más gris)</span><span>● = repasos ese día</span></div>
 <div id="cd" class="mini" style="margin-top:10px">Toca un día para ver qué repasas.</div></div>
 <h2>Próximos días</h2>
 <div id="prox"></div>
@@ -223,10 +223,10 @@ function gcPick(){const i=document.createElement('input');i.type='file';i.accept
 function cal(){
  const m=evs(),t=hoy(),[y,mo]=CM.split('-').map(Number),first=CM+'-01',lead=(new Date(Date.UTC(y,mo-1,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(y,mo,0)).getUTCDate();
  document.getElementById('mt').textContent=new Intl.DateTimeFormat('es-CL',{month:'long',year:'numeric',timeZone:'UTC'}).format(D(first));
- const WK='rgba(125,170,230,.16)',WE='rgba(240,170,150,.18)';
+ const WK='var(--surface-2)',WE='var(--bg-neutral)';
  let h=['L','M','M','J','V','S','D'].map((x,i)=>`<div style="text-align:center;font-size:14px;font-weight:600;padding:6px 0;border-radius:6px;background:${i>4?WE:WK}">${x}</div>`).join('')+'<div></div>'.repeat(lead);
  for(let d=1;d<=n;d++){const k=CM+'-'+String(d).padStart(2,'0'),c=(m[k]||[]).length+((GCAL.map()[k]||[]).length),wd=(lead+d-1)%7,we=wd>4;
-  h+=`<button data-k="${k}" style="min-height:78px;border-radius:12px;border:${k===t?'2px solid #e8c47a':'1px solid '+(we?'rgba(240,170,150,.28)':'rgba(125,170,230,.28)')};background:${k===CS?'var(--bg-accent)':we?WE:WK};color:var(--text-primary);padding:6px;font-size:16px;font-weight:600;cursor:pointer">${d}${c?`<br><b style="color:var(--text-accent)">${c} ●</b>`:''}</button>`}
+  h+=`<button data-k="${k}" style="min-height:78px;border-radius:12px;border:${k===t?'2px solid var(--border-accent)':'1px solid '+'var(--border)'};background:${k===CS?'var(--bg-accent)':we?WE:WK};color:var(--text-primary);padding:6px;font-size:16px;font-weight:600;cursor:pointer">${d}${c?`<br><b style="color:var(--text-accent)">${c} ●</b>`:''}</button>`}
  document.getElementById('cal').innerHTML=h;
  const e=m[CS]||[],g=(GCAL.map()[CS]||[]);document.getElementById('cd').innerHTML=CS?`<b>${nom(CS)}</b>`+(e.length?e.map(x=>`<div>• ${esc(x[0])} <span class="mini">(repaso ${x[1]})</span></div>`).join(''):'')+g.map(x=>`<div>📅 ${x.t?x.t+' · ':''}${esc(x.s)}</div>`).join('')+(!e.length&&!g.length?'<div>Nada ese día.</div>':''):'Toca un día para ver qué repasas.';
  const L=GCAL.load(),nn=(L.ev||[]).length;document.getElementById('gc').innerHTML=nn?`📅 Google Calendar: ${nn} eventos importados (${new Date(L.at).toLocaleDateString('es-CL')}). <button class="btn s" id="gcf">Actualizar archivo</button> <button class="btn s" id="gcx">Quitar</button>`:`📅 <button class="btn s" id="gcf">Importar mi Google Calendar (.ics)</button> <span>Exporta tu calendario desde Google Calendar → Configuración → Importar y exportar.</span>`;

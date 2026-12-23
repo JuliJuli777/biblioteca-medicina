@@ -150,19 +150,14 @@ details.area summary .cnt{font-size:13px}
 h2{font-size:20px;margin-top:1.5rem}
 .mb{background:var(--surface-2);border:.5px solid var(--border);color:var(--text-primary);border-radius:8px;padding:4px 10px;cursor:pointer}
 
-/* colores con vida: un solo color por elemento, sin degradados */
-.hero h1{color:var(--text-accent)}
-.opt[data-s=estudiar]{background:var(--bg-tint-aqua);border-color:#1d9e75}.opt[data-s=estudiar] b,.opt[data-s=estudiar] small{color:var(--text-tint-aqua)}
-.opt[data-s=repasar]{background:var(--bg-tint-violet);border-color:#7f77dd}.opt[data-s=repasar] b,.opt[data-s=repasar] small{color:var(--text-tint-violet)}
-.opt[data-s=practicar]{background:var(--bg-tint-orange);border-color:#e07a2f}.opt[data-s=practicar] b,.opt[data-s=practicar] small{color:var(--text-tint-orange)}
-.opt[data-s=plan]{background:var(--bg-tint-magenta);border-color:#d4537e}.opt[data-s=plan] b,.opt[data-s=plan] small{color:var(--text-tint-magenta)}
-.opt{border-width:1.5px}.opt:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
-.opt.on{box-shadow:0 0 0 3px rgba(55,138,221,.35),0 8px 20px rgba(0,0,0,.14);transform:translateY(-2px)}
+/* estilo simple: neutro, un solo acento */
+.hero h1{color:var(--text-primary)}
+.opt{border-width:.5px}
+.opt:hover{transform:none}
+.opt.on{box-shadow:none;transform:none}
 .cont a.main{background:var(--bg-accent)}
-details.area{border-left-width:6px;border-left-color:var(--border-accent)}
+details.area{border-left-width:.5px}
 .card .bar i,.row .bar i{background:var(--fill-accent)}
-.row:hover{background:var(--bg-accent)}
-a.card:hover{border-color:var(--border-accent);box-shadow:0 6px 16px rgba(0,0,0,.1)}
 .ring{background:var(--surface-2)}
 </style>
 <script src="ajustes.js"></script>
@@ -249,7 +244,7 @@ function render(){
   a.sp.forEach(s=>{
    const n=[...done].filter(c=>c.startsWith(s.pre)).length;at+=s.n;ah+=n;
    const pct=Math.round(100*n/s.n);
-   if(s.pg){const hu=window.AJ_HUE&&window.AJ_HUE(s.pg);rows+=`<a class="row" style="${hu!==undefined?`border-left:5px solid hsl(${hu},70%,52%);background:hsla(${hu},75%,55%,.12)`:''}" href="${s.pg}.html"><div class="t">${esc(s.t)}<span>${n}/${s.n}</span></div><div class="d">${esc(s.d)}</div><div class="bar"><i style="width:${pct}%${hu!==undefined?`;background:hsl(${hu},70%,52%)`:''}"></i></div></a>`}
+   if(s.pg){const hu=window.AJ_HUE&&window.AJ_HUE(s.pg);rows+=`<a class="row" href="${s.pg}.html"><div class="t">${esc(s.t)}<span>${n}/${s.n}</span></div><div class="d">${esc(s.d)}</div><div class="bar"><i style="width:${pct}%"></i></div></a>`}
    else rows+=`<a class="row off" href="temario.html#a${a.n}"><div class="t">${esc(s.t)}<span>en preparación</span></div><div class="d">${s.n} temas</div></a>`;
   });
   tot+=at;hech+=ah;
@@ -298,7 +293,7 @@ function mcal(){
  const nd=(f,st,l)=>{if(st>=INT.length)return null;let d=add(f,INT[st]);const E=ex(l);if(E){const lim=add(E,-1);if(d>lim)d=lim;if(f>=lim)return null}return d};
  const m={};(P.items||[]).filter(x=>x.due).forEach(it=>{const l=it.lista||(it.code?'eunacom':'carrera');let d=it.due,st=(it.stage||0)+1;(m[d]=m[d]||[]).push([it.name,st]);while(true){const n=nd(d,st,l);if(!n)break;(m[n]=m[n]||[]).push([it.name,st+1]);d=n;st++}});
  let CM=t.slice(0,7),CS=t;
- const WK='rgba(125,170,230,.16)',WE='rgba(240,170,150,.18)';
+ const WK='var(--surface-2)',WE='var(--bg-neutral)';
  const el=document.getElementById('mcal');
  function draw(){
   const [y,mo]=CM.split('-').map(Number),lead=(new Date(Date.UTC(y,mo-1,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(y,mo,0)).getUTCDate();
@@ -306,7 +301,7 @@ function mcal(){
   let h=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><button data-n="-1" class="mb">←</button><b style="text-transform:capitalize">${new Intl.DateTimeFormat('es-CL',{month:'long',year:'numeric',timeZone:'UTC'}).format(D(CM+'-01'))}</b><span><button data-n="1" class="mb">→</button> <a href="plan.html" style="font-size:12px;color:var(--text-accent);margin-left:8px;text-decoration:none">Abrir plan →</a></span></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px">`;
   h+=['L','M','M','J','V','S','D'].map((x,i)=>`<div style="text-align:center;font-size:12px;font-weight:600;padding:3px 0;border-radius:6px;background:${i>4?WE:WK}">${x}</div>`).join('')+'<div></div>'.repeat(lead);
   for(let d=1;d<=n;d++){const k=CM+'-'+String(d).padStart(2,'0'),c=(m[k]||[]).length+((typeof GCAL!=='undefined'?GCAL.map()[k]||[]:[]).length),we=(lead+d-1)%7>4;
-   h+=`<button data-k="${k}" style="min-height:48px;border-radius:10px;border:${k===t?'2px solid #e8c47a':'1px solid '+(we?'rgba(240,170,150,.28)':'rgba(125,170,230,.28)')};background:${k===CS?'var(--bg-accent)':we?WE:WK};color:var(--text-primary);font-size:15px;font-weight:600;padding:4px;cursor:pointer">${d}${c?`<br><small style="color:var(--text-accent)">${c} ●</small>`:''}</button>`}
+   h+=`<button data-k="${k}" style="min-height:48px;border-radius:10px;border:${k===t?'2px solid var(--border-accent)':'1px solid '+'var(--border)'};background:${k===CS?'var(--bg-accent)':we?WE:WK};color:var(--text-primary);font-size:15px;font-weight:600;padding:4px;cursor:pointer">${d}${c?`<br><small style="color:var(--text-accent)">${c} ●</small>`:''}</button>`}
   h+='</div>';const e=m[CS]||[],g=typeof GCAL!=='undefined'?(GCAL.map()[CS]||[]):[];
   h+=`<div style="margin-top:10px;font-size:13px"><b>${nom(CS)}</b>${g.map(x=>`<div>📅 ${x.t?x.t+' · ':''}${esc(x.s)}</div>`).join('')}${e.length?e.map(x=>`<div>• ${esc(x[0])} <small style="color:var(--text-secondary)">(repaso ${x[1]})</small></div>`).join(''):(g.length?'':'<div style="color:var(--text-secondary)">Sin repasos este día.</div>')}</div>`;
   el.innerHTML=h;

@@ -2,7 +2,7 @@
    Se guardan en este navegador (localStorage, clave "ajustes"). */
 (function(){
 var KEY='ajustes';
-var DEF={tema:'auto',fondo:'cielo',acento:'azul',letra:'sistema',tam:100,ancho:'normal',nombre:'',img:''};
+var DEF={tema:'auto',fondo:'crema',acento:'azul',letra:'sistema',tam:100,ancho:'normal',nombre:'',img:''};
 function get(){try{return Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return Object.assign({},DEF)}}
 function set(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
 
@@ -44,7 +44,7 @@ function oscuroActivo(a){return a.tema==='oscuro'||(a.tema==='auto'&&window.matc
 
 
 /* Un color del arcoíris para cada especialidad: se usa en el inicio y dentro de cada página. */
-var HUES={cardiologia:355,infecciosas:20,reumatologia:35,traumatologia:48,gastroenterologia:62,saludpublica:100,cirugia:88,geriatria:120,nefrologia:140,diabetes:158,'medicina-interna':172,endocrinologia:186,respiratorias:198,otorrinolaringologia:212,oftalmologia:225,neurologia:245,psiquiatria:265,dermatologia:285,urologia:305,ginecologia:320,pediatria:335,hematologia:350};
+var HUES={};
 function paginaActual(){var m=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');return m}
 window.AJ_HUE=function(pg){return HUES[pg]};
 function aplicar(a){
