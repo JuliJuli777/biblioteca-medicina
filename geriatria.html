@@ -215,6 +215,18 @@ kbd{font:11px ui-monospace,monospace;border:.5px solid var(--border-strong);bord
 #tj .ta.h{white-space:normal}#tj .ta.h ul{margin:4px 0;padding-left:20px}.cz{display:inline-block;min-width:34px;padding:0 6px;border-radius:5px;background:var(--bg-accent);color:var(--text-accent);font-weight:700;text-align:center}
 .cza{background:var(--bg-success);color:var(--text-success);padding:0 3px;border-radius:4px}
 .autob{border:.5px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--bg)}.autob small{color:var(--text-secondary)}
+#tj .flip{perspective:1400px;cursor:pointer;margin:12px 0 4px;outline:none}
+#tj .fi{display:grid;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+#tj .flip.on .fi{transform:rotateY(180deg)}
+#tj .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:18px 22px;min-height:230px;box-sizing:border-box;display:flex;flex-direction:column;box-shadow:0 6px 22px rgba(0,0,0,.18)}
+#tj .face.fr{background:var(--bg-accent);border:1px solid var(--border-accent)}
+#tj .face.bk{background:var(--bg-success);border:1px solid var(--border-success);transform:rotateY(180deg)}
+#tj .face .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+#tj .face .tq{margin:14px 0;flex:1}
+#tj .face .ta{background:none;padding:0;margin:14px 0;flex:1;border-radius:0}
+#tj .face .hint{font-size:12px;opacity:.6;text-align:center;margin-top:auto}
+#tj .flip:focus-visible .face{outline:2px solid var(--border-accent)}
+@media (prefers-reduced-motion:reduce){#tj .fi{transition:none}}
 </style>
 <script src="ajustes.js"></script>
 <script src="sync.js"></script>
@@ -486,7 +498,7 @@ function mineInit(code,x){
 function TJ_run(q,after){
  let ov=document.getElementById('tj');if(!ov){ov=document.createElement('div');ov.id='tj';document.body.appendChild(ov)}
  if(!q.length){ov.innerHTML='<div class="bx"><p>No hay tarjetas para repasar ahora.</p><button class="mb" id="tjx">Cerrar</button></div>';ov.classList.add('on');document.getElementById('tjx').onclick=()=>ov.classList.remove('on');return}
- q=q.slice();let i=0,tot=q.length,shown=false;
+ q=q.slice();let i=0,tot=q.length,shown=false,flipIt=()=>{};
  const close=()=>{ov.classList.remove('on');document.removeEventListener('keydown',key);if(after)after();else if(!location.hash.slice(1))index()};
  const grade=g=>{const {c,z}=q[i],o=TKall(),A2=S.get(AUK,{});let real=z.au?(A2[z.id]=A2[z.id]||{stage:0,hist:[]}):(o[c]||[]).find(w=>w.id===z.id);
   if(real){real.hist=(real.hist||[]).concat([[today(),g]]).slice(-20);
@@ -495,14 +507,16 @@ function TJ_run(q,after){
    else{real.stage=0;real.due=plus(1)}
    if(z.au)S.set(AUK,A2);else S.set(TK,o)}
   if(g==='m')q.push(q[i]);i++;shown=false;draw()};
- const key=e=>{if(!ov.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!shown){shown=true;draw()}}else if(shown&&'123'.includes(e.key))grade('bdm'['123'.indexOf(e.key)])};
+ const key=e=>{if(!ov.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key===' '||e.key==='Enter'){e.preventDefault();flipIt()}else if(shown&&'123'.includes(e.key))grade('bdm'['123'.indexOf(e.key)])};
  function draw(){
   if(i>=q.length){ov.innerHTML=`<div class="bx"><h3>Listo 🎉</h3><p>Repasaste ${tot} ${tot===1?'tarjeta':'tarjetas'}. Las que marcaste «Bien» vuelven más adelante; «Dudoso» y «Mal» mañana.</p><button class="mb pri" id="tjx">Cerrar</button></div>`;document.getElementById('tjx').onclick=close;return}
   const {c,z}=q[i],nm=(F.items.find(y=>y.code===c)||{}).name||'';
   ov.innerHTML=`<div class="bx"><div class="pg"><span>${esc(nm)}</span><span>${i+1} de ${q.length} · <a href="#" id="tjx">cerrar</a></span></div>
-  <div class="tq ${z.cl?'cl':''}">${z.h?z.q:esc(z.q)}</div>${shown?`<div class="ta ${z.h?'h':''}">${z.h?z.a:esc(z.a)}</div><div class="bt"><button class="mb" data-g="b">1 · Bien</button><button class="mb" data-g="d">2 · Dudoso</button><button class="mb" data-g="m">3 · Mal</button></div>`:`<div class="bt"><button class="mb pri" id="tjs">Ver respuesta (espacio)</button></div><p style="font-size:12px;color:var(--text-muted)">Primero intenta responder de memoria.</p>`}</div>`;
+  <div class="flip" id="fl" tabindex="0" role="button" aria-label="Voltear la tarjeta"><div class="fi"><div class="face fr"><div class="lbl">Pregunta</div><div class="tq ${z.cl?'cl':''}">${z.h?z.q:esc(z.q)}</div><div class="hint">Toca la tarjeta para darla vuelta (o espacio)</div></div><div class="face bk"><div class="lbl">Respuesta</div><div class="ta ${z.h?'h':''}">${z.h?z.a:esc(z.a)}</div><div class="hint">¿Cómo te fue? Elige abajo · toca para volver a la pregunta</div></div></div></div>
+  <div class="bt" id="gb" style="visibility:hidden"><button class="mb" data-g="b">1 · Bien</button><button class="mb" data-g="d">2 · Dudoso</button><button class="mb" data-g="m">3 · Mal</button></div></div>`;
   document.getElementById('tjx').onclick=e=>{e.preventDefault();close()};
-  const s=document.getElementById('tjs');if(s)s.onclick=()=>{shown=true;draw()};
+  const fl=document.getElementById('fl'),gb=document.getElementById('gb');
+  flipIt=()=>{fl.classList.toggle('on');shown=true;gb.style.visibility='visible'};fl.onclick=flipIt;
   ov.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(b.dataset.g))};
  document.addEventListener('keydown',key);ov.classList.add('on');draw();
 }
