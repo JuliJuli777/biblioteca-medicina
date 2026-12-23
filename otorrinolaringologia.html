@@ -227,6 +227,15 @@ kbd{font:11px ui-monospace,monospace;border:.5px solid var(--border-strong);bord
 #tj .face .hint{font-size:12px;opacity:.6;text-align:center;margin-top:auto}
 #tj .flip:focus-visible .face{outline:2px solid var(--border-accent)}
 @media (prefers-reduced-motion:reduce){#tj .fi{transition:none}}
+/* cartas: colores fijos y pregunta centrada */
+#tj .face{position:relative;min-height:280px}
+#tj .face.fr{background:#2f4a8f;border:0;color:#fff;align-items:center;justify-content:center;text-align:center}
+#tj .face.fr .lbl{position:absolute;top:14px;left:20px;color:#fff;opacity:.6}
+#tj .face.fr .tq{flex:0 0 auto;margin:0;font-size:1.7em;line-height:1.35;font-weight:700;color:#fff;text-align:center}
+#tj .face.fr .hint{position:absolute;bottom:12px;left:0;right:0;margin:0;color:#fff;opacity:.55}
+#tj .face.bk{background:#fbf7ee;border:1px solid #e2d9c3;color:#1d2433}
+#tj .face.bk .lbl{color:#8a7437;opacity:1}#tj .face.bk strong{color:#10234f}#tj .face.bk .hint{color:#1d2433}
+#tj .face.bk .ta{color:#1d2433}
 </style>
 <script src="ajustes.js"></script>
 <script src="sync.js"></script>
