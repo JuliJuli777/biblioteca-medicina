@@ -149,6 +149,23 @@ details.area summary .cnt{font-size:13px}
 .grid{gap:16px}.card{padding:20px 22px;border-radius:18px}.card b{font-size:17px}
 h2{font-size:20px;margin-top:1.5rem}
 .mb{background:var(--surface-2);border:.5px solid var(--border);color:var(--text-primary);border-radius:8px;padding:4px 10px;cursor:pointer}
+
+/* colores con vida */
+.hero h1{background:linear-gradient(90deg,#378add,#7f77dd 55%,#d4537e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.opt[data-s=estudiar]{background:var(--bg-tint-aqua);border-color:#1d9e75}.opt[data-s=estudiar] b,.opt[data-s=estudiar] small{color:var(--text-tint-aqua)}
+.opt[data-s=repasar]{background:var(--bg-tint-violet);border-color:#7f77dd}.opt[data-s=repasar] b,.opt[data-s=repasar] small{color:var(--text-tint-violet)}
+.opt[data-s=practicar]{background:var(--bg-tint-orange);border-color:#e07a2f}.opt[data-s=practicar] b,.opt[data-s=practicar] small{color:var(--text-tint-orange)}
+.opt[data-s=plan]{background:var(--bg-tint-magenta);border-color:#d4537e}.opt[data-s=plan] b,.opt[data-s=plan] small{color:var(--text-tint-magenta)}
+.opt{border-width:1.5px}.opt:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.opt.on{box-shadow:0 0 0 3px rgba(55,138,221,.35),0 8px 20px rgba(0,0,0,.14);transform:translateY(-2px)}
+.cont a.main{background:linear-gradient(135deg,var(--bg-accent),var(--bg-tint-violet))}
+details.area{border-left-width:6px}
+details.area:nth-of-type(5n+1){border-left-color:#1d9e75}details.area:nth-of-type(5n+2){border-left-color:#7f77dd}details.area:nth-of-type(5n+3){border-left-color:#e07a2f}details.area:nth-of-type(5n+4){border-left-color:#d4537e}details.area:nth-of-type(5n+5){border-left-color:#378add}
+details.area[open] summary{background:linear-gradient(90deg,var(--bg-accent),transparent);border-radius:14px 14px 0 0}
+.card .bar i,.row .bar i{background:linear-gradient(90deg,#378add,#1d9e75,#e0b02f)}
+.row:hover{background:var(--bg-tint-violet)}
+a.card:hover{border-color:#7f77dd;box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.ring{background:linear-gradient(135deg,var(--bg-tint-aqua),var(--bg-tint-violet))}
 </style>
 <script src="ajustes.js"></script>
 <script src="sync.js"></script>

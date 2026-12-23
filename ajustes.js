@@ -2,7 +2,7 @@
    Se guardan en este navegador (localStorage, clave "ajustes"). */
 (function(){
 var KEY='ajustes';
-var DEF={tema:'auto',fondo:'crema',acento:'azul',letra:'sistema',tam:100,ancho:'normal',nombre:'',img:''};
+var DEF={tema:'auto',fondo:'cielo',acento:'azul',letra:'sistema',tam:100,ancho:'normal',nombre:'',img:''};
 function get(){try{return Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return Object.assign({},DEF)}}
 function set(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}}
 
