@@ -1,94 +1,50 @@
-/* Repasos del plan → Google Calendar, en un calendario aparte "Repasos". Sin CLIENT_ID no hace nada. */
-(function(){
-var CLIENT_ID='1093889338385-v6d6mp0q0c06fk3k93ns2h9ffo8jv8f3.apps.googleusercontent.com'; // público
-var SCOPE='https://www.googleapis.com/auth/calendar.app.created'; // solo calendarios creados por esta página
-var API='https://www.googleapis.com/calendar/v3';
-var INT=[1,3,7,14,30];
-if(!CLIENT_ID)return;
-
-var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago'});
-function J(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function add(s,n){var p=s.split('-');return new Date(Date.UTC(+p[0],p[1]-1,+p[2]+n)).toISOString().slice(0,10)}
-function hex(s){return Array.from(new TextEncoder().encode(s)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}
-
-/* eventos que deberían existir: estudio inicial, próximo repaso y los siguientes si todo va "Bien" */
-function deseados(P,hoy){
- var out={};
- function ev(id,fecha,titulo){out[id]={id:id,status:'confirmed',summary:titulo,start:{date:fecha},end:{date:add(fecha,1)},transparency:'transparent'}}
- (P.items||[]).forEach(function(it){
-  var base=hex(it.id),ex=(P.exams||{})[it.lista]||'',lim=ex?add(ex,-1):'';
-  if(!it.hist.length&&it.last>=hoy&&it.last!==it.due)ev(base+'e',it.last,'📘 Estudiar: '+it.name);
-  if(!it.due)return;
-  var d=it.due<hoy?hoy:it.due,s=it.stage;
-  if(!it.hist.length&&it.due===it.last){ev(base+'e',d,'📘 Estudiar: '+it.name);d=add(d,INT[s]);if(lim&&d>lim)d=lim;if(d===out[base+'e'].start.date)return}
-  while(s<INT.length){
-   ev(base+'s'+s,d,'🔁 Repaso '+(s+1)+': '+it.name);
-   s++;if(s>=INT.length||(lim&&d>=lim))break;
-   d=add(d,INT[s]);if(lim&&d>lim)d=lim;
+// Eventos de Google Calendar importados desde un archivo .ics. Se guardan solo en este navegador.
+window.GCAL=(function(){
+ const K='gcal-eventos',TZ='America/Santiago';
+ const pad=n=>String(n).padStart(2,'0');
+ const fmtD=new Intl.DateTimeFormat('en-CA',{timeZone:TZ}),fmtT=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false});
+ function parseDT(v){ // returns {d,t}
+  v=v.trim();let m=v.match(/^(\d{4})(\d{2})(\d{2})$/);if(m)return{d:`${m[1]}-${m[2]}-${m[3]}`,t:''};
+  m=v.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/);if(!m)return null;
+  if(m[7]){const dt=new Date(Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]));return{d:fmtD.format(dt),t:fmtT.format(dt)}}
+  return{d:`${m[1]}-${m[2]}-${m[3]}`,t:`${m[4]}:${m[5]}`};
+ }
+ const D=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+ const add=(s,n)=>new Date(D(s)+n*864e5).toISOString().slice(0,10);
+ const unesc=s=>s.replace(/\\n/gi,' ').replace(/\\([,;\\])/g,'$1');
+ function parse(txt){
+  txt=txt.replace(/\r?\n[ \t]/g,'');const lines=txt.split(/\r?\n/);const out=[];let ev=null;
+  for(const L of lines){
+   if(L==='BEGIN:VEVENT'){ev={};continue}
+   if(L==='END:VEVENT'){if(ev&&ev.s&&ev.st)expand(ev,out);ev=null;continue}
+   if(!ev)continue;const i=L.indexOf(':');if(i<0)continue;const key=L.slice(0,i).split(';')[0],val=L.slice(i+1);
+   if(key==='SUMMARY')ev.s=unesc(val);else if(key==='DTSTART')ev.st=parseDT(val);else if(key==='DTEND')ev.en=parseDT(val);else if(key==='RRULE')ev.rr=val;else if(key==='EXDATE'&&parseDT(val.split(',')[0]))(ev.ex=ev.ex||[]).push(...val.split(',').map(x=>(parseDT(x)||{}).d));else if(key==='STATUS'&&val==='CANCELLED')ev.cancel=true;
   }
- });
- return out;
-}
-
-var tok=null,cliente=null,pendiente=false,ocupado=false,otra=false,estado=null;
-try{tok=JSON.parse(sessionStorage.getItem('gcal-tok'))}catch(e){}
-function vigente(){return tok&&Date.now()<tok.exp}
-function conectado(){return !!localStorage.getItem('gcal-on')}
-function msg(m){if(estado)estado.textContent=m}
-function pedirPermiso(){
- if(!window.google||!google.accounts){msg('Google aún no carga. Intenta de nuevo en unos segundos.');return}
- cliente=cliente||google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,
-  callback:function(r){if(r.error||!r.access_token){msg('No se autorizó el acceso.');return}
-   tok={t:r.access_token,exp:Date.now()+(r.expires_in-60)*1000};sessionStorage.setItem('gcal-tok',JSON.stringify(tok));
-   localStorage.setItem('gcal-on','1');pintar();sincronizar()},
-  error_callback:function(){msg('No se abrió la ventana de Google. Toca "Actualizar calendario".')}});
- cliente.requestAccessToken({prompt:''});
-}
-async function api(metodo,ruta,cuerpo){
- var r=await fetch(API+ruta,{method:metodo,headers:{Authorization:'Bearer '+tok.t,'Content-Type':'application/json'},body:cuerpo?JSON.stringify(cuerpo):undefined});
- if(r.status===401){tok=null;sessionStorage.removeItem('gcal-tok')}
- if(!r.ok){var e=new Error('Google '+r.status);e.status=r.status;throw e}
- return r.status===204?null:r.json();
-}
-async function calendario(){
- var id=J('gcal-id',null);
- if(id){try{await api('GET','/calendars/'+encodeURIComponent(id));return id}catch(e){if(e.status!==404&&e.status!==410)throw e}}
- var c=await api('POST','/calendars',{summary:'Repasos',timeZone:'America/Santiago'});
- localStorage.setItem('gcal-id',JSON.stringify(c.id));return c.id;
-}
-async function sincronizar(){
- if(!vigente())return;
- if(ocupado){otra=true;return}
- ocupado=true;msg('Actualizando calendario…');
- try{
-  var hoy=fmt.format(new Date()),quiero=deseados(J('plan',{items:[]}),hoy);
-  var base='/calendars/'+encodeURIComponent(await calendario())+'/events';
-  var hay={},pag='';
-  do{var l=await api('GET',base+'?maxResults=2500'+(pag?'&pageToken='+pag:''));(l.items||[]).forEach(function(e){hay[e.id]=e});pag=l.nextPageToken}while(pag);
-  for(var id in quiero){var q=quiero[id],h=hay[id];
-   if(h){if(h.summary!==q.summary||h.start.date!==q.start.date)await api('PUT',base+'/'+id,q)}
-   else{try{await api('POST',base,q)}catch(e){if(e.status!==409)throw e;await api('PUT',base+'/'+id,q)}} /* 409: ya existió y se borró */
-  }
-  /* se borra solo de hoy en adelante; lo pasado queda como historial */
-  for(var k in hay)if(!quiero[k]&&hay[k].start&&hay[k].start.date>=hoy)await api('DELETE',base+'/'+k);
-  msg('Calendario al día ✓');
- }catch(e){msg('No se pudo actualizar ('+e.message+'). Toca "Actualizar calendario".')}
- ocupado=false;if(otra){otra=false;sincronizar()}
-}
-function firma(){return JSON.stringify(deseados(J('plan',{items:[]}),fmt.format(new Date())))}
-var ultima=null;
-/* se llama desde el mismo clic que guarda el plan, así Google permite abrir su ventana */
-document.addEventListener('plan-guardado',function(){
- if(!conectado())return;var f=firma();if(f===ultima)return;ultima=f;
- if(vigente())sincronizar();else pedirPermiso();
-});
-function pintar(){
- var c=document.getElementById('gcal');if(!c)return;c.style.display='';
- c.innerHTML='<h3>3 · Google Calendar</h3><div class="row"><button type="button" class="btn" id="gc-go">'+(conectado()?'Actualizar calendario':'Conectar Google Calendar')+'</button>'+(conectado()?'<button type="button" class="btn s" id="gc-off">Desconectar</button>':'')+'</div><div class="mini" id="gc-st" style="margin-top:6px">Los repasos se anotan en un calendario aparte llamado "Repasos". La página no ve tus otros eventos.</div>';
- estado=c.querySelector('#gc-st');
- c.querySelector('#gc-go').onclick=function(){if(vigente())sincronizar();else pedirPermiso()};
- var off=c.querySelector('#gc-off');if(off)off.onclick=function(){localStorage.removeItem('gcal-on');sessionStorage.removeItem('gcal-tok');tok=null;pintar()};
-}
-var g=document.createElement('script');g.src='https://accounts.google.com/gsi/client';g.async=true;document.head.appendChild(g);
-document.addEventListener('DOMContentLoaded',function(){ultima=firma();pintar();if(conectado()&&vigente())sincronizar()});
+  return out;
+ }
+ function expand(ev,out){
+  if(ev.cancel)return;const first=ev.st.d,t=ev.st.t;
+  let last=ev.en&&ev.en.d>first?(ev.st.t?ev.en.d:add(ev.en.d,-1)):first;if(last<first)last=first;
+  const lo=add(fmtD.format(new Date()),-60),hi=add(fmtD.format(new Date()),400);
+  const push=(d)=>{if(d>=lo&&d<=hi&&!(ev.ex||[]).includes(d))out.push({d,t,s:ev.s})};
+  const span=Math.round((D(last)-D(first))/864e5);
+  const one=(d)=>{for(let k=0;k<=Math.min(span,31);k++)push(add(d,k))};
+  if(!ev.rr){one(first);return}
+  const r={};ev.rr.split(';').forEach(p=>{const [a,b]=p.split('=');r[a]=b});
+  const itv=+r.INTERVAL||1,until=r.UNTIL?(parseDT(r.UNTIL)||{}).d:'',cnt=r.COUNT?+r.COUNT:Infinity;
+  const days={MO:1,TU:2,WE:3,TH:4,FR:5,SA:6,SU:0};
+  let n=0,d=first,guard=0;
+  if(r.FREQ==='DAILY'){while(d<=hi&&guard++<2000&&n<cnt&&(!until||d<=until)){one(d);n++;d=add(d,itv)}}
+  else if(r.FREQ==='WEEKLY'){const bd=(r.BYDAY?r.BYDAY.split(',').map(x=>days[x.slice(-2)]):[new Date(D(first)).getUTCDay()]);
+   let ws=add(first,-((new Date(D(first)).getUTCDay()+6)%7));
+   while(ws<=hi&&guard++<500&&n<cnt){for(let k=0;k<7;k++){const dd=add(ws,k),wd=new Date(D(dd)).getUTCDay();if(dd>=first&&bd.includes(wd)){if(until&&dd>until)return;if(n>=cnt)return;one(dd);n++}}ws=add(ws,7*itv)}}
+  else if(r.FREQ==='MONTHLY'){let [y,m,dd]=first.split('-').map(Number);while(guard++<60&&n<cnt){const s=`${y}-${pad(m)}-${pad(dd)}`;if(s>hi||(until&&s>until))break;if(new Date(D(s)).getUTCDate()===dd){one(s);n++}m+=itv;while(m>12){m-=12;y++}}}
+  else if(r.FREQ==='YEARLY'){let [y,m,dd]=first.split('-').map(Number);while(guard++<5&&n<cnt){const s=`${y}-${pad(m)}-${pad(dd)}`;if(s>hi||(until&&s>until))break;one(s);n++;y+=itv}}
+  else one(first);
+ }
+ function save(evs){try{localStorage.setItem(K,JSON.stringify({at:new Date().toISOString(),ev:evs}))}catch(e){}}
+ function load(){try{return JSON.parse(localStorage.getItem(K))||{ev:[]}}catch(e){return{ev:[]}}}
+ function map(){const m={};(load().ev||[]).forEach(e=>(m[e.d]=m[e.d]||[]).push(e));Object.values(m).forEach(a=>a.sort((x,y)=>(x.t||'').localeCompare(y.t||'')));return m}
+ function clear(){try{localStorage.removeItem(K)}catch(e){}}
+ return{parse,save,load,map,clear};
 })();

@@ -152,6 +152,7 @@ h2{font-size:20px;margin-top:1.5rem}
 </style>
 <script src="ajustes.js"></script>
 <script src="sync.js"></script>
+<script src="gcal.js"></script>
 </head>
 <body><main>
 <div class="hero">
@@ -289,10 +290,10 @@ function mcal(){
   const nom=x=>new Intl.DateTimeFormat('es-CL',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(D(x));
   let h=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><button data-n="-1" class="mb">←</button><b style="text-transform:capitalize">${new Intl.DateTimeFormat('es-CL',{month:'long',year:'numeric',timeZone:'UTC'}).format(D(CM+'-01'))}</b><span><button data-n="1" class="mb">→</button> <a href="plan.html" style="font-size:12px;color:var(--text-accent);margin-left:8px;text-decoration:none">Abrir plan →</a></span></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px">`;
   h+=['L','M','M','J','V','S','D'].map((x,i)=>`<div style="text-align:center;font-size:12px;font-weight:600;padding:3px 0;border-radius:6px;background:${i>4?WE:WK}">${x}</div>`).join('')+'<div></div>'.repeat(lead);
-  for(let d=1;d<=n;d++){const k=CM+'-'+String(d).padStart(2,'0'),c=(m[k]||[]).length,we=(lead+d-1)%7>4;
+  for(let d=1;d<=n;d++){const k=CM+'-'+String(d).padStart(2,'0'),c=(m[k]||[]).length+((typeof GCAL!=='undefined'?GCAL.map()[k]||[]:[]).length),we=(lead+d-1)%7>4;
    h+=`<button data-k="${k}" style="min-height:48px;border-radius:10px;border:${k===t?'2px solid #e8c47a':'1px solid '+(we?'rgba(240,170,150,.28)':'rgba(125,170,230,.28)')};background:${k===CS?'var(--bg-accent)':we?WE:WK};color:var(--text-primary);font-size:15px;font-weight:600;padding:4px;cursor:pointer">${d}${c?`<br><small style="color:var(--text-accent)">${c} ●</small>`:''}</button>`}
-  h+='</div>';const e=m[CS]||[];
-  h+=`<div style="margin-top:10px;font-size:13px"><b>${nom(CS)}</b>${e.length?e.map(x=>`<div>• ${esc(x[0])} <small style="color:var(--text-secondary)">(repaso ${x[1]})</small></div>`).join(''):'<div style="color:var(--text-secondary)">Sin repasos este día.</div>'}</div>`;
+  h+='</div>';const e=m[CS]||[],g=typeof GCAL!=='undefined'?(GCAL.map()[CS]||[]):[];
+  h+=`<div style="margin-top:10px;font-size:13px"><b>${nom(CS)}</b>${g.map(x=>`<div>📅 ${x.t?x.t+' · ':''}${esc(x.s)}</div>`).join('')}${e.length?e.map(x=>`<div>• ${esc(x[0])} <small style="color:var(--text-secondary)">(repaso ${x[1]})</small></div>`).join(''):(g.length?'':'<div style="color:var(--text-secondary)">Sin repasos este día.</div>')}</div>`;
   el.innerHTML=h;
   el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{CS=b.dataset.k;draw()});
   el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const d=new Date(Date.UTC(y,mo-1+(+b.dataset.n),1));CM=d.toISOString().slice(0,7);draw()});
