@@ -259,6 +259,25 @@ kbd{font:11px ui-monospace,monospace;border:.5px solid var(--border-strong);bord
 #tj .bx{max-width:720px;padding:22px 26px;border-radius:22px}
 #tj .pbr{height:6px;background:var(--bg-neutral);border-radius:9px;margin:10px 0 4px;overflow:hidden}#tj .pbr i{display:block;height:100%;background:#1f8a4c;border-radius:9px;transition:width .3s}
 #tj .face{min-height:320px;border-radius:22px}
+/* bloques movibles */
+.blk{padding:18px 22px;margin:18px 0}
+.blk h2{display:flex;align-items:center;gap:8px;font-size:1.2em;margin-bottom:12px}
+.blk .hd{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--text-muted);font-size:18px;letter-spacing:-3px;padding:4px 8px 4px 0}
+.blk .hd:active{cursor:grabbing}
+.blk .bb{border:.5px solid var(--border-strong);background:var(--surface-2);color:var(--text-secondary);border-radius:7px;width:30px;height:30px;cursor:pointer;font-size:12px;font-family:inherit;padding:0}
+.blk .bb:hover{background:var(--bg-neutral)}
+.blk[data-b=tarj]{--pc:#5b7bd5;--pb:rgba(91,123,213,.2)}
+.blk[data-b=ap],.blk[data-b=mt]{--pc:var(--text-secondary);--pb:var(--bg-neutral)}
+.blk.drag{opacity:.45;outline:2px dashed var(--border-accent)}
+.blk.drop-before,.addbar.drop-before{box-shadow:0 -5px 0 0 var(--border-accent)}
+.blk .bt-in{flex:1;min-width:0;font:inherit;font-weight:600;border:0;border-bottom:1px dashed var(--border-strong);background:transparent;color:var(--text-primary);padding:2px 4px}
+.blk textarea,.blk input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:.98em;padding:12px 14px;border:.5px solid var(--border-strong);border-radius:10px;background:var(--bg);color:var(--text-primary);resize:vertical}
+.blk h2 input.bt-in{width:auto;padding:2px 4px;border-radius:0;border:0;border-bottom:1px dashed var(--border-strong);background:transparent;font-size:1em}
+.blk[data-b=ap] textarea{min-height:220px;line-height:1.6}.blk[data-b=mt] textarea{min-height:90px}.blk[data-b^=n] textarea{min-height:170px;line-height:1.6}
+.blk .ck{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:.5px solid var(--border)}.blk .ck span{flex:1}.blk .ck.done span{text-decoration:line-through;color:var(--text-muted)}
+.blk .ck input[type=checkbox]{width:20px;height:20px}.blk .ni{flex:1}
+.addbar{margin:20px 0;padding-top:4px}.addbar .mb{padding:11px 18px;font-size:14px}
+.addmenu{display:none;gap:8px;flex-wrap:wrap;margin:12px 0 6px}.addmenu.on{display:flex}
 </style>
 <script src="ajustes.js"></script>
 <script src="sync.js"></script>
@@ -428,7 +447,7 @@ function ficha(code){
   if(edit){ORIG[key]=body;if(mine)body=clean(mine.h)}
   h+=`<section id="s-${key}" data-k="${key}" class="ph-${ph} ${key==='p'?'perla':''} ${RV&&key!=='src'?'rv':''} ${mine?'mine':''}"><h2><span class="n">${i+1}</span>${t}${edit?`<span class="mine-b" ${mine?'':'style="display:none"'}>✏️ Mi versión</span>`:''}<span class="hr">${key!=='p'&&ph!=='n'?`<span class="tag">${PHN[ph]}</span>`:''}${edit?'<button class="edb" data-a="ed" title="Reescribir esta sección con tus palabras">✏️ Editar</button>':''}</span></h2><div class="body">${body}</div>${edit?`<div class="mnote">${mine?`✏️ Esta sección está escrita con tus palabras${mine.t?' (guardada el '+fdate(mine.t)+')':''} · <a href="#" data-a="vo">ver el original</a>`:''}</div><div class="edbar"><button class="ok2" data-a="ok">✓ Listo</button><button class="fmt" data-a="b" title="Negrita (destacar)"><b>N</b> Destacar</button><button class="fmt" data-a="ul">• Lista</button><button data-a="undo">Deshacer cambios</button><span class="sp"></span><span class="st"></span><button class="og" data-a="orig">Volver al original</button></div>`:''}${key!=='src'?'<div class="cover"><button>Ver ' + t.toLowerCase() + '</button></div>':''}</section>`;
  });
- h+=`<section id="s-tarj" class="ph-n"><h2><span class="n">🃏</span>Tarjetas de práctica</h2><div id="tarj"></div></section><section id="s-ap" class="ph-n"><h2><span class="n">✎</span>Mis apuntes</h2><div id="apun"></div></section><section id="s-mt" class="ph-n"><h2><span class="n">＋</span>Mis tarjetas</h2><div id="mtar"></div></section>`;
+ h+=`<div id="bloques"></div>`;
  h+=`<div class="pn">${pv?`<a href="#${pv.code}"><small>← Anterior</small>${esc(pv.name)}</a>`:''}${nx?`<a class="r" href="#${nx.code}"><small>Siguiente →</small>${esc(nx.name)}</a>`:''}</div><p class="disc"><span class="hk">Atajos: <kbd>←</kbd> <kbd>→</kbd> cambiar de ficha · <kbd>R</kbd> modo repaso. </span>Material de estudio basado en las guías citadas. No reemplaza las guías originales ni el juicio clínico.</p>`;
  app.innerHTML=h;app.classList.toggle('repaso',RV);document.title=x.name+' · Oftalmología';mineInit(code,x);
  document.getElementById('mk').onclick=e=>{const d=new Set(S.get('eunacom-done',[])),log=S.get('cal-auto',{}),t=today();
@@ -503,9 +522,12 @@ function autoDue(code){const t=today(),A=S.get(AUK,{}),seen=[],nw=[];
 const PLAIN=t=>String(t||'').replace(/\*\*/g,'').replace(/^\s*[-*]\s+/gm,'• ').replace(/\n{3,}/g,'\n\n').trim();
 const GEN=[['d','Qué es'],['c','Cómo se presenta'],['x','Cómo se confirma'],['t','Cómo se trata'],['k','Complicaciones y pronóstico'],['p','Perla EUNACOM']];
 function mineInit(code,x){
- const bt=document.getElementById('tarj'),ba=document.getElementById('apun'),bm=document.getElementById('mtar');if(!bt)return;
+ const host=document.getElementById('bloques');if(!host)return;
+ const LK='fichas-layout',BKK='fichas-bloques',CORE=['tarj','ap','mt'];
+ const CT={tarj:['🃏','Tarjetas de práctica'],ap:['✎','Mis apuntes'],mt:['＋','Mis tarjetas']};
+ const $=id=>document.getElementById(id);
  const save=l=>{const o=TKall();if(l.length)o[code]=l;else delete o[code];S.set(TK,o)};
- const drawT=()=>{
+ const drawT=()=>{const bt=$('tarj');if(!bt)return;
   const au=autoCards(x),AU=S.get(AUK,{}),ad=autoDue(code),due=ad.length;
   let nw=0,rev=0,dom=0;au.forEach(z=>{const st=AU[z.id];if(!st||!st.due)nw++;else if((st.stage||0)>=3)dom++;else rev++});
   const pct=au.length?Math.round(dom/au.length*100):0;
@@ -513,23 +535,71 @@ function mineInit(code,x){
   <div class="tk-bar" title="${pct}% dominadas"><i style="width:${pct}%"></i></div>
   <button class="tk-go" id="tauto" ${due?'':'disabled'}>${due?'▶ Practicar ahora':'✓ Nada pendiente por hoy'}<small>${due?Math.min(due,30)+' tarjetas en esta sesión · '+due+' pendientes':'Vuelve mañana para el próximo repaso'}</small></button>
   <p class="tk-h">Una carta a la vez: lee la pregunta, intenta responder de memoria, toca la carta para darla vuelta y marca cómo te fue. «Dominada» = la acertaste 3 veces seguidas.</p>`;
-  document.getElementById('tauto').onclick=()=>{if(due)TJ_run(autoDue(code).slice(0,30),drawT)};
- };
- const A=S.get(AK,{});
- ba.innerHTML=`<textarea id="ap" placeholder="Escribe aquí lo que vayas aprendiendo de este tema: clases, casos, datos nuevos, dudas para preguntar…">${esc((A[code]||{}).x||'')}</textarea><div class="tk-s" id="aps">Se guarda sola, en este navegador.</div>`;
- const ap=document.getElementById('ap');let t;
- ap.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{const a=S.get(AK,{});a[code]={x:ap.value,t:Date.now()};if(!ap.value.trim())delete a[code];S.set(AK,a);document.getElementById('aps').textContent='Guardado ✓'},500)};
- const drawM=()=>{
+  $('tauto').onclick=()=>{if(due)TJ_run(autoDue(code).slice(0,30),drawT)}};
+ const initAp=()=>{const ba=$('apun');if(!ba)return;const A=S.get(AK,{});
+  ba.innerHTML=`<textarea id="ap" placeholder="Escribe aquí lo que vayas aprendiendo de este tema: clases, casos, datos nuevos, dudas para preguntar…">${esc((A[code]||{}).x||'')}</textarea><div class="tk-s" id="aps">Se guarda sola, en este navegador.</div>`;
+  const ap=$('ap');let t;ap.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{const a=S.get(AK,{});a[code]={x:ap.value,t:Date.now()};if(!ap.value.trim())delete a[code];S.set(AK,a);$('aps').textContent='Guardado ✓'},500)}};
+ const drawM=()=>{const bm=$('mtar');if(!bm)return;
   const list=TKall()[code]||[],mine=TJ_due(code).filter(r=>!r.z.au);
   bm.innerHTML=`<div class="mt-form"><input type="text" id="tq" placeholder="Pregunta (ej. ¿Cuál es el tratamiento de primera línea…?)"><textarea id="ta" placeholder="Respuesta"></textarea>
   <div class="mt-act"><button class="mb pri" id="tadd">+ Agregar tarjeta</button><button class="mb" id="tgo" ${list.length?'':'disabled'}>Practicar mis tarjetas${mine.length?' ('+mine.length+' hoy)':''}</button></div><div class="tk-s" id="tms"></div></div>
   <ul class="tjl">${list.map(z=>`<li><div><b>${esc(z.q)}</b><small>${z.due?(z.due<=today()?'toca hoy':'próximo repaso '+z.due):'nueva'}</small></div><button class="x" data-id="${z.id}" title="Borrar tarjeta">✕</button></li>`).join('')||'<li style="color:var(--text-muted)">Aún no tienes tarjetas propias en este tema.</li>'}</ul>`;
-  document.getElementById('tadd').onclick=()=>{const q=document.getElementById('tq').value.trim(),a=document.getElementById('ta').value.trim();if(!q||!a){document.getElementById('tms').textContent='Escribe la pregunta y la respuesta.';return}
+  $('tadd').onclick=()=>{const q=$('tq').value.trim(),a=$('ta').value.trim();if(!q||!a){$('tms').textContent='Escribe la pregunta y la respuesta.';return}
    const l=TKall()[code]||[];l.push({id:'m'+Date.now(),q,a,stage:0,due:today(),hist:[]});save(l);drawM()};
   bm.querySelectorAll('.tjl .x').forEach(b=>b.onclick=()=>{if(!confirm('¿Borrar esta tarjeta?'))return;save((TKall()[code]||[]).filter(z=>z.id!==b.dataset.id));drawM()});
-  const go=document.getElementById('tgo');if(go)go.onclick=()=>{const d=mine;TJ_run(d.length?d:(TKall()[code]||[]).map(z=>({c:code,z})),drawM)};
- };
- drawT();drawM();
+  const go=$('tgo');if(go)go.onclick=()=>{const d=mine;TJ_run(d.length?d:(TKall()[code]||[]).map(z=>({c:code,z})),drawM)}};
+ /* bloques personalizados (notas y listas) */
+ const getC=()=>BKS_get()[code]||[];
+ const BKS_get=()=>S.get(BKK,{});
+ const putC=l=>{const o=BKS_get();if(l.length)o[code]=l;else delete o[code];S.set(BKK,o)};
+ const upd=(id,f)=>{const l=getC(),b=l.find(z=>z.id===id);if(b){f(b);putC(l)}};
+ const mkBlock=(id,custom,cd)=>{
+  const sec=document.createElement('section');sec.className='blk ph-n';sec.dataset.b=id;
+  const icon=custom?(cd.type==='lista'?'☑':'📝'):CT[id][0];
+  const title=custom?`<input class="bt-in" type="text" value="${esc(cd.title||'')}" placeholder="Título del bloque">`:`<span class="bt-t">${CT[id][1]}</span>`;
+  sec.innerHTML=`<h2><span class="hd" title="Arrastra para mover">⋮⋮</span><span class="n">${icon}</span>${title}<span class="hr"><button class="bb" data-a="up" title="Subir">▲</button><button class="bb" data-a="dn" title="Bajar">▼</button><button class="bb" data-a="rm" title="${custom?'Eliminar bloque':'Ocultar bloque (puedes volver a agregarlo)'}">✕</button></span></h2><div class="bbody"></div>`;
+  const body=sec.querySelector('.bbody');
+  if(!custom){body.id={tarj:'tarj',ap:'apun',mt:'mtar'}[id]}
+  else if(cd.type==='nota'){body.innerHTML=`<textarea placeholder="Escribe lo que quieras: un caso, un resumen, una duda…">${esc(cd.text||'')}</textarea>`;let t;body.querySelector('textarea').oninput=e=>{clearTimeout(t);const v=e.target.value;t=setTimeout(()=>upd(id,b=>b.text=v),400)}}
+  else{const draw=()=>{const b=getC().find(z=>z.id===id)||cd;body.innerHTML=`<div>${(b.items||[]).map((it,i)=>`<div class="ck ${it.d?'done':''}"><input type="checkbox" data-i="${i}" ${it.d?'checked':''}><span>${esc(it.t)}</span><button class="bb" data-x="${i}" title="Quitar">✕</button></div>`).join('')}</div><div class="mt-act" style="margin-top:8px"><input type="text" class="ni" placeholder="Agregar elemento…"><button class="mb" data-add="1">+</button></div>`;
+    body.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{upd(id,b=>b.items[+c.dataset.i].d=c.checked);draw()});
+    body.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{upd(id,z=>z.items.splice(+b.dataset.x,1));draw()});
+    const add=()=>{const v=body.querySelector('.ni').value.trim();if(!v)return;upd(id,z=>{(z.items=z.items||[]).push({t:v,d:0})});draw();body.querySelector('.ni').focus()};
+    body.querySelector('[data-add]').onclick=add;body.querySelector('.ni').onkeydown=e=>{if(e.key==='Enter')add()}};draw()}
+  if(custom)sec.querySelector('.bt-in').oninput=e=>{const v=e.target.value;upd(id,b=>b.title=v)};
+  return sec};
+ const initCore=id=>{if(id==='tarj')drawT();else if(id==='ap')initAp();else drawM()};
+ /* orden guardado */
+ const LY=()=>S.get(LK,{});
+ let order=(LY()[code]||LY()['*']||CORE.slice());
+ const cust=getC();
+ order=order.filter(id=>CORE.includes(id)||cust.some(c=>c.id===id));
+ const addbar=document.createElement('div');addbar.className='addbar';
+ addbar.innerHTML='<button class="mb pri" id="addb">＋ Agregar bloque</button><div class="addmenu" id="addm"></div><p class="tk-s">Arrastra ⋮⋮ para mover un bloque, o usa ▲ ▼. La ✕ oculta un bloque (o lo elimina, si lo creaste tú).</p>';
+ host.appendChild(addbar);
+ const place=(id,before)=>{const c=cust.find(z=>z.id===id)||getC().find(z=>z.id===id);const el=mkBlock(id,!CORE.includes(id),c);host.insertBefore(el,before||addbar);if(CORE.includes(id))initCore(id);return el};
+ order.forEach(id=>place(id));
+ const persist=()=>{const o=[...host.querySelectorAll('.blk')].map(b=>b.dataset.b),L=LY();L[code]=o;L['*']=o.filter(id=>CORE.includes(id));S.set(LK,L)};
+ host.addEventListener('click',e=>{const b=e.target.closest('.bb');if(!b||!b.dataset.a)return;const sec=b.closest('.blk'),a=b.dataset.a;
+  if(a==='up'){const pv=sec.previousElementSibling;if(pv&&pv.classList.contains('blk'))host.insertBefore(sec,pv)}
+  else if(a==='dn'){const nx=sec.nextElementSibling;if(nx&&nx.classList.contains('blk'))host.insertBefore(nx,sec)}
+  else if(a==='rm'){const id=sec.dataset.b;if(!CORE.includes(id)){if(!confirm('¿Eliminar este bloque y su contenido?'))return;putC(getC().filter(z=>z.id!==id))}sec.remove()}
+  persist();if(a!=='rm')sec.scrollIntoView({block:'nearest',behavior:'smooth'})});
+ /* arrastrar */
+ host.addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;e.preventDefault();const sec=h.closest('.blk');sec.classList.add('drag');try{h.setPointerCapture(e.pointerId)}catch(_){}
+  let target=null;const clear=()=>host.querySelectorAll('.drop-before').forEach(z=>z.classList.remove('drop-before'));
+  const mv=ev=>{const y=ev.clientY;clear();target=addbar;for(const b of host.querySelectorAll('.blk')){if(b===sec)continue;const r=b.getBoundingClientRect();if(y<r.top+r.height/2){target=b;break}}target.classList.add('drop-before');
+   if(y<90)scrollBy(0,-14);else if(y>innerHeight-90)scrollBy(0,14)};
+  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);sec.classList.remove('drag');clear();if(target&&target!==sec&&target!==sec.nextElementSibling){host.insertBefore(sec,target);persist()}};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
+ /* agregar */
+ const menu=$('addm');
+ $('addb').onclick=()=>{const have=new Set([...host.querySelectorAll('.blk')].map(b=>b.dataset.b));
+  menu.innerHTML=CORE.filter(id=>!have.has(id)).map(id=>`<button class="mb" data-n="${id}">${CT[id][0]} ${CT[id][1]}</button>`).join('')+'<button class="mb" data-n="nota">📝 Nota nueva</button><button class="mb" data-n="lista">☑ Lista de tareas nueva</button>';menu.classList.toggle('on')};
+ menu.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const k=b.dataset.n;let el;
+  if(CORE.includes(k))el=place(k);
+  else{const id=(k==='nota'?'n':'l')+Date.now(),c={id,type:k,title:k==='nota'?'Nota':'Lista',text:'',items:[]},l=getC();l.push(c);putC(l);cust.push(c);el=place(id)}
+  persist();menu.classList.remove('on');el.scrollIntoView({block:'center',behavior:'smooth'})};
 }
 function TJ_run(q,after){
  let ov=document.getElementById('tj');if(!ov){ov=document.createElement('div');ov.id='tj';document.body.appendChild(ov)}
