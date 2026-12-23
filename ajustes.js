@@ -42,6 +42,11 @@ var ANCHOS={angosto:'640px',normal:'',ancho:'1080px'};
 
 function oscuroActivo(a){return a.tema==='oscuro'||(a.tema==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
 
+
+/* Un color del arcoíris para cada especialidad: se usa en el inicio y dentro de cada página. */
+var HUES={cardiologia:355,infecciosas:20,reumatologia:35,traumatologia:48,gastroenterologia:62,saludpublica:100,cirugia:88,geriatria:120,nefrologia:140,diabetes:158,'medicina-interna':172,endocrinologia:186,respiratorias:198,otorrinolaringologia:212,oftalmologia:225,neurologia:245,psiquiatria:265,dermatologia:285,urologia:305,ginecologia:320,pediatria:335,hematologia:350};
+function paginaActual(){var m=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');return m}
+window.AJ_HUE=function(pg){return HUES[pg]};
 function aplicar(a){
  var html=document.documentElement;html.setAttribute('data-tema',a.tema);
  var dark=oscuroActivo(a);
@@ -50,6 +55,9 @@ function aplicar(a){
  var css='';
  if(a.tema==='claro')css+='html[data-tema]{'+CLARO+'}';
  if(a.tema==='oscuro')css+='html[data-tema]{'+OSCURO+'}';
+ var hue=HUES[paginaActual()];
+ if(hue!==undefined){acc=dark?'--text-accent:hsl('+hue+',80%,85%);--border-accent:hsl('+hue+',65%,65%);--fill-accent:hsl('+hue+',65%,62%);--bg-accent:hsl('+hue+',50%,24%);':'--text-accent:hsl('+hue+',65%,28%);--border-accent:hsl('+hue+',70%,48%);--fill-accent:hsl('+hue+',70%,48%);--bg-accent:hsl('+hue+',80%,93%);';
+  css+='main>h1,body>main h1:first-of-type{background:linear-gradient(90deg,hsl('+hue+',72%,'+(dark?'68%':'42%')+'),hsl('+(hue+45)+',72%,'+(dark?'72%':'48%')+'));-webkit-background-clip:text;background-clip:text;color:transparent}body>main{border-top:6px solid hsl('+hue+',70%,'+(dark?'60%':'50%')+')}';}
  css+='html[data-tema]{'+acc+'}';
  var f=FONDOS[a.fondo]||FONDOS.crema,bgv;
  if(a.fondo==='foto'&&a.img){bgv=(dark?'linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),':'linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)),')+'url('+a.img+') center/cover';}

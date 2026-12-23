@@ -251,7 +251,7 @@ function render(){
   a.sp.forEach(s=>{
    const n=[...done].filter(c=>c.startsWith(s.pre)).length;at+=s.n;ah+=n;
    const pct=Math.round(100*n/s.n);
-   if(s.pg)rows+=`<a class="row" href="${s.pg}.html"><div class="t">${esc(s.t)}<span>${n}/${s.n}</span></div><div class="d">${esc(s.d)}</div><div class="bar"><i style="width:${pct}%"></i></div></a>`;
+   if(s.pg){const hu=window.AJ_HUE&&window.AJ_HUE(s.pg);rows+=`<a class="row" style="${hu!==undefined?`border-left:5px solid hsl(${hu},70%,52%);background:linear-gradient(90deg,hsla(${hu},80%,55%,.14),transparent 60%)`:''}" href="${s.pg}.html"><div class="t">${esc(s.t)}<span>${n}/${s.n}</span></div><div class="d">${esc(s.d)}</div><div class="bar"><i style="width:${pct}%${hu!==undefined?`;background:hsl(${hu},70%,52%)`:''}"></i></div></a>`}
    else rows+=`<a class="row off" href="temario.html#a${a.n}"><div class="t">${esc(s.t)}<span>en preparación</span></div><div class="d">${s.n} temas</div></a>`;
   });
   tot+=at;hech+=ah;
