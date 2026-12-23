@@ -112,6 +112,7 @@ main{max-width:760px}
 <h2>Calendario del mes</h2>
 <div class="box"><div class="row" style="justify-content:space-between;align-items:center"><button class="btn s" id="mp">←</button><b id="mt"></b><button class="btn s" id="mn">→</button></div>
 <div id="cal" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px"></div>
+<div class="mini" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap"><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(34,170,94,.35);vertical-align:-2px"></i> Lunes a viernes</span><span><i style="display:inline-block;width:12px;height:12px;border-radius:3px;background:rgba(232,140,60,.4);vertical-align:-2px"></i> Sábado y domingo (descanso)</span><span>● = repasos ese día</span></div>
 <div id="cd" class="mini" style="margin-top:10px">Toca un día para ver qué repasas.</div></div>
 <h2>Próximos días</h2>
 <div id="prox"></div>
@@ -219,9 +220,10 @@ function evs(){const m={};P.items.filter(x=>x.lista===P.tab&&x.due).forEach(it=>
 function cal(){
  const m=evs(),t=hoy(),[y,mo]=CM.split('-').map(Number),first=CM+'-01',lead=(new Date(Date.UTC(y,mo-1,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(y,mo,0)).getUTCDate();
  document.getElementById('mt').textContent=new Intl.DateTimeFormat('es-CL',{month:'long',year:'numeric',timeZone:'UTC'}).format(D(first));
- let h=['L','M','M','J','V','S','D'].map(x=>`<div class="mini" style="text-align:center">${x}</div>`).join('')+'<div></div>'.repeat(lead);
- for(let d=1;d<=n;d++){const k=CM+'-'+String(d).padStart(2,'0'),c=(m[k]||[]).length;
-  h+=`<button data-k="${k}" style="min-height:44px;border-radius:8px;border:${k===t?'2px solid var(--text-accent)':'.5px solid var(--border)'};background:${k===CS?'var(--bg-accent)':'var(--surface-2)'};color:var(--text-primary);padding:2px;font-size:12px;cursor:pointer">${d}${c?`<br><b style="color:var(--text-accent)">${c} ●</b>`:''}</button>`}
+ const WK='rgba(34,170,94,.16)',WE='rgba(232,140,60,.20)';
+ let h=['L','M','M','J','V','S','D'].map((x,i)=>`<div style="text-align:center;font-size:12px;font-weight:600;padding:4px 0;border-radius:6px;background:${i>4?WE:WK}">${x}</div>`).join('')+'<div></div>'.repeat(lead);
+ for(let d=1;d<=n;d++){const k=CM+'-'+String(d).padStart(2,'0'),c=(m[k]||[]).length,wd=(lead+d-1)%7,we=wd>4;
+  h+=`<button data-k="${k}" style="min-height:52px;border-radius:10px;border:${k===t?'2px solid var(--text-accent)':'.5px solid var(--border)'};background:${k===CS?'var(--bg-accent)':we?WE:WK};opacity:${we&&!c?.8:1};color:var(--text-primary);padding:2px;font-size:12px;cursor:pointer">${d}${c?`<br><b style="color:var(--text-accent)">${c} ●</b>`:''}</button>`}
  document.getElementById('cal').innerHTML=h;
  const e=m[CS]||[];document.getElementById('cd').innerHTML=CS?`<b>${nom(CS)}</b>`+(e.length?e.map(x=>`<div>• ${esc(x[0])} <span class="mini">(repaso ${x[1]})</span></div>`).join(''):'<div>Nada ese día.</div>'):'Toca un día para ver qué repasas.';
 }
