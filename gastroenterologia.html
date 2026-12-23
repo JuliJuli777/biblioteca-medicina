@@ -455,7 +455,7 @@ function autoCards(x){
    const fr=html.replace(re,(m,i,t)=>+i===k?'<span class="cz">[…]</span>':'<strong>'+t+'</strong>');
    const bk=html.replace(re,(m,i,t)=>+i===k?'<strong class="cza">'+t+'</strong>':'<strong>'+t+'</strong>');
    add(kind+'#'+k,'<div class="ttl">'+esc(title)+'</div>'+fr,bk,{cl:1})});return 1};
- if(x.d&&!clz('d',x.d,'¿Qué es '+nm+'?'))add('d',esc('¿Qué es '+nm+'?'),md(x.d));
+ if(x.d)add('d',esc('¿Qué es '+nm+'?'),md(x.d));
  for(const k of 'efcxtks'){const v=x[k];if(!v||!String(v).trim())continue;const [q,sh]=ALAB[k],front=nm+': '+q;
   if('cxtk'.includes(k)&&String(v).length>650){const bl=TOPB(v);
    if(bl&&bl.length>=3){const ld=bl.map(b=>b[0].match(/^\*\*(.+?)\*\*\s*:?\s*([\s\S]*)$/));
@@ -463,7 +463,7 @@ function autoCards(x){
      add(k+'L',esc(front+' (lista)'),'<ul>'+ld.map(m=>'<li>'+inl(m[1].replace(/:$/,''))+'</li>').join('')+'</ul>');
      ld.forEach((m,i)=>add(k+i,esc(nm+' — '+sh+': '+m[1].replace(/:$/,'').replace(/\*/g,'')),md([m[2].replace(/^[:\s]+/,'')].concat(bl[i].slice(1)).filter(r=>r.trim()).join('\n'))));continue}}}
   add(k,esc(front),md(v))}
- if(x.p){if(!clz('p',x.p,'Perla EUNACOM · '+nm))add('p',esc('Perla EUNACOM: '+nm),md(x.p))}
+ if(x.p)add('p',esc('Perla EUNACOM: ¿qué debes recordar de '+nm+'?'),md(x.p));
  return AUC[x.code]=out}
 function autoDue(code){const t=today(),A=S.get(AUK,{}),seen=[],nw=[];
  for(const x of F.items){if(code&&x.code!==code)continue;for(const z of autoCards(x)){const st=A[z.id];if(!st||!st.due)nw.push({c:x.code,z});else if(st.due<=t)seen.push({c:x.code,z,d:st.due})}}
