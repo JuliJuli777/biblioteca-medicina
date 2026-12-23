@@ -7,7 +7,7 @@
 <style>
 :root{
 --bg:#faf9f5;--surface-2:#ffffff;--bg-neutral:#f1efe8;--border:rgba(0,0,0,.1);--border-strong:rgba(0,0,0,.22);
---text-primary:#1f1e1d;--text-secondary:#5f5e5a;--text-muted:#888780;
+--text-primary:#1f1e1d;--text-secondary:#5f5e5a;--text-muted:#6b6a65;
 --text-danger:#a32d2d;--text-success:#3b6d11;--text-warning:#854f0b;
 --bg-accent:#e6f1fb;--text-accent:#185fa5;--border-accent:#378add;--fill-accent:#378add;
 --bg-success:#eaf3de;--bg-warning:#faeeda;--bg-danger:#fcebeb;--border-success:#97c459;
@@ -20,7 +20,7 @@
 }
 @media (prefers-color-scheme:dark){:root{
 --bg:#1a1a19;--surface-2:#242423;--bg-neutral:#2c2c2a;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.25);
---text-primary:#eeede8;--text-secondary:#b4b2a9;--text-muted:#888780;
+--text-primary:#eeede8;--text-secondary:#b4b2a9;--text-muted:#a3a199;
 --text-danger:#f09595;--text-success:#97c459;--text-warning:#fac775;
 --bg-accent:#0c447c;--text-accent:#b5d4f4;--border-accent:#85b7eb;--fill-accent:#85b7eb;
 --bg-success:#27500a;--bg-warning:#633806;--bg-danger:#501313;--border-success:#639922;
@@ -278,6 +278,24 @@ kbd{font:11px ui-monospace,monospace;border:.5px solid var(--border-strong);bord
 .blk .ck input[type=checkbox]{width:20px;height:20px}.blk .ni{flex:1}
 .addbar{margin:20px 0;padding-top:4px}.addbar .mb{padding:11px 18px;font-size:14px}
 .addmenu{display:none;gap:8px;flex-wrap:wrap;margin:12px 0 6px}.addmenu.on{display:flex}
+/* afinado móvil, contraste y neutralidad */
+section strong{background:none;font-weight:650}
+.tk-go,#tj .face{box-shadow:none}
+#tj .bt{flex-wrap:nowrap;gap:8px}
+#tj .bt .mb{flex:1;min-width:0;min-height:48px;padding:0 6px}
+#tj .bt [data-g=b]{background:#1a7f44}
+#tj .bx{max-height:88vh;max-height:88dvh}
+#tj .face.bk .lbl{color:#6f5c24}
+@media(max-width:480px){#tj .bx{padding:16px 14px}#tj .face{padding:16px 14px;min-height:240px}#tj .face.fr .tq{font-size:1.35em}}
+@media(pointer:coarse){
+ .mb,.edb,.bb,.edbar button,.tjl .x,.tools button{min-height:44px}
+ .bb,.tjl .x{min-width:44px}
+ nav.route a{padding:11px 14px}
+ .top a{display:inline-block;padding:12px 6px}
+ .blk .ck input[type=checkbox]{width:24px;height:24px}.blk .ck{min-height:44px}
+ #up{width:48px;height:48px}
+ .blk .hd,.blk .n{display:none}.blk .bb[data-a=rm]{margin-left:12px}
+}
 </style>
 <script src="ajustes.js"></script>
 <script src="sync.js"></script>
