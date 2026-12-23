@@ -150,22 +150,20 @@ details.area summary .cnt{font-size:13px}
 h2{font-size:20px;margin-top:1.5rem}
 .mb{background:var(--surface-2);border:.5px solid var(--border);color:var(--text-primary);border-radius:8px;padding:4px 10px;cursor:pointer}
 
-/* colores con vida */
-.hero h1{background:linear-gradient(90deg,#378add,#7f77dd 55%,#d4537e);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* colores con vida: un solo color por elemento, sin degradados */
+.hero h1{color:var(--text-accent)}
 .opt[data-s=estudiar]{background:var(--bg-tint-aqua);border-color:#1d9e75}.opt[data-s=estudiar] b,.opt[data-s=estudiar] small{color:var(--text-tint-aqua)}
 .opt[data-s=repasar]{background:var(--bg-tint-violet);border-color:#7f77dd}.opt[data-s=repasar] b,.opt[data-s=repasar] small{color:var(--text-tint-violet)}
 .opt[data-s=practicar]{background:var(--bg-tint-orange);border-color:#e07a2f}.opt[data-s=practicar] b,.opt[data-s=practicar] small{color:var(--text-tint-orange)}
 .opt[data-s=plan]{background:var(--bg-tint-magenta);border-color:#d4537e}.opt[data-s=plan] b,.opt[data-s=plan] small{color:var(--text-tint-magenta)}
 .opt{border-width:1.5px}.opt:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
 .opt.on{box-shadow:0 0 0 3px rgba(55,138,221,.35),0 8px 20px rgba(0,0,0,.14);transform:translateY(-2px)}
-.cont a.main{background:linear-gradient(135deg,var(--bg-accent),var(--bg-tint-violet))}
-details.area{border-left-width:6px}
-details.area:nth-of-type(5n+1){border-left-color:#1d9e75}details.area:nth-of-type(5n+2){border-left-color:#7f77dd}details.area:nth-of-type(5n+3){border-left-color:#e07a2f}details.area:nth-of-type(5n+4){border-left-color:#d4537e}details.area:nth-of-type(5n+5){border-left-color:#378add}
-details.area[open] summary{background:linear-gradient(90deg,var(--bg-accent),transparent);border-radius:14px 14px 0 0}
-.card .bar i,.row .bar i{background:linear-gradient(90deg,#378add,#1d9e75,#e0b02f)}
-.row:hover{background:var(--bg-tint-violet)}
-a.card:hover{border-color:#7f77dd;box-shadow:0 6px 16px rgba(0,0,0,.1)}
-.ring{background:linear-gradient(135deg,var(--bg-tint-aqua),var(--bg-tint-violet))}
+.cont a.main{background:var(--bg-accent)}
+details.area{border-left-width:6px;border-left-color:var(--border-accent)}
+.card .bar i,.row .bar i{background:var(--fill-accent)}
+.row:hover{background:var(--bg-accent)}
+a.card:hover{border-color:var(--border-accent);box-shadow:0 6px 16px rgba(0,0,0,.1)}
+.ring{background:var(--surface-2)}
 </style>
 <script src="ajustes.js"></script>
 <script src="sync.js"></script>
@@ -251,7 +249,7 @@ function render(){
   a.sp.forEach(s=>{
    const n=[...done].filter(c=>c.startsWith(s.pre)).length;at+=s.n;ah+=n;
    const pct=Math.round(100*n/s.n);
-   if(s.pg){const hu=window.AJ_HUE&&window.AJ_HUE(s.pg);rows+=`<a class="row" style="${hu!==undefined?`border-left:5px solid hsl(${hu},70%,52%);background:linear-gradient(90deg,hsla(${hu},80%,55%,.14),transparent 60%)`:''}" href="${s.pg}.html"><div class="t">${esc(s.t)}<span>${n}/${s.n}</span></div><div class="d">${esc(s.d)}</div><div class="bar"><i style="width:${pct}%${hu!==undefined?`;background:hsl(${hu},70%,52%)`:''}"></i></div></a>`}
+   if(s.pg){const hu=window.AJ_HUE&&window.AJ_HUE(s.pg);rows+=`<a class="row" style="${hu!==undefined?`border-left:5px solid hsl(${hu},70%,52%);background:hsla(${hu},75%,55%,.12)`:''}" href="${s.pg}.html"><div class="t">${esc(s.t)}<span>${n}/${s.n}</span></div><div class="d">${esc(s.d)}</div><div class="bar"><i style="width:${pct}%${hu!==undefined?`;background:hsl(${hu},70%,52%)`:''}"></i></div></a>`}
    else rows+=`<a class="row off" href="temario.html#a${a.n}"><div class="t">${esc(s.t)}<span>en preparación</span></div><div class="d">${s.n} temas</div></a>`;
   });
   tot+=at;hech+=ah;
