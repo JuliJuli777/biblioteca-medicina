@@ -399,5 +399,6 @@ addEventListener('keydown',e=>{
 function route(){flushEdits();lastAct='';const h=decodeURIComponent(location.hash.slice(1)).split('/');if(h[0]&&codes.includes(h[0])){ficha(h[0]);if(h[1]){const el=document.getElementById('s-'+h[1]);if(el)el.scrollIntoView();}else window.scrollTo(0,0)}else index();spy()}
 window.addEventListener('hashchange',route);route();
 </script>
+<script src="recursos.js"></script>
 </body>
 </html>
