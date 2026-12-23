@@ -94,8 +94,10 @@ main{max-width:760px}
 <div class="box">
 <h3>1 · Agregar un tema</h3>
 <div class="row"><input id="q" placeholder="Busca en el temario o escribe un tema libre…" autocomplete="off"><select id="cuando"><option value="0">Lo estudié hoy</option><option value="-1">Lo estudié ayer</option><option value="-2">Hace 2 días</option><option value="-3">Hace 3 días</option><option value="-7">Hace 1 semana</option><option value="1">Lo voy a estudiar mañana</option></select><button class="btn" id="add">Agregar</button></div>
+<div class="row" style="margin-top:8px"><label class="mini">Día de la clase <input type="date" id="fecha"></label><select id="rot" style="display:none"><option value="">Rotación (opcional)</option><option>Pediatría</option><option>Psiquiatría</option><option>Ginecología y obstetricia</option><option>Medicina interna</option><option>Salud pública</option></select></div>
+<div id="ok" class="box" style="display:none;margin-top:8px"></div>
 <div class="sug" id="sug"></div>
-<div class="mini" style="margin-top:6px">Tip: puedes agregar varios seguidos. Los temas del temario se buscan por nombre.</div>
+<div class="mini" style="margin-top:6px">Tip: si dejas vacío «Día de la clase», uso la opción de arriba (hoy, ayer…). Puedes agregar varios seguidos. Los temas del temario se buscan por nombre.</div>
 </div>
 
 <div class="box">
@@ -143,12 +145,18 @@ function nextDue(from,stage,lista){const EX=exOf(lista); // stage = number of su
  if(EX){const lim=add(EX,-1);if(d>lim)d=lim;if(from>=lim)return null;}
  return d;
 }
+function proj(from,stage,lista){const o=[];let d=from,st=stage;while(st<INT.length){const n=nextDue(d,st,lista);if(!n)break;o.push(n);d=n;st++}return o}
+const sh=s=>new Intl.DateTimeFormat('es-CL',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(D(s));
 function agregar(code,name){
- const off=+document.getElementById('cuando').value,t=hoy();
+ const fe=document.getElementById('fecha').value,rot=document.getElementById('rot').value,t=hoy();
+ const off=fe?diff(fe,t):+document.getElementById('cuando').value;
  const from=add(t,off);
  if(P.items.some(x=>x.lista===P.tab&&x.name.toLowerCase()===name.toLowerCase())){alert('Ese tema ya está en esta lista.');return}
  const it={lista:P.tab,id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),code:code||'',name,stage:0,last:from,due:off>0?from:nextDue(from,0,P.tab),hist:[]};
+ if(P.tab==='carrera'&&rot)it.rot=rot;
  P.items.push(it);save();render();
+ const ds=(off>0?[from]:[]).concat(proj(from,0,P.tab));const ok=document.getElementById('ok');
+ ok.style.display='block';ok.innerHTML='<b>✅ «'+esc(name)+'» agregado.</b><div class="mini" style="margin-top:4px">Clase: '+sh(from)+'. Te toca repasar:</div><div style="margin-top:6px;line-height:1.9">'+ds.map((d,i)=>'<span class="bd" style="display:inline-block;margin:2px 6px 2px 0;padding:3px 9px">'+(i+1)+'º · '+sh(d)+'</span>').join('')+'</div>';
 }
 const q=document.getElementById('q'),sug=document.getElementById('sug');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -175,7 +183,7 @@ function rev(id,res){
 }
 function quitar(id){if(confirm('¿Quitar este tema del plan?')){P.items=P.items.filter(x=>x.id!==id);save();render()}}
 function row(it,btns){
- const c=it.code?` · ${esc(it.code)}`:'';
+ const c=(it.code?` · ${esc(it.code)}`:'')+(it.rot?` · ${esc(it.rot)}`:'');
  const late=it.due&&it.due<hoy();
  return `<div class="it${late?' late':''}"><div class="n"><b>${esc(it.name)}</b><small>${it.stage===0&&!it.hist.length?'Primer repaso':'Repaso '+(it.stage+1)}${c}${late?' · atrasado '+diff(hoy(),it.due)+' d':''}</small></div>${btns}</div>`;
 }
@@ -191,6 +199,7 @@ function render(){
  ex.value=exOf(P.tab);
  const act=mine.filter(x=>x.due);
  const due=act.filter(x=>x.due<=t).sort((a,b)=>a.due.localeCompare(b.due));
+ document.getElementById('rot').style.display=P.tab==='carrera'?'':'none';
  document.getElementById('hoyt').textContent='Hoy toca'+(due.length?' ('+due.length+')':'');
  document.getElementById('hoy').innerHTML=due.length?due.map(it=>row(it,R3(it.id))).join(''):`<div class="empty">${mine.length?'Nada por repasar hoy. 🎉':'Agrega tu primer tema arriba para armar el plan.'}</div>`;
  const fut=act.filter(x=>x.due>t).sort((a,b)=>a.due.localeCompare(b.due));
@@ -198,7 +207,7 @@ function render(){
  const ks=Object.keys(by).slice(0,10);
  document.getElementById('prox').innerHTML=ks.length?ks.map(k=>`<div class="dia">${nom(k)} · en ${diff(k,t)} día${diff(k,t)>1?'s':''}</div>`+by[k].map(it=>row(it,'')).join('')).join(''):'<div class="empty">Sin repasos programados.</div>';
  document.getElementById('cnt').textContent=mine.length?'('+mine.length+')':'';
- document.getElementById('todos').innerHTML=mine.map(it=>`<div class="it"><div class="n"><b>${esc(it.name)}</b><small>${it.due?'Próximo repaso: '+nom(it.due):(it.stage>=INT.length?'Completó los 5 repasos ✅':'Sin más repasos antes del examen')}</small></div><button class="x" title="Quitar" onclick="quitar('${it.id}')">✕</button></div>`).join('')||'<div class="empty">Aún no hay temas.</div>';
+ document.getElementById('todos').innerHTML=mine.map(it=>`<div class="it"><div class="n"><b>${esc(it.name)}</b><small>${it.rot?esc(it.rot)+' · ':''}${it.due?'Próximos repasos: '+[it.due].concat(proj(it.due,it.stage+1,it.lista)).map(sh).join(' → '):(it.stage>=INT.length?'Completó los 5 repasos ✅':'Sin más repasos antes del examen')}</small></div><button class="x" title="Quitar" onclick="quitar('${it.id}')">✕</button></div>`).join('')||'<div class="empty">Aún no hay temas.</div>';
  const EXM=exOf(P.tab);document.getElementById('examinfo').textContent=EXM?`Examen: ${nom(EXM)} · faltan ${diff(EXM,t)} días. Los repasos se ajustan para terminar antes.`:'Si la pones, el último repaso de cada tema cae justo antes del examen.';
 }
 render();
