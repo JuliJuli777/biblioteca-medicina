@@ -140,6 +140,8 @@ function show(){
   $('app').innerHTML=h;
   document.querySelectorAll('.o').forEach(b=>b.onclick=()=>answer(+b.dataset.k,it,q));
 }
+function t0(it){return T.find(x=>x.id===it.t)}
+function expl(q,t){let h='';if(q.e)h+='<div class="fb"><b>Por qué:</b> '+esc(q.e)+'</div>';const p=q.p||t.p;if(q.f&&p)h+='<div class="fb"><a href="'+p+'.html#'+encodeURIComponent(q.f)+'">📖 Ver la ficha de este tema</a></div>';return h}
 function answer(k,it,q){
   const bs=document.querySelectorAll('.o');
   if(bs[0].classList.contains('off'))return;
@@ -149,7 +151,7 @@ function answer(k,it,q){
   if(k===q.r){run.ok++;msg='✅ Correcto.';if(S.err[key]){delete S.err[key]}}
   else{run.fails.push(it);S.err[key]=(S.err[key]||0)+1;msg='❌ La correcta era <b>'+L[q.r]+')</b> '+esc(q.o[q.r])+'.'}
   save();
-  $('fb').innerHTML='<div class="fb">'+msg+'</div><button class="btn" id="nx">'+(run.pos+1<run.items.length?'Siguiente':'Ver resultado')+'</button>';
+  $('fb').innerHTML='<div class="fb">'+msg+'</div>'+expl(q,t0(it))+'<button class="btn" id="nx">'+(run.pos+1<run.items.length?'Siguiente':'Ver resultado')+'</button>';
   $('nx').onclick=()=>{run.pos++;show()};
 }
 function fin(){
@@ -158,7 +160,7 @@ function fin(){
   let h='<div class="box"><div class="mini">'+run.title+'</div><div class="sc">'+run.ok+' / '+n+'</div><div class="mini">'+Math.round(run.ok/n*100)+'% de aciertos</div></div>';
   if(run.fails.length){
     h+='<div class="esp">Lo que fallaste ('+run.fails.length+')</div>';
-    run.fails.forEach(f=>{const q=T.find(x=>x.id===f.t).qs[f.i];h+='<div class="box"><div class="fl">'+esc(q.q)+'</div><div class="fl"><b>Correcta:</b> '+L[q.r]+') '+esc(q.o[q.r])+'</div></div>'});
+    run.fails.forEach(f=>{const q=T.find(x=>x.id===f.t).qs[f.i];h+='<div class="box"><div class="fl">'+esc(q.q)+'</div><div class="fl"><b>Correcta:</b> '+L[q.r]+') '+esc(q.o[q.r])+'</div>'+expl(q,T.find(x=>x.id===f.t))+'</div>'});
     h+='<p><button class="btn" id="rf">Repasar solo lo que fallé</button> ';
   }else h+='<p>';
   h+='<button class="btn s" id="hm">Volver a las pruebas</button></p>';
